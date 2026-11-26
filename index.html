@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="MoonBack 本地可交互 App 原型，左侧操作、右侧说明，离线可用。">
 <title>MoonBack · 可交互 App 原型</title>
-<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=75">
+<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=105">
 <script>
 /* Repair legacy demo data before the app script loads, so a cached older app.js can still render Discover / Profile. */
 (function(){
@@ -21,7 +21,7 @@
   }catch(e){}
 })();
 </script>
-<script defer src="app.js?v=97"></script>
+<script defer src="app.js?v=138"></script>
 </head>
 <body>
 <header class="topbar">
@@ -70,12 +70,12 @@
 <h3>页面构成</h3><p>品牌 Logo、消息与添加设备入口；宠物切换条（Lucky 金毛 / Milo 黑色拉布拉多 / Coco 腊肠犬，头像为与状态动效匹配的正面卡通图）；状态卡（标题、状态胶囊标签、Activity / Sleep 小卡、右侧宠物状态图：Lucky / Milo / Coco 分别使用本次生成的透明 GIF 动效，对应睡觉 / 走路 / 玩球，带呼吸与位移，随当前宠物切换，另有 AI 洞察条）；Quick Access 四个彩色圆形入口（My Pet·狗、Voice Translation·麦克风、Device·设备、Electronic Fence·围栏，图标 SVG 已内联，离线可用），标题右侧 See All 可自定义入口；Focus on Lucky 提示卡；关联设备列表。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>点右上角「+」或设备区底部「+ Add Device」，打开同一个添加设备弹框（Smart Dog Harness / Smart Dog House，型号均为 Model 001）。</li>
-<li>选择 Smart Dog Harness 并确认后进入参数弹框：参数以 <code>MQTT_Protocol.pdf</code> 为准（MQTT 3.1.1、Broker、Client ID、Topic、上报字段、事件与可配置上报间隔）；先选 Linked pet 关联宠物（下拉列出系统内已添加的宠物，默认当前选中），再填 IMEI 与上报间隔；添加完成后设备归属该宠物。</li>
-<li>点 Smart Dog House 会提示「Device in production」，暂不提供后续弹框。</li>
+<li>点右上角「+」或设备区底部「+ Add Device」，打开同一个添加设备弹框（Smart Harness / Smart House，型号均为 Model 001）。</li>
+<li>选择 Smart Harness 并确认后进入参数弹框：参数以 <code>MQTT_Protocol.pdf</code> 为准（MQTT 3.1.1、Broker、Client ID、Topic、上报字段、事件与可配置上报间隔）；先选 Linked pet 关联宠物（下拉列出系统内已添加的宠物，默认当前选中），再填 IMEI 与上报间隔；添加完成后设备归属该宠物。</li>
+<li>点 Smart House 会提示「Device in production」，暂不提供后续弹框。</li>
 <li>可切换 Lucky、Milo、Coco 或 All Pets；点状态卡进入健康详情，点洞察条进入 AI 管家。</li>
 <li>Quick Access 标题右侧 See All 打开设置菜单：My Pet / Voice Translation / Device / Electronic Fence / Genetic Test 五项可开关，最多同屏 4 个；按住左侧手柄可拖拉调整顺序，顺序与显示状态随刷新保留。</li>
-<li>设备区按当前宠物过滤：Lucky 2 台（Harness + Dog House）、Milo 1 台（Harness）、Coco 无设备（显示 No devices yet）、All Pets 合计 3 台。</li>
+<li>设备区按当前宠物过滤：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 无设备（显示 No devices yet）、All Pets 合计 3 台。</li>
 <li>新用户首次可点设备区「Add Device」进入首次绑定流程：只支持扫码绑定（智能设备 / 基因检测盒），没有「选择已有设备」「稍后绑定」选项；必须先绑定产品、创建宠物并完成关联才能进入首页。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>新设备只写入当前浏览器的演示数据；参数为协议文档摘要，不建立真实 Broker 连接。</p><p class="from-phone">【手机框迁出】设备在线/离线状态为示例，可在设备详情中切换；首页状态卡与数值不代表真实检测结果。</p></div>
@@ -152,7 +152,7 @@
 <li>点 Listen、Talk、Play Sound 体验按钮状态与控制反馈。</li>
 <li>切换检测框显示，查看模拟识别事件；可进入宠物语言翻译或返回设备选择。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>本期设备仅 Smart Dog Harness 与 Smart Dog House，不含摄像头；本页作为历史内容保留，无对应设备时显示空态。画面使用项目自有图片，不调用摄像头、麦克风或真实视频服务。</p><p class="from-phone">【手机框迁出】实时画面与识别事件全部为模拟，不调用摄像头、麦克风或真实视频服务；画面为模拟。</p></div>
+<div class="callout"><h3>演示范围</h3><p>本期设备仅 Smart Harness 与 Smart House，不含摄像头；本页作为历史内容保留，无对应设备时显示空态。画面使用项目自有图片，不调用摄像头、麦克风或真实视频服务。</p><p class="from-phone">【手机框迁出】实时画面与识别事件全部为模拟，不调用摄像头、麦克风或真实视频服务；画面为模拟。</p></div>
 </section>
 
 <!-- ===== Login · Account entry｜下方文字可修改 ===== -->
@@ -352,10 +352,10 @@
 <section class="doc-page" id="doc-devices" data-en="My devices" data-page="devices" data-group="home" hidden>
 <h2>我的设备</h2>
 <p class="lead">查看已绑定的演示设备。</p>
-<h3>页面构成</h3><p>展示设备名称、类型、连接状态、电量与关联宠物。共 3 台：Lucky 2 台（Harness + Dog House）、Milo 1 台（Harness）、Coco 无设备；列表汇总全部设备，不按宠物分栏。</p>
+<h3>页面构成</h3><p>展示设备名称、类型、连接状态、电量与关联宠物。共 3 台：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 无设备；列表汇总全部设备，不按宠物分栏。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>切换 All Devices / Harness / Dog House 筛选。</li>
+<li>切换 All Devices / Harness / House 筛选。</li>
 <li>点设备查看详情，点 Add device 模拟绑定。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>设备来自本地演示数据，不做蓝牙或局域网扫描。</p></div>
@@ -368,7 +368,7 @@
 <h3>页面构成</h3><p>通过简化表单演示设备添加与宠物关联。首页添加入口（右上角「+」与设备区「+ Add Device」）统一走弹框流程；本页为完整表单入口，从设备列表底部按钮、宠物详情「Link device」等进入。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>设备类型只有 Smart Dog Harness 与 Smart Dog House（均为 Model 001）。</li>
+<li>设备类型只有 Smart Harness 与 Smart House（均为 Model 001）。</li>
 <li>填写设备名称与演示编号，选择关联宠物后提交。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>绑定成功后设备列表与首页立即同步；不连接真实硬件。</p><p class="from-phone">【手机框迁出】设备绑定为本地模拟，不扫描也不连接真实设备。</p></div>
@@ -382,7 +382,7 @@
 <h3>可交互内容</h3>
 <ul>
 <li>切换模拟在线 / 离线，修改关联宠物。</li>
-<li>Smart Dog Harness 可进入电子围栏与历史轨迹；两台设备都可查看健康数据与固件升级。</li>
+<li>Smart Harness 可进入电子围栏与历史轨迹；两台设备都可查看健康数据与固件升级。</li>
 <li>查看固件升级，或确认解绑。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>状态切换只影响本地演示；解绑不影响真实设备。</p><p class="from-phone">【手机框迁出】设备在线状态、电量与升级均为本地模拟，不下发任何指令到硬件。</p></div>
@@ -422,19 +422,60 @@
 </section>
 
 <!-- ===== Electronic fence｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-fence" data-en="Electronic fence" data-page="fence" data-group="home" hidden>
+<section class="doc-page" id="doc-fence" data-en="Electronic fence · Live view" data-page="fence" data-group="home" hidden>
 <h2>电子围栏</h2>
-<p class="lead">用示意地图体验安全范围设置。</p>
-<h3>页面构成</h3><p>为当前宠物选择胸背设备，设置围栏名称、范围与启用状态。</p>
+<p class="lead">设备主页：地图、围栏范围与宠物位置。</p>
+<h3>页面构成</h3><p>顶部为宠物与设备状态（电量百分比前带电池图标，不显示 Live 徽标），右上角齿轮是唯一 Manage fences 入口；主区为地图，叠加围栏范围、生效围栏名称与宠物位置，不显示 Updated 时间；下方是围栏告警开关（仅有开关与当前围栏，不显示数量／Manage 行）和五个控制入口。本页隐藏全局底部导航。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>拖动半径滑块，地图范围同步变化，可保存设置。</li>
-<li>点地图可移动围栏中心；可进入历史轨迹与电子打卡。</li>
+<li>切换宠物（默认第一只）；点围栏开关可启停当前围栏，关闭只保留范围不再告警。</li>
+<li>Find pet：选响铃时长，进入找宠模式，地图定位点变脉冲并显示倒计时。</li>
+<li>Listen：选录音时长，设备录音上传后生成一条语音片段（半实时，非通话）。</li>
+<li>Talk：按住说话（最长 10 秒），松开提示已发送、设备播放中。</li>
+<li>Vibrate：节奏（短／长／双）＋次数 1–5，另有召回快捷项。</li>
+<li>Shock：默认关闭，需完成 3 步准入（风险说明→体型与训练阶段→确认不能替代实体围栏），开启后可选档位与时长，执行后锁定 5 秒。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>地图与定位均为本地示意图，不做真实定位，不接入地图服务。</p><p class="from-phone">【手机框迁出】电子围栏为本地演示，不产生真实位置告警。</p></div>
+<div class="callout"><h3>演示范围</h3><p>地图、定位、语音与指令均为本地示意，不下发真实指令。</p><p class="from-phone">【手机框迁出】找宠／监听／对讲为演示状态流转，不产生真实音频。</p></div>
 </section>
 
-<!-- ===== History trajectory｜下方文字可修改 ===== -->
+<!-- ===== Manage fences｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-fences" data-en="Manage fences" data-page="fences" data-group="home" hidden>
+<h2>围栏管理</h2>
+<p class="lead">多围栏列表与下发同步状态。</p>
+<h3>页面构成</h3><p>顶部为宠物切换条（圆形头像＋名字，选中态蓝圈蓝字）；下方统计头显示 In use（正在使用的围栏，最多 1 个，带设备图标）／Active（已启用、占用设备槽位，最多 4 个）／Total（含草稿的全部围栏）；中部为围栏卡片，含名称、形状、面积、启用开关与同步状态，默认最多 4 张；底部为最近越界告警与轨迹入口。本页隐藏全局底部导航，末端以 Back to live view 返回控制台。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点头像切换宠物，围栏列表随之刷新；该宠物无设备时显示 Location device required 空态。</li>
+<li>点卡片进入编辑页；卡片右侧的胶囊就是开关——绿色 Active（滑块在右）点一下关闭并转为 Inactive，灰色 Inactive（滑块在左）点一下启用并下发，槽位已满时提示先关掉一个。</li>
+<li>同步失败的卡片以淡红描边和浅红底区分；右侧是两颗等高的圆形图标按钮：红色 ↻ 重试（点击重新下发并回到同步中），灰色 × 取消同步（点击后围栏转为 Inactive）。</li>
+<li>越界告警标注 hdop，精度差的一条直接标出 low accuracy。</li>
+<li>围栏超过 4 个时列表只展示前 4 张，点 Show N more 展开全部围栏并出现搜索栏，按名称筛选；Show less 收起。</li>
+<li>In use 同一时刻只有一个：取第一个已启用且已同步到设备的围栏（本月示例为 Home zone），标签留在围栏名称右侧，以蓝色脉冲点＋呼吸标签持续标示正在使用；卡片右侧仍是启停开关。</li>
+<li>In use 是纯文字标记（小圆点＋蓝字，无底色，明确不可点击）；只有 Active 胶囊带设备图标（数据已在设备中），Inactive 与 Sync failed 都不带。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>同步状态与告警为本地演示，不代表真实设备。</p><p class="from-phone">【演示器行为】刷新页面时六个示例围栏的启停与同步状态会回到初始态（Retry sync 恢复），自己新建的围栏保持不变。</p></div>
+</section>
+
+<section class="doc-page" id="doc-fence-edit" data-en="Fence editor" data-page="fence-edit" data-group="home" hidden>
+<h2>围栏编辑</h2>
+<p class="lead">在地图上画范围并按规则校验。</p>
+<h3>页面构成</h3><p>顶部为宠物选择（无智能胸背的宠物灰显）；地图上只有 4 个顶点手柄；其下为名称、Warning 开关（展开后为震动／电击复选框，勾选哪个才出现哪个的参数区）、底部两个按钮 Save／Save & Active；删除在右上角垃圾桶图标（仅编辑已有围栏时出现），点击弹确认框。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>只支持 4 点手绘：拖动 4 个顶点改变形状，边自交叉或超过 50 km² 时保存置灰并给出原因。</li>
+<li>顶部切换宠物即为该宠物新建围栏；选择没有智能胸背的宠物会弹出提示，并可直接去添加设备。</li>
+<li>开启 Warning 后以复选框勾选 Vibrate／Shock（可多选，至少一项）；勾选哪个，其正下方才出现该动作独立的「离开围栏超过 m 触发」与「预警间隔 min」两项设置。默认 Vibrate 为 5 m／5 min，Shock 为 10 m／10 min；两者参数互不影响，关闭总开关则折叠整区。</li>
+<li>Save 存为草稿（不占用设备槽位、不下发）；Save & Active 保存并启用、下发设备（槽位满时自动降为草稿并提示）。</li>
+<li>拖动 4 个顶点时，四边形中央实时显示当前面积（白色胶囊），随形状变化更新数字与位置；拖动框内部可整体移动四边形，越界自动限位。</li>
+<li>地图可用鼠标滚轮以指针位置为中心缩放（1×–2.8×）；放大后仍可拖动顶点或整体移动，面积按原始坐标计算。</li>
+<li>地图右上角搜索按钮默认折叠，点击展开搜索框；可按示例地点切换，底图名称、底色与道路随之更新。选中地点或点击地图其他位置自动折叠。</li>
+<li>Vibrate／Shock 参数区各可添加语音：选择音频文件或录音，生成条目后可试听或移除。</li>
+<li>Warning 区可将当前设置 Save current 存为方案；点方案即套用，× 删除。方案随围栏一起保存。</li>
+<li>面积小于 2,000 m² 可保存，但提示定位漂移可能误报。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>面积为示意换算（绘图区 = 1 km × 1 km），不用于真实地理计算。</p><p class="from-phone">【演示器行为】地点搜索、音频文件与录音均为离线演示，不接地图服务、不上传音频；桌面端滚轮模拟手势缩放。</p></div>
+</section>
+
 <section class="doc-page" id="doc-trajectory" data-en="History trajectory" data-page="trajectory" data-group="home" hidden>
 <h2>历史轨迹</h2>
 <p class="lead">回顾示例活动路线。</p>
