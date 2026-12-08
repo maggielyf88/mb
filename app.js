@@ -72,11 +72,14 @@ const devImg=t=>types[t]?.[1]||'home_dev_harness.jpg';
 const seed = () => ({version:1,selected:'lucky',profile:{name:'Kevin',avatar:'profile_avatar.jpg',location:'San Francisco, CA',bio:'A pet lover who enjoys sharing the daily moments with my furry friends.'},pets:[
  {id:'lucky',name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28,photo:'home_pet_lucky.jpg',scene:'real_lucky_rest.jpg',status:'Resting now'},
  {id:'milo',name:'Milo',type:'Dog',breed:'Labrador Retriever',sex:'Male',birth:'2024-03-10',weight:28,photo:'home_pet_milo.jpg',scene:'real_milo_play.jpg',status:'Walking now',abnormal:true,anomalies:[{label:'Persistent High Heart Rate',value:'125 bpm',note:'Sustained above normal canine range'}]},
- {id:'coco',name:'Coco',type:'Dog',breed:'Dachshund',sex:'Female',birth:'2022-09-12',weight:9,photo:'home_pet_coco.jpg',scene:'real_coco_sleep.jpg',status:'Playing now'}
+ {id:'coco',name:'Coco',type:'Dog',breed:'Dachshund',sex:'Female',birth:'2022-09-12',weight:9,photo:'home_pet_coco.jpg',scene:'real_coco_sleep.jpg',status:'Playing now'},
+ {id:'bobo',name:'Bobo',type:'Dog',breed:'Samoyed',sex:'Male',birth:'2025-01-18',weight:14,photo:'ins_p5.jpg',scene:'ins_p5.jpg',status:'Playing now'},
+ {id:'hamm',name:'Hamm',type:'Dog',breed:'Siberian Husky',sex:'Male',birth:'2024-11-05',weight:24,photo:'ins_p4.jpg',scene:'ins_p4.jpg',status:'Resting now'}
  ],devices:[
- {id:'harness',name:'Smart Harness',type:'harness',pet:'lucky',online:true,battery:90,serial:'001'},
+ {id:'harness',name:'Smart Harness',type:'harness',pet:'lucky',online:true,battery:90,collarBattery:76,serial:'001'},
  {id:'house',name:'Smart House',type:'house',pet:'lucky',online:true,battery:86,serial:'001'},
- {id:'harness2',name:'Smart Harness',type:'harness',pet:'milo',online:true,battery:74,serial:'001'}
+ {id:'harness2',name:'Smart Harness',type:'harness',pet:'milo',online:true,battery:74,collarBattery:68,serial:'001'},
+ {id:'house2',name:'Smart House',type:'house',pet:'coco',online:true,battery:78,serial:'001'}
 ],
  posts:authors.map((a,i)=>({id:'post'+i,author:a.id,body:['A quiet afternoon with my best friend. Every little moment matters. 🐾','Milo found a new favorite spot by the window. ☀️','Weekend adventures with this little explorer.','Our daily walk, a little longer today. 🌿','Happiness comes with four little paws.'][i],photos:[a.photo,'ins_p'+(i+2)+'.jpg'],tags:['PetLife',i%2?'CatLife':'DailyWalk'],likes:124+i*17,liked:false,saved:false,comments:[{name:'Kevin',text:'So lovely! 🐾'}],time:'Today'})).concat([0,1,2].map((i)=>({id:'my-post'+i,author:'me',body:['A little sunshine with Lucky. 🐾','Milo and his favorite window.','Coco is ready for a new adventure.'][i],photos:[['ins_p6.jpg','ins_p7.jpg','real_coco_sleep.jpg'][i]],tags:['PetLife'],likes:12+i*8,liked:false,saved:false,comments:[],time:'Yesterday'})).concat([
  {id:'op1',author:'oliver',body:'Morning sunbeam, right on schedule. ☀️',photos:['ins_p5.jpg'],tags:['PetLife','Cute'],likes:96,liked:false,saved:false,comments:[{name:'sophie.andduke',text:'That light is perfect!'}],time:'2 days ago'},
@@ -85,12 +88,12 @@ const seed = () => ({version:1,selected:'lucky',profile:{name:'Kevin',avatar:'pr
  {id:'op4',author:'oliver',body:'Waiting by the window for the mailman again.',photos:['ins_p4.jpg','real_lucky_rest.jpg'],tags:['Funny'],likes:74,liked:false,saved:false,comments:[],time:'5 days ago'},
  {id:'op5',author:'oliver',body:'Nap time is serious business.',photos:['coco_b2.jpg','milo_b.jpg'],tags:['PetLife','Cute'],likes:302,liked:false,saved:false,comments:[{name:'luna.daily',text:'Wish I could sleep like that.'}],time:'1 week ago'}
 ])),following:['sophie','luna'],friends:['sophie'],requests:[{author:'oliver',status:'pending'}],sentRequests:[],messagesRead:false,
- conversations:{},chats:{},consultations:[],records:[{id:'rec1',pet:'lucky',name:'Rabies vaccine',date:'2026-06-03',next:'2027-06-03',note:'Annual vaccination (sample)'}],geneticTests:[{id:'gt1',pet:'lucky',kitId:'MB-DNA-240618',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'ready',carrier:'FedEx',tracking:'9400 1102 3344 5566',submittedAt:'2026-10-12',shippingAt:'2026-10-14',testingAt:'2026-10-15',reportAt:'2026-10-29'},{id:'gt2',pet:'lucky',kitId:'MB-DNA-251102',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'submitted',carrier:'',tracking:'',submittedAt:'2026-11-14',shippingAt:'',testingAt:'',reportAt:''},{id:'gt3',pet:'milo',kitId:'MB-DNA-251020',petInfo:{name:'Milo',type:'Dog',breed:'Labrador Retriever',sex:'Male',birth:'2024-03-10',weight:28},status:'testing',carrier:'UPS',tracking:'9400 1102 8899 0011',submittedAt:'2026-11-02',shippingAt:'2026-11-04',testingAt:'2026-11-06',reportAt:''}],vaccinations:[{id:'vac1',pet:'lucky',name:'Rabies',date:'2026-06-03',next:'2027-06-03',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual vaccination'},{id:'vac2',pet:'lucky',name:'DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza)',date:'2026-04-18',next:'2027-04-18',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual booster'},{id:'vac3',pet:'lucky',name:'Bordetella (Kennel Cough)',date:'2026-08-21',next:'2026-12-21',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Every 6-12 months'},{id:'vac4',pet:'milo',name:'Rabies',date:'2026-02-11',next:'2027-02-11',dose:'1 mL',vet:'Bay Pet Care',note:'Annual vaccination'}],
- foods:[{id:'food1',name:'Daily Balance',brand:'MoonBack',type:'Dog'},{id:'food2',name:'Indoor Cat',brand:'Nature Care',type:'Cat'}],feeding:[{id:'feed1',pet:'lucky',name:'Breakfast',time:'08:00',grams:90,food:'food1',enabled:true},{id:'feed2',pet:'milo',name:'Dinner',time:'18:30',grams:45,food:'food2',enabled:true}],fences:{},shockEnabled:false,deviceOps:[],voiceClips:[],savedSounds:[],fencePrefs:{},warningPresets:[],geofences:[{id:'gf1',pet:'lucky',name:'Home zone',shape:'circle',center:{x:46,y:54},radius:150,points:[],enabled:true,sync:'active',updatedAt:'Nov 18 · 09:12'},{id:'gf2',pet:'lucky',name:'Grandma’s yard',shape:'quad',center:{x:70,y:38},radius:180,points:[{x:60,y:24},{x:84,y:30},{x:80,y:52},{x:56,y:44}],enabled:false,sync:'failed',updatedAt:'Nov 19 · 17:40'},{id:'gf3',pet:'milo',name:'Dog park',shape:'circle',center:{x:40,y:44},radius:220,points:[],enabled:true,sync:'active',updatedAt:'Nov 20 · 08:10'},{id:'gf4',pet:'lucky',name:'Back porch',shape:'circle',center:{x:28,y:70},radius:120,points:[],enabled:false,sync:'failed',updatedAt:'Nov 21 · 07:45'},{id:'gf6',pet:'lucky',name:'Cabin gate',shape:'circle',center:{x:78,y:66},radius:110,points:[],enabled:false,sync:'draft',updatedAt:'Nov 23 · 10:05'},{id:'gf5',pet:'lucky',name:'North trail',shape:'quad',center:{x:38,y:22},radius:160,points:[{x:24,y:12},{x:52,y:14},{x:50,y:36},{x:22,y:32}],enabled:false,sync:'draft',updatedAt:'Nov 22 · 16:20'},{id:'gf7',pet:'lucky',name:'Vet route',shape:'quad',center:{x:62,y:58},radius:140,points:[{x:54,y:48},{x:72,y:50},{x:70,y:68},{x:52,y:66}],enabled:false,sync:'draft',updatedAt:'Nov 24 · 08:40'},{id:'gf8',pet:'lucky',name:'Backyard training',kind:'training',plans:[{id:'pl1',start:'2026-11-30',end:'2026-12-31',from:'08:00',to:'08:30',repeat:'weekly',days:[1,3,5],every:2}],shape:'quad',center:{x:52,y:70},radius:120,points:[{x:42,y:62},{x:62,y:62},{x:62,y:78},{x:42,y:78}],enabled:false,sync:'draft',updatedAt:'Nov 29 · 18:20'},{id:'gf9',pet:'milo',name:'Puppy recall drill',kind:'training',plans:[{id:'pl2',start:'2026-10-06',end:'2026-11-10',from:'17:00',to:'17:30',repeat:'weekly',days:[2,4],every:2}],shape:'circle',center:{x:40,y:44},radius:110,points:[],enabled:false,sync:'draft',updatedAt:'Nov 10 · 17:40'}],checkins:[],translations:[],feedback:[],member:false,cart:0,notifications:true,notif:{device:{offline:true,battery:true,error:true},data:{collect:true,sync:true},service:{account:true,updates:true},community:{likes:true,comments:true,follows:true}},language:'Follow demo',firmware:{},healthChecks:{},emptyMode:false,quickOrder:['pets','translation','devices','fence','genetic'],quickOn:['pets','translation','devices','fence']
+ conversations:{},chats:{},consultations:[],records:[{id:'rec1',pet:'lucky',name:'Rabies vaccine',date:'2026-06-03',next:'2027-06-03',note:'Annual vaccination (sample)'}],geneticTests:[{id:'gt1',pet:'lucky',kitId:'MB-DNA-240618',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'ready',carrier:'FedEx',tracking:'9400 1102 3344 5566',submittedAt:'2026-10-12',shippingAt:'2026-10-14',testingAt:'2026-10-15',reportAt:'2026-10-29'},{id:'gt2',pet:'lucky',kitId:'MB-DNA-251102',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'submitted',carrier:'',tracking:'',submittedAt:'2026-11-14',shippingAt:'',testingAt:'',reportAt:''},{id:'gt3',pet:'bobo',kitId:'MB-DNA-251020',petInfo:{name:'Bobo',type:'Dog',breed:'Samoyed',sex:'Male',birth:'2025-01-18',weight:14},status:'testing',carrier:'UPS',tracking:'9400 1102 8899 0011',submittedAt:'2026-11-02',shippingAt:'2026-11-04',testingAt:'2026-11-06',reportAt:''}],vaccinations:[{id:'vac1',pet:'lucky',name:'Rabies',date:'2026-06-03',next:'2027-06-03',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual vaccination'},{id:'vac2',pet:'lucky',name:'DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza)',date:'2026-04-18',next:'2027-04-18',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual booster'},{id:'vac3',pet:'lucky',name:'Bordetella (Kennel Cough)',date:'2026-08-21',next:'2026-12-21',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Every 6-12 months'},{id:'vac4',pet:'milo',name:'Rabies',date:'2026-02-11',next:'2027-02-11',dose:'1 mL',vet:'Bay Pet Care',note:'Annual vaccination'}],
+ foods:[{id:'food1',name:'Daily Balance',brand:'MoonBack',type:'Dog'},{id:'food2',name:'Indoor Cat',brand:'Nature Care',type:'Cat'}],feeding:[{id:'feed1',pet:'lucky',name:'Breakfast',time:'08:00',grams:90,food:'food1',enabled:true},{id:'feed2',pet:'milo',name:'Dinner',time:'18:30',grams:45,food:'food2',enabled:true}],fences:{},shockEnabled:false,deviceOps:[],voiceClips:[],savedSounds:[],fencePrefs:{},warningPresets:[],geofences:[{id:'gf1',pet:'lucky',name:'Home zone',shape:'circle',center:{x:46,y:54},radius:150,points:[],enabled:true,sync:'active',updatedAt:'Nov 18 · 09:12'},{id:'gf2',pet:'lucky',name:'Grandma’s yard',shape:'quad',center:{x:70,y:38},radius:180,points:[{x:60,y:24},{x:84,y:30},{x:80,y:52},{x:56,y:44}],enabled:false,sync:'failed',updatedAt:'Nov 19 · 17:40'},{id:'gf3',pet:'milo',name:'Dog park',shape:'circle',center:{x:40,y:44},radius:220,points:[],enabled:true,sync:'active',updatedAt:'Nov 20 · 08:10'},{id:'gf4',pet:'lucky',name:'Back porch',shape:'circle',center:{x:28,y:70},radius:120,points:[],enabled:false,sync:'failed',updatedAt:'Nov 21 · 07:45'},{id:'gf6',pet:'lucky',name:'Cabin gate',shape:'circle',center:{x:78,y:66},radius:110,points:[],enabled:false,sync:'draft',updatedAt:'Nov 23 · 10:05'},{id:'gf5',pet:'lucky',name:'North trail',shape:'quad',center:{x:38,y:22},radius:160,points:[{x:24,y:12},{x:52,y:14},{x:50,y:36},{x:22,y:32}],enabled:false,sync:'draft',updatedAt:'Nov 22 · 16:20'},{id:'gf7',pet:'lucky',name:'Vet route',shape:'quad',center:{x:62,y:58},radius:140,points:[{x:54,y:48},{x:72,y:50},{x:70,y:68},{x:52,y:66}],enabled:false,sync:'draft',updatedAt:'Nov 24 · 08:40'},{id:'gf8',pet:'lucky',name:'Backyard training',kind:'training',plans:[{id:'pl1',start:'2026-11-30',end:'2026-12-31',from:'08:00',to:'08:30',repeat:'weekly',days:[1,3,5],every:2}],shape:'quad',center:{x:52,y:70},radius:120,points:[{x:42,y:62},{x:62,y:62},{x:62,y:78},{x:42,y:78}],enabled:false,sync:'draft',updatedAt:'Nov 29 · 18:20'},{id:'gf9',pet:'milo',name:'Puppy recall drill',kind:'training',plans:[{id:'pl2',start:'2026-10-06',end:'2026-11-10',from:'17:00',to:'17:30',repeat:'weekly',days:[2,4],every:2}],shape:'circle',center:{x:40,y:44},radius:110,points:[],enabled:false,sync:'draft',updatedAt:'Nov 10 · 17:40'}],checkins:[],translations:[],feedback:[],member:false,memberTier:'plus',memberPlan:null,dataServices:{},cart:0,notifications:true,notif:{device:{offline:true,battery:true,error:true},data:{collect:true,sync:true},service:{account:true,updates:true},community:{likes:true,comments:true,follows:true}},language:'Follow demo',firmware:{},healthChecks:{},emptyMode:false,quickOrder:['pets','translation','devices','fence','genetic'],quickOn:['pets','translation','devices','fence']
 });
 const STORE='moonback-interactive-offline-v1';
 let storageAvailable=true,state;
-try { const raw=JSON.parse(localStorage.getItem(STORE)||'null'); state=raw&&raw.version===1&&Array.isArray(raw.pets)&&Array.isArray(raw.devices)&&Array.isArray(raw.posts)?Object.assign(seed(),raw):seed(); state.devices=(state.devices||[]).filter(d=>d.type==='harness'||d.type==='house'); if(!state.devices.length||state.devAssign!==3){state.devices=seed().devices;state.devAssign=3;(state.pets||[]).forEach(p=>{const c=seed().pets.find(x=>x.id===p.id);if(c&&(p.breed==='British Shorthair'||p.breed==='Bichon Frise'))Object.assign(p,{type:c.type,breed:c.breed,weight:c.weight,status:c.status,scene:c.scene,anomalies:c.anomalies});});} } catch(e){state=seed();storageAvailable=false;}{const sp=seed().posts.filter(x=>!state.posts.some(p=>p&&p.id===x.id));if(sp.length)state.posts.push(...sp);}normalizeState(state);try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
+try { const raw=JSON.parse(localStorage.getItem(STORE)||'null'); state=raw&&raw.version===1&&Array.isArray(raw.pets)&&Array.isArray(raw.devices)&&Array.isArray(raw.posts)?Object.assign(seed(),raw):seed(); state.devices=(state.devices||[]).filter(d=>d.type==='harness'||d.type==='house'); if(!state.devices.length||state.devAssign!==4){state.devices=seed().devices;state.devAssign=4;(state.pets||[]).forEach(p=>{const c=seed().pets.find(x=>x.id===p.id);if(c&&(p.breed==='British Shorthair'||p.breed==='Bichon Frise'))Object.assign(p,{type:c.type,breed:c.breed,weight:c.weight,status:c.status,scene:c.scene,anomalies:c.anomalies});});} } catch(e){state=seed();storageAvailable=false;}{const sp=seed().posts.filter(x=>!state.posts.some(p=>p&&p.id===x.id));if(sp.length)state.posts.push(...sp);}normalizeState(state);try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){storageAvailable=false;$('#preview-state').textContent='● 会话模式 · 刷新可能重置';}}
 function normalizeState(s){
  const base=seed(),rawPosts=Array.isArray(s.posts)?s.posts:null;
@@ -104,11 +107,21 @@ function normalizeState(s){
  });});
  if(!s.posts.length)s.posts=base.posts;
  ['following','friends','requests','sentRequests','pets','devices','records','geneticTests','vaccinations','feeding','feedback','consultations','translations','checkins','geofences','deviceOps','voiceClips','savedSounds','warningPresets'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=base[k]||[];});
+ // 新宠物与基因检测归属迁移：Bobo / Hamm（2026-12-03）
+ if(s.petSeed!==2){(base.pets||[]).forEach(c=>{if(!s.pets.some(p=>p&&p.id===c.id))s.pets.push(Object.assign({},c));});const gb=(base.geneticTests||[]).find(g=>g.id==='gt3');if(gb){let gt=(s.geneticTests||[]).find(g=>g&&g.id==='gt3');if(!gt){gt=Object.assign({},gb,{petInfo:Object.assign({},gb.petInfo)});s.geneticTests.push(gt);}else{gt.pet=gb.pet;gt.petInfo=Object.assign({},gb.petInfo);}}s.petSeed=2;}
  // 已保存声音回填到翻译历史：旧缓存按文本 + 方向关联
  (s.savedSounds||[]).forEach(snd=>{const m=(s.translations||[]).find(t=>!t.soundId&&t.text===snd.text&&t.direction===snd.direction);if(m)m.soundId=snd.id;});
   // 设备命名迁移：旧版 Smart Dog Harness/House → Smart Harness/House
- (s.devices||[]).forEach(d=>{if(typeof d.name==='string')d.name=d.name.replace(/Smart\s+Dog\s+Harness/g,'Smart Harness').replace(/Smart\s+Dog\s+House/g,'Smart House');});
+ (s.devices||[]).forEach(d=>{if(typeof d.name==='string')d.name=d.name.replace(/Smart\s+Dog\s+Harness/g,'Smart Harness').replace(/Smart\s+Dog\s+House/g,'Smart House');if(d.type==='harness'&&typeof d.collarBattery!=='number')d.collarBattery=({harness:76,harness2:68}[d.id]||80);});
  if(!s.profile||typeof s.profile!=='object')s.profile=base.profile;
+ // 会员订阅：三档等级 + 按设备数据服务迁移（2026-12-07）
+ if(!['free','plus','pro'].includes(s.memberTier))s.memberTier=s.memberTier==='premium'?'pro':'plus';
+ if(!s.dataServices||typeof s.dataServices!=='object'||Array.isArray(s.dataServices))s.dataServices={};
+ Object.keys(s.dataServices).forEach(id=>{const d=s.dataServices[id];if(d&&!['month','year'].includes(d.cycle))Object.assign(d,{plan:'mobile',cycle:'month',price:9});});
+ if(s.memberPlan&&!['free','plus','pro'].includes(s.memberPlan.tier))s.memberPlan.tier=s.memberPlan.tier==='premium'?'pro':'plus';
+ if(s.memberPlan&&typeof s.memberPlan.auto!=='boolean')s.memberPlan.auto=false;
+ if(!s.memberPending||typeof s.memberPending!=='object'||!s.memberPending.tier)s.memberPending=null;
+ if(s.member&&!s.memberPlan)s.memberPlan={tier:s.memberTier,cycle:'auto-year',price:({free:0,plus:79.9,pro:159.9})[s.memberTier]||79.9};
  if(s.profile&&typeof s.profile==='object'&&!s.profile.avatar)s.profile.avatar='profile_avatar.jpg';
  ['conversations','chats','fences','firmware','healthChecks','fencePrefs'].forEach(k=>{if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]=base[k]||{};});
  {const dn=base.notif;s.notif=(s.notif&&typeof s.notif==='object')?s.notif:{};Object.keys(dn).forEach(k=>{s.notif[k]=Object.assign({},dn[k],(s.notif[k]&&typeof s.notif[k]==='object')?s.notif[k]:{});});if(typeof s.notifications!=='boolean')s.notifications=true;}
@@ -130,7 +143,7 @@ function normalizeState(s){
 
 const uploadedPhotos={}; let pendingPhotos=[],uploadGeneration=0,uploadReading=false,publishDraft={body:'',tags:''};
 let current={page:'home',params:new URLSearchParams()},previousHash='',toastTimer,operationTimer,bindDoneTimer,transLiveTimer,modalCallback,modalFocus;
-let view={topicPanelOpen:false,discoverTopic:'',appUpdateState:'',lgStep:'buttons',lgMode:'email',lgAgreed:false,lgCooldownUntil:0,devPick:'harness',feed:'for-you',profileTab:'posts',deviceFilter:'all',range:'today',date:'2026-10-29',loginMode:'phone',translationDirection:'human-pet',translationType:'Dog',transDir:{Dog:'human-pet',Cat:'human-pet'},transTypeOpen:false,transText:'',recording:false,translationResult:'',listen:false,talk:false,overlay:false,camera:'cam',firmwareStage:'ready',firmwareProgress:0,healthProgress:0,postImage:0,storyIndex:0,friendSearch:'',fenceRadius:150,fenceDraft:null,fePet:'',fenceAll:false,fenceFind:null,fenceListen:null,fenceShockStep:0,fenceShockLevel:1,fenceShockMs:400,fenceShockUntil:0,gtStep:'scan',gtKit:'',gtVet:'',gtPet:'',gtExpanded:{},fePlace:'park',feVoiceUrls:{},fenceSuggest:null,fenceSuggestSeen:{},fenceTrend:{},feAutoMatch:true,fePlanMode:'choose',feRepeatOpen:false,fenceAway:{},fenceAwayDemo:false};
+let view={topicPanelOpen:false,discoverTopic:'',appUpdateState:'',lgStep:'buttons',lgMode:'email',lgAgreed:false,lgCooldownUntil:0,devPick:'harness',feed:'for-you',profileTab:'posts',deviceFilter:'all',range:'today',hdTab:'baseline',date:'2026-10-29',loginMode:'phone',translationDirection:'human-pet',translationType:'Dog',transDir:{Dog:'human-pet',Cat:'human-pet'},transTypeOpen:false,transText:'',recording:false,translationResult:'',listen:false,talk:false,overlay:false,camera:'cam',firmwareStage:'ready',firmwareProgress:0,healthProgress:0,postImage:0,storyIndex:0,friendSearch:'',fenceRadius:150,fenceDraft:null,fePet:'',fenceAll:false,fenceFind:null,fenceListen:null,fenceShockStep:0,fenceShockLevel:1,fenceShockMs:400,fenceShockUntil:0,gtStep:'scan',gtKit:'',gtVet:'',gtPet:'',gtExpanded:{},fePlace:'park',feVoiceUrls:{},fenceSuggest:null,fenceSuggestSeen:{},fenceTrend:{},feAutoMatch:true,fePlanMode:'choose',feRepeatOpen:false,fenceAway:{},fenceAwayDemo:false,memberTab:'plan',memberTier:'plus',memberCycle:'month',memberUpTier:'',memberUpCycle:'year',memberDownTier:'',memberDownCycle:'month',memberDataDevices:[],memberDataCycles:{},memberAgree:true};
 let discoverSlidesTimer=null;
 function startDiscoverSlides(){
  clearInterval(discoverSlidesTimer);discoverSlidesTimer=null;
@@ -153,7 +166,7 @@ const docs=[...document.querySelectorAll('.doc-page')];
 const docMap=Object.fromEntries(docs.map(e=>[e.dataset.page,e]));
 const modules=[['login','账户','lock'],['home','首页','home'],['monitor','实时看护','camera'],['health','健康','health'],['ai','AI 管家','ai'],['discover','发现','discover'],['profile','我的','profile']];
 const moduleName=g=>(modules.find(x=>x[0]===g)||['','Home'])[1];
-const titles={home:'',health:'Health Analysis',ai:'AI Butler',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details',report:'Professional report',records:'Health records','record-edit':'Health record',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report',vaccines:'Vaccination Records','vaccine-add':'Add vaccination record','device-bind':'Bind a device',training:'Training records','training-report':'Training Report'};
+const titles={home:'',health:'Health Analysis',ai:'AI Butler',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details','health-data':'Health Data',report:'Professional report',records:'Health records','record-edit':'Health record',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus','membership-upgrade':'Upgrade plan','membership-downgrade':'Downgrade plan',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report',vaccines:'Vaccination Records','vaccine-add':'Add vaccination record','device-bind':'Bind a device',training:'Training records','training-report':'Training Report'};
 Object.assign(titles,{privacy:'Privacy Policy',terms:'Terms of Service'});
 const pet=()=>state.pets.find(p=>p.id===state.selected)||state.pets[0]||null;
 const petName=id=>(state.pets.find(p=>p.id===id)||{}).name||'Unlinked';
@@ -209,7 +222,7 @@ function showHarnessSpec(){
   const id=String(idEl?.value||'868681071353013').trim();
   const interval=Number(ivEl?.value||30);
   const linked=petEl?String(petEl.value||''):(pet()?.id||'');
-  state.devices.push({id:uid(),name:'Smart Harness',type:'harness',serial:id,pet:linked,online:true,battery:100});
+  state.devices.push({id:uid(),name:'Smart Harness',type:'harness',serial:id,pet:linked,online:true,battery:100,collarBattery:100});
   save();toast('Smart Harness added · report interval '+interval+'s');render(true);
  },harnessSpecHtml());tidyDeviceModal();
 }
@@ -250,7 +263,82 @@ function home(){const p=pet(),m=metrics();const sleepText=Math.floor(m.sleep)+'h
 <div class="section-heading home-section"><h3>Quick Access</h3><button class="text-btn" type="button" data-action="quick-settings">See All</button></div><div class="quick-grid">${quickVisible().map(x=>x.k==='fence'?`<button class="quick" data-action="fence-entry"><span class="quick-bubble">${quickIcon(x)}</span><span>${x.t}</span></button>`:navButton(x.r,`<span class="quick-bubble">${quickIcon(x)}</span><span>${x.t}</span>`,'quick')).join('')}</div>
 ${heading('Focus on '+esc(p?p.name:'Lucky')).replace('class="section-heading"','class="section-heading home-section"')}<button class="focus-card" data-go="ai?prompt=sleep"><span class="focus-dot">!</span><span>Sleep was slightly longer than usual.</span>${icon('arrow')}</button>
 ${heading(state.selected==='all'?'All Devices':(p?esc(p.name)+'’s Devices':'My Devices'),'devices','All Devices').replace('class="section-heading"','class="section-heading home-section"')}${relatedDevices().map(deviceCard).join('')||empty('No devices yet','Add a device to start tracking.')}${action('add-device-menu',icon('plus')+' Add Device','secondary')}`;}
-function health(){if(needPet())return needPet();const p=pet(),m=metrics();return `<div class="health-pet">${img(p.photo,'',p.name)}<div class="grow"><select aria-label="Current pet on Health" data-change="select-pet">${petOptions().map(([v,t])=>`<option value="${esc(v)}" ${v===p.id?'selected':''}>${esc(t)}</option>`).join('')}</select><small class="muted">${esc(p.breed)} · ${esc(p.weight)} kg</small></div>${ib('clock','Health records','data-go="records"')}</div>${navButton('report','View Professional Health Report','primary')}${rangeSelect()}<div class="row between"><h3 class="serif">${view.range==='week'?'This week’s overview':'Today’s situation'}</h3><span class="muted">${view.range==='date'?esc(view.date):'Today'}</span></div><div class="metric-grid">${['steps','activity','heart','sleep'].map(k=>{const w=k==='heart'&&p.abnormal;return navButton('metric?kind='+k,`<span class="label">${metricInfo[k][0]}</span><b>${typeof m[k]==='number'&&!Number.isInteger(m[k])?m[k].toFixed(1):m[k].toLocaleString()} <small>${metricInfo[k][1]}</small></b><span class="badge${w?' warn':''}">${w?'High':'Normal'}</span>`,'metric'+(w?' warn':''));}).join('')}</div>${heading('Vital signs')}<div class="card">${['temp','breath','hrv'].map(k=>`<button class="list-row" data-go="metric?kind=${k}"><span class="grow">${metricInfo[k][0]}</span><b>${m[k]} <small>${metricInfo[k][1]}</small></b>${icon('arrow')}</button>`).join('')}</div><div class="card"><div class="row between"><h4>Daily steps</h4>${navButton('metric?kind=steps','View details')}</div>${chart('steps')}</div><div class="card"><div class="row between"><h4>Sleep</h4><span class="badge">Good</span></div>${chart('sleep')}</div>${navButton('metric?kind=bowel','Toileting · Digestion','secondary')}${action('health-check',icon('health')+' Start health check','primary')}${view.healthProgress?`<div class="progress"><span style="width:${view.healthProgress}%"></span></div><p class="muted">${view.healthProgress===100?'Check complete · all metrics updated':'Checking… '+view.healthProgress+'%'}</p>`:''}${state.healthChecks[p.id]?`<p class="muted">Last check: ${esc(state.healthChecks[p.id])}</p>`:''}${navButton('records','Health & vaccine records','secondary')}${navButton('vets','Consult a vet','secondary')}`;}
+
+/* ===== Health data · 7-day baseline & analysis (2026-12-03) ===== */
+const HD_DAYS=['10/23','10/24','10/25','10/26','10/27','10/28','10/29'];
+const HD_METRICS=[
+ {k:'steps',label:'Daily steps',unit:'steps',u:'harness'},
+ {k:'active',label:'Active time',unit:'h',u:'harness'},
+ {k:'sleep',label:'Sleep duration',unit:'h',u:'sleep'},
+ {k:'bed',label:'In-bed time',unit:'h',u:'house'},
+ {k:'rest',label:'Resting time',unit:'h',u:'house'},
+ {k:'heart',label:'Heart rate',unit:'bpm',u:'vital'},
+ {k:'breath',label:'Breathing rate',unit:'breaths/min',u:'vital'},
+ {k:'temp',label:'Body temperature',unit:'°C',u:'vital'},
+ {k:'hrv',label:'HRV',unit:'ms',u:'vital'}
+];
+const HD_BASE={steps:[5462,3210,4820],active:[2.5,1.8,2.2],sleep:[8.5,12.2,9.1],bed:[9.2,10.6,10.1],rest:[11.4,13.2,12.3],heart:[98,125,105],breath:[22,25,24],temp:[38.5,38.3,38.6],hrv:[42,38,45]};
+function hdCaps(p){const ds=(state.devices||[]).filter(d=>d.pet===p?.id);return{harness:ds.some(d=>d.type==='harness'),house:ds.some(d=>d.type==='house'),genetic:(state.geneticTests||[]).some(g=>g.pet===p?.id)};}
+function hdRows(p){const c=hdCaps(p);return HD_METRICS.filter(m=>m.u==='harness'?c.harness:m.u==='house'?c.house:(c.harness||c.house));}
+function hdIdx(p){return p?.id==='milo'?1:p?.id==='coco'?2:0;}
+function hdValue(p,k,i){const b=HD_BASE[k][hdIdx(p)],pat=[-5,-2,3,0,4,-1,2][i];
+ if(k==='steps')return Math.round(b*(1+pat/100)).toLocaleString();
+ if(k==='heart')return String(Math.round(b+pat*0.7));
+ if(k==='breath')return String(Math.round(b+pat*0.15));
+ if(k==='hrv')return String(Math.round(b+pat*0.3));
+ return (b+pat*(k==='temp'?0.02:0.05)).toFixed(1);}
+function hdTone(k){const m={steps:['#eaf7ef','#2fae61','#1d7b43'],active:['#fff2e6','#e08b34','#a85d1d'],sleep:['#f0edfb','#7b6bd6','#5d51ad'],bed:['#edf3fb','#628bd1','#446aa8'],rest:['#eef8f7','#4ba89b','#347f75'],heart:['#fdeeee','#d65757','#ad3e3e'],breath:['#eaf5fd','#4b95c9','#36779f'],temp:['#fff1e8','#e18a4f','#b96b32'],hrv:['#f4edfb','#a36ad1','#7e4ba8']};return m[k]||m.steps;}
+function hdGoal(k){return ({steps:10000,active:4,sleep:8,bed:10,rest:12,heart:120,breath:24,temp:38.5,hrv:45})[k]||1;}
+function hdFmt(k,v){if(k==='steps')return Math.round(v).toLocaleString();if(k==='heart'||k==='breath'||k==='hrv')return String(Math.round(v));return Number(v).toFixed(1);}
+function hdAvg(p,k){return HD_DAYS.reduce((s,_,i)=>s+Number(hdValue(p,k,i).replace(/,/g,'')),0)/HD_DAYS.length;}
+function hdArt(k){const a={
+ steps:`<svg viewBox="0 0 48 48" fill="currentColor"><ellipse cx="14" cy="16" rx="4" ry="5"/><ellipse cx="24" cy="11" rx="4" ry="5"/><ellipse cx="34" cy="16" rx="4" ry="5"/><path d="M24 20c-8 0-13 6-13 12 0 5 4 8 13 8s13-3 13-8c0-6-5-12-13-12z"/></svg>`,
+ active:`<svg viewBox="0 0 48 48" fill="currentColor"><path d="M27 4c2 10-5 12-5 19 0 4 2 6 5 6s5-2 5-6c5 4 8 9 8 14 0 8-6 13-13 13S14 39 14 31c0-9 7-13 7-21 2 3 4 5 6 6 1-4 2-8 0-12z"/></svg>`,
+ sleep:`<svg viewBox="0 0 48 48" fill="currentColor"><path d="M30 6a17 17 0 1 0 12 27A18 18 0 0 1 30 6z"/><path d="M10 8l1.8 4.2L16 14l-4.2 1.8L10 20l-1.8-4.2L4 14l4.2-1.8z"/></svg>`,
+ bed:`<svg viewBox="0 0 48 48" fill="currentColor"><path d="M8 20L24 8l16 12v18H8z"/><rect x="13" y="27" width="22" height="9" rx="3" fill="#fff"/><path d="M16 22h16v3H16z" fill="#fff"/></svg>`,
+ rest:`<svg viewBox="0 0 48 48" fill="currentColor"><path d="M15 32a9 9 0 0 1 1.5-17.8A12 12 0 0 1 39 19a7.5 7.5 0 0 1-2 13z"/><circle cx="35" cy="10" r="2.5"/></svg>`,
+ heart:`<svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 42S7 30 7 18.5C7 11 11.5 7 17 7c4 0 6.5 2.5 7 5.5C24.5 9.5 27 7 31 7c5.5 0 10 4 10 11.5C41 30 24 42 24 42z"/><path d="M11 23h7l3-5 4 10 3-5h9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ breath:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M7 17c6-6 12 6 18 0s10-3 16 0"/><path d="M8 26c6-6 12 6 18 0s10-3 14 0"/><path d="M12 35c5-5 10 4 15 0s8-2 11 0"/></svg>`,
+ temp:`<svg viewBox="0 0 48 48" fill="currentColor"><path d="M21 6a5 5 0 0 1 10 0v21a11 11 0 1 1-10 0z"/><circle cx="26" cy="36" r="5.5" fill="#fff"/><path d="M24 12h4v19h-4z" fill="#fff"/></svg>`,
+ hrv:`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 27h8l4-12 6 24 5-18 4 8h11"/></svg>`
+};return a[k]||a.steps;}
+function hdCards(p,rows){const latest=m=>hdValue(p,m.k,6),lead=rows.find(m=>m.k==='steps')||rows.find(m=>m.k==='heart')||rows.find(m=>m.k==='sleep')||rows[0],lv=latest(lead),pct=Math.max(8,Math.min(100,Math.round(Number(String(lv).replace(/,/g,''))/hdGoal(lead.k)*100))),tone=hdTone(lead.k),level=pct>=85?'HIGH':pct>=55?'MODERATE':'LOW',rest=rows.filter(m=>m!==lead),C=2*Math.PI*31,dash=(C*pct/100).toFixed(1);return `<div class="hd-dash"><div class="hd-hero" style="--tone:${tone[1]};--tone-deep:${tone[2]};--tone-bg:${tone[0]}"><div class="hd-hero-main"><div class="hd-hero-label">${esc(lead.label)} · ${HD_DAYS[6]}</div><div class="hd-hero-value">${esc(lv)} <small>${esc(lead.unit)}</small></div><div class="hd-hero-avg">7-DAY AVG <b>${hdFmt(lead.k,hdAvg(p,lead.k))} ${esc(lead.unit)}</b></div><div class="hd-meter"><div class="hd-meter-bar"><i style="width:${pct}%"></i></div><span>${level}</span></div></div><div class="hd-ring-wrap"><svg class="hd-ring" viewBox="0 0 78 78" aria-hidden="true"><circle class="hd-ring-track" cx="39" cy="39" r="31"/><circle class="hd-ring-value" cx="39" cy="39" r="31" stroke-dasharray="${dash} ${C.toFixed(1)}"/></svg><div class="hd-ring-label"><b>${pct}%</b><small>of goal</small></div></div></div>${rest.length?`<div class="hd-mini-grid">${rest.map(m=>{const c=hdTone(m.k),a=hdAvg(p,m.k);return `<div class="hd-mini" style="--tone:${c[1]};--tone-deep:${c[2]};--tone-bg:${c[0]}"><div class="hd-mini-top"><span>${esc(m.label)}</span>${hdArt(m.k)}</div><b>${esc(latest(m))} <small>${esc(m.unit)}</small></b><div class="hd-mini-foot"><span>7-DAY AVG</span><em>${hdFmt(m.k,a)} ${esc(m.unit)}</em></div></div>`;}).join('')}</div>`:''}</div>`;}
+function hdAnalysis(p,rows){const out=[],has=k=>rows.some(m=>m.k===k),val=(k,i)=>Number(hdValue(p,k,i).replace(/,/g,'')),avg=k=>(HD_DAYS.reduce((s,_,i)=>s+val(k,i),0)/HD_DAYS.length);
+ if(has('steps'))out.push(`Daily steps averaged ${Math.round(avg('steps')).toLocaleString()} over the 7-day baseline.`);
+ if(has('sleep'))out.push(`Sleep averaged ${avg('sleep').toFixed(1)} h per day.`);
+ if(has('heart'))out.push(`Heart rate averaged ${Math.round(avg('heart'))} bpm.`);
+ if(!out.length)out.push('Not enough health data to generate a summary.');
+ const chg=[];
+ if(has('steps')){const d=Math.round((val('steps',6)-val('steps',0))/val('steps',0)*100);chg.push(`Daily steps ${d>=0?'rose':'fell'} ${Math.abs(d)}% from 10/23 to 10/29.`);}
+ if(has('sleep')){const d=Number((val('sleep',6)-val('sleep',0)).toFixed(1));chg.push(`Sleep duration ${d>=0?'increased':'decreased'} ${Math.abs(d).toFixed(1)} h.`);}
+ if(!chg.length)chg.push('No trend available for this pet yet.');
+ return{summary:out.join(' '),changes:chg.join(' '),attention:p.abnormal&&has('heart')?'Heart rate stayed above the typical canine range on most days.':''};}
+function healthGenetic(p){const gs=(state.geneticTests||[]).filter(g=>g&&g.pet===p?.id).sort((a,b)=>String(b.submittedAt||'').localeCompare(String(a.submittedAt||'')));if(!gs.length)return '';
+ return `<div class="hd-gene"><div class="row between"><h4>Genetic test results</h4>${navButton('genetic','All tests')}</div>${gs.map(g=>{const st=gtStatus[g.status]||gtStatus.submitted,ready=g.status==='ready';return `<div class="hd-gene-row"><span class="grow"><b>${icon('dna')} ${esc(g.kitId)}</b><small class="muted">${esc((g.petInfo||{}).name||p.name)} · ${esc(g.submittedAt||'—')}</small></span><span class="badge ${st.cls}">${st.label}</span>${ready?navButton('genetic-report?id='+esc(g.id),'View report'):navButton('genetic','View progress')}</div>`;}).join('')}</div>`;}
+function hdDeviceInfo(p){const ds=(state.devices||[]).filter(d=>d&&d.pet===p?.id);if(!ds.length)return `<p class="muted hd-lead">No linked device</p>`;
+ return `<div class="hd-devices">${ds.map(d=>{const h=d.type==='harness',name=h?'Smart Harness':'Smart House',bat=(v,label)=>`<span class="hd-dev-bat${Number(v)<20?' low':''}">${icon('battery')}<span>${label} <b>${Number(v)||0}%</b></span></span>`;return `<div class="hd-dev"><div class="hd-dev-top"><b>${icon('battery')} ${esc(name)}</b><small>${d.online?'Online':'Offline'}</small></div><div class="hd-dev-bats">${bat(d.battery,h?'Harness battery':'Battery')}${h?bat(d.collarBattery,'Collar battery'):''}</div></div>`;}).join('')}</div>`;}
+function healthData(){if(needPet())return needPet();const p=pet(),tab=view.hdTab==='analysis'?'analysis':'baseline',cap=hdCaps(p),rows=hdRows(p),a=hdAnalysis(p,rows);
+ const tabs=segments([['baseline','7-day baseline'],['analysis','Data & analysis']],tab,'hd-tab');
+ const src=[cap.harness?'Smart Harness':'',cap.house?'Smart House':''].filter(Boolean).join(' + ')||'No device';
+ const lead=hdDeviceInfo(p);
+ const content=!rows.length?empty('No health data yet',cap.genetic?'No device is linked to '+esc(p.name)+' yet. Health data will appear once a Smart Harness or Smart House is linked.':'Add a Smart Harness or Smart House to start collecting health data.','devices','Add device')
+  :`${hdCards(p,rows)}<div class="hd-src"><span>Source</span><b>${esc(src)}</b></div>`;
+ const analysis=tab!=='analysis'?'':(!rows.length?`<p class="muted hd-note">Not enough health data to generate a summary.</p>`:`<div class="hd-card"><h4>Health summary</h4><p class="muted">${esc(a.summary)}</p></div><div class="hd-card"><h4>Important changes</h4><p class="muted">${esc(a.changes)}</p></div>${a.attention?`<div class="hd-card warn"><h4>Needs attention</h4><p class="muted">${esc(a.attention)}</p></div>`:''}<p class="muted hd-note">Rule-based demo analysis only. Not a medical diagnosis.</p>`);
+ return `${petStrip(false,false)}${tabs}${lead}${content}${analysis}${healthGenetic(p)}`;}
+
+function health(){
+ if(needPet())return needPet();
+ const p=pet(),m=metrics(),keys=hdRows(p).map(x=>x.k),has=k=>keys.includes(k),cap=hdCaps(p),gene=healthGenetic(p);
+ const head=`<div class="health-pet">${img(p.photo,'',p.name)}<div class="grow"><select aria-label="Current pet on Health" data-change="select-pet">${petOptions().map(([v,t])=>`<option value="${esc(v)}" ${v===p.id?'selected':''}>${esc(t)}</option>`).join('')}</select><small class="muted">${esc(p.breed)} · ${esc(p.weight)} kg</small></div>${ib('clock','Health records','data-go="records"')}</div>`;
+ const links=`${navButton('report','View Professional Health Report','primary')}${navButton('health-data',icon('chart')+' View 7-day health data','secondary')}`;
+ const tail=`${navButton('records','Health & vaccine records','secondary')}${navButton('vets','Consult a vet','secondary')}`;
+ if(!keys.length)return head+links+rangeSelect()+gene+empty('No device health data yet',cap.genetic?'Genetic test results are shown above. Link a Smart Harness or Smart House to start collecting activity, sleep and vital signs.':'Add a Smart Harness or Smart House to start collecting health data.','devices','Add device')+tail;
+ const grid=['steps','activity','heart','sleep'].filter(has).map(k=>{const w=k==='heart'&&p.abnormal;return navButton('metric?kind='+k,`<span class="label">${metricInfo[k][0]}</span><b>${typeof m[k]==='number'&&!Number.isInteger(m[k])?m[k].toFixed(1):m[k].toLocaleString()} <small>${metricInfo[k][1]}</small></b><span class="badge${w?' warn':''}">${w?'High':'Normal'}</span>`,'metric'+(w?' warn':''));}).join('');
+ const vital=has('temp')||has('breath')||has('hrv')?heading('Vital signs')+`<div class="card">${['temp','breath','hrv'].filter(has).map(k=>`<button class="list-row" data-go="metric?kind=${k}"><span class="grow">${metricInfo[k][0]}</span><b>${m[k]} <small>${metricInfo[k][1]}</small></b>${icon('arrow')}</button>`).join('')}</div>`:'';
+ const stepsCard=has('steps')?`<div class="card"><div class="row between"><h4>Daily steps</h4>${navButton('metric?kind=steps','View details')}</div>${chart('steps')}</div>`:'';
+ const sleepCard=has('sleep')?`<div class="card"><div class="row between"><h4>Sleep</h4><span class="badge">Good</span></div>${chart('sleep')}</div>`:'';
+ return head+links+rangeSelect()+`<div class="row between"><h3 class="serif">${view.range==='week'?'This week’s overview':'Today’s situation'}</h3><span class="muted">${view.range==='date'?esc(view.date):'Today'}</span></div><div class="metric-grid">${grid}</div>`+vital+stepsCard+sleepCard+gene+`${action('health-check',icon('health')+' Start health check','primary')}${view.healthProgress?`<div class="progress"><span style="width:${view.healthProgress}%"></span></div><p class="muted">${view.healthProgress===100?'Check complete · all metrics updated':'Checking… '+view.healthProgress+'%'}</p>`:''}${state.healthChecks[p.id]?`<p class="muted">Last check: ${esc(state.healthChecks[p.id])}</p>`:''}`+tail;
+}
 function ai(){
  if(needPet())return needPet();
  const p=pet(),msgs=state.conversations[p.id]||[],at=view.aiAttach;
@@ -283,7 +371,7 @@ function sharePage(){
 }
 function authorPage(){const a=author(param('id'));if(a.id==='me')return profile();const posts=state.posts.filter(p=>p.author===a.id);const left=[],right=[];posts.forEach((p,i)=>{(i%2?right:left).push(discoverCard(p,i,discoverTopicOf(p,i),i));});const feed=posts.length?`<div class="up-feed"><div class="ds-grid">${right.length?`<div class="ds-col">${left.join('')}</div><div class="ds-col">${right.join('')}</div>`:`<div class="ds-col">${left.join('')}</div>`}</div></div>`:empty('No posts yet','This user has not shared anything.');return `<div class="up-card"><div class="up-head">${img(a.avatar,'up-avatar',a.name)}<span class="up-id"><b>${esc(a.name)}</b><span class="up-loc">${icon('pin')}${esc(a.location)}</span></span>${icon('arrow')}</div><h4 class="up-about">About me</h4><p class="up-bio">${esc(a.bio)}</p><div class="up-stats"><div><small>Posts</small><b>${posts.length}</b></div><div><small>Followers</small><b>${a.followers||0}</b></div></div></div>${feed}`;}
 function postGrid(posts){return posts.length?`<div class="post-grid">${posts.map(p=>navButton('post?id='+p.id,img(postPhotos(p)[0]||'','','Open post'),'')).join('')}</div>`:empty('Nothing here yet','Share a post or like something you love.','discover','Explore community');}
-function profile(){const p=state.profile||{},gts=state.geneticTests||[],gNew=gts.filter(t=>t&&t.unseen!==false).length,posts=(state.posts||[]).filter(x=>x&&(view.profileTab==='liked'?x.liked:x.author==='me'));return `<div class="ph-row"><button class="ph-ava" data-action="avatar-view" aria-label="View profile photo">${img(p.avatar||'profile_avatar.jpg','avatar lg',p.name)}</button><div class="grow"><div class="ph-name"><strong>${esc(p.name)}</strong><button class="ph-edit" data-go="personal" aria-label="Edit profile" title="Edit profile">${icon('edit')}</button></div><span class="muted ph-loc">${icon('pin')}${esc(p.location)}</span></div></div><h4>About me</h4><p class="muted">${esc(p.bio)}</p><div class="stat-row">${navButton('friends?kind=posts',`<small>Posts</small><b>${(state.posts||[]).filter(p=>p&&p.author==='me').length}</b>`,'')}${navButton('friends?kind=followers',`<small>Followers</small><b>46</b>`,'')}</div><button class="device-card pets-card" data-go="pets"><span class="grow"><b>My pets (${(state.pets||[]).length})</b></span>${(state.pets||[]).slice(0,3).map(p=>img(p.photo,'avatar',p.name)).join('')}${icon('arrow')}</button><button class="device-card" data-go="genetic?all=1"><span class="grow"><b>Genetic Test (${gts.length})${gNew?`<span class="gt-new">${gNew} new</span>`:''}</b></span>${icon('dna')}${icon('arrow')}</button><button class="device-card" data-go="training"><span class="grow"><b>Training records</b></span>${icon('chart')}${icon('arrow')}</button>${segments([['posts','Moments'],['liked','Liked']],view.profileTab,'profile-tab')}${postGrid(posts)}${navButton('publish','Share a moment','secondary')}${state.member?'':''}`;}
+function profile(){const p=state.profile||{},gts=state.geneticTests||[],gNew=gts.filter(t=>t&&t.unseen!==false).length,posts=(state.posts||[]).filter(x=>x&&(view.profileTab==='liked'?x.liked:x.author==='me'));return `<div class="ph-row"><button class="ph-ava" data-action="avatar-view" aria-label="View profile photo">${img(p.avatar||'profile_avatar.jpg','avatar lg',p.name)}</button><div class="grow"><div class="ph-name"><strong>${esc(p.name)}</strong><button class="ph-edit" data-go="personal" aria-label="Edit profile" title="Edit profile">${icon('edit')}</button></div><span class="muted ph-loc">${icon('pin')}${esc(p.location)}</span></div></div><button class="mb-entry" data-go="membership">${icon('crown')}<span class="grow">Upgrade / Renew Membership</span>${icon('arrow')}</button><h4>About me</h4><p class="muted">${esc(p.bio)}</p><div class="stat-row">${navButton('friends?kind=posts',`<small>Posts</small><b>${(state.posts||[]).filter(p=>p&&p.author==='me').length}</b>`,'')}${navButton('friends?kind=followers',`<small>Followers</small><b>46</b>`,'')}</div><button class="device-card pets-card" data-go="pets"><span class="grow"><b>My pets (${(state.pets||[]).length})</b></span>${(state.pets||[]).slice(0,3).map(p=>img(p.photo,'avatar',p.name)).join('')}${icon('arrow')}</button><button class="device-card" data-go="genetic?all=1"><span class="grow"><b>Genetic Test (${gts.length})${gNew?`<span class="gt-new">${gNew} new</span>`:''}</b></span>${icon('dna')}${icon('arrow')}</button><button class="device-card" data-go="training"><span class="grow"><b>Training records</b></span>${icon('chart')}${icon('arrow')}</button>${segments([['posts','Moments'],['liked','Liked']],view.profileTab,'profile-tab')}${postGrid(posts)}${navButton('publish','Share a moment','secondary')}${state.member?'':''}`;}
 function pets(){return `${state.pets.map(p=>`<button class="device-card" data-go="pet-detail?id=${esc(p.id)}">${img(p.photo,'',p.name)}<span class="info"><b>${esc(p.name)}</b>${p.abnormal?'<span class="badge warn">High HR</span>':''}<small>${esc(p.type)} · ${esc(p.breed)}<br>${esc(p.weight)} kg</small></span>${icon('arrow')}</button>`).join('')||empty('No pets yet','Add a pet to start tracking.')}${navButton('pet-edit',icon('plus')+' Add Pet','primary')}`;}
 const PET_ANGLES=[['front','Front'],['left','Left side'],['right','Right side'],['back','Back'],['top','Top'],['bottom','Bottom'],['leftDiag','Left diagonal'],['rightDiag','Right diagonal']];
 const petPhotoSlots={};
@@ -1414,7 +1502,7 @@ function genetic(){
    <div class="gt-track${expanded?'':' collapsed'}" data-gt-track="${g.id}">${steps}</div>
    <div class="gt-actions">${act}</div>
   </div>`;};
- return `<p class="muted">${showAll?'All DNA test kits and reports':'DNA test kits and reports for '+esc(p.name)}.</p>`
+ return `${petStrip(false,false)}<p class="muted">${showAll?'All DNA test kits and reports':'DNA test kits and reports for '+esc(p.name)}.</p>`
   +(list.length?list.map(card).join(''):empty('No genetic tests yet','Tap + at the top right to add a kit and track your pet’s DNA test and report.'))
   +`<p class="muted gt-note">Status flow: Sample submitted → Shipping (enter tracking number) → Testing in progress (read-only) → Report ready. Sample data only.</p>`;
 }
@@ -1672,7 +1760,87 @@ function help(){return HELP_TOPICS.map(g=>`<h4 class="help-cat">${esc(g.cat)}</h
 function helpArticle(){const a=helpFind(param('id'));if(!a)return empty('Article not found','Pick a topic from Help & Feedback.','help');return `<h2 class="serif" style="margin:6px 0 4px">${esc(a.title)}</h2><p class="muted" style="margin:0 0 12px">${esc(a.cat)}</p><div class="card">${a.body.map(t=>`<p class="help-p">${esc(t)}</p>`).join('')}</div>`;}
 function about(){return `<div class="center" style="padding:30px 0">${img('home_logo.png','','MoonBack')}<h2 class="serif">Care beyond<br>the everyday.</h2><p class="muted">MoonBack · Version 1.0</p></div><div class="card"><p style="font-size:13px;line-height:1.75;color:#55606c;margin:0">MoonBack is a pet care technology company. We design smart devices and AI tools that help dog owners understand their companions better — from daily activity and sleep to long-term health.</p></div>`;}
 function agreement(){return `<div class="lg-doc"><h2>Legal</h2><p class="muted">MoonBack · Version 1.0</p><div class="setting-group">${row('Privacy Policy','privacy','lock')}${row('Terms of Service','terms','lock')}</div></div>`;}
-function membership(){return `<div class="card soft center">${icon('crown')}<h2 class="serif">A little more care.</h2><p class="muted">MoonBack Plus</p></div><div class="card"><h4>Membership benefits</h4><p class="muted">Health trends, in-depth reports and dedicated service entries. Pick the plan that fits you.</p></div>${form('membership',selectField('Choose plan','plan',[['monthly','Monthly · $29 / mo'],['yearly','Yearly · $199 / yr']],'monthly'),'Try membership')}${state.member?'':''}`;}
+/* ===== Membership subscription（2026-12-07） ===== */
+const MB_TIERS={
+ free:{name:'Free',quota:'2,000',note:'Free benefits',benefits:[['2,000 AI chats / month',1],['Basic health report',1],['30-day history',1],['AI vet consultations',0]]},
+ plus:{name:'Plus',quota:'5,000',note:'Includes all Free benefits, plus',benefits:[['5,000 AI chats / month',1],['50 AI vet consults / month',1],['Full report (basic data + analysis)',1],['180-day history · abnormal data kept long term',1]]},
+ pro:{name:'Pro',quota:'5,000',note:'Includes all Plus benefits, plus',benefits:[['5,000 AI chats / month',1],['200 AI vet consults',1],['Full report (basic data + analysis)',1],['365-day history · abnormal data kept long term',1]]}
+};
+const MB_ORDER=['free','plus','pro'];
+const MB_CYCLES=[['auto-month','Auto Monthly','/mo'],['auto-year','Auto Yearly','/yr'],['month','Monthly','/mo'],['year','Yearly','/yr']];
+const MB_PRICES={free:{'auto-month':0,'auto-year':0,month:0,year:0},plus:{'auto-month':7.99,'auto-year':79.9,month:7.99,year:79.9},pro:{'auto-month':16.99,'auto-year':159.9,month:16.99,year:159.9}};
+const MB_DATA_CYCLES=[['month','Monthly',9,'/mo'],['year','Annual',108,'/yr']];
+const mbMoney=n=>'$'+(Number(n)===0?'0':Number(n).toFixed(2).replace(/\.?0+$/,''));
+const mbHarnesses=()=>(state.devices||[]).filter(d=>d.type==='harness');
+const mbPetName=id=>(state.pets||[]).find(p=>p.id===id)?.name||'Pet';
+const mbDataSel=()=>{const hs=mbHarnesses(),a=Array.isArray(view.memberDataDevices)?view.memberDataDevices:[];return a.filter(id=>hs.some(d=>d.id===id));};
+const mbDevCycle=id=>(view.memberDataCycles||{})[id]==='year'?'year':'month';
+const mbAutoCycle=c=>String(c||'').indexOf('auto-')===0;
+const mbPeriod=c=>String(c||'').indexOf('year')>=0?'year':'month';
+const mbCycleName=c=>({'auto-month':'Auto Monthly','auto-year':'Auto Yearly',month:'Monthly',year:'Yearly'})[c]||'Monthly';
+const mbDate=c=>{const d=new Date();if(mbPeriod(c)==='year')d.setFullYear(d.getFullYear()+1);else d.setMonth(d.getMonth()+1);return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});};
+const mbNowTier=()=>MB_TIERS[state.memberTier]?state.memberTier:'free';
+const mbPlanLabel=(tier,k)=>mbAutoCycle(k)?mbCycleName(k):`${MB_TIERS[tier].name}.${mbCycleName(k)}`;
+const mbPlanCards=(tier,cycle)=>`<div class="mb-plans">${MB_CYCLES.filter(c=>!mbAutoCycle(c[0])).map(([k,,u])=>{const p=MB_PRICES[tier][k];return `<button class="mb-plan${mbPeriod(cycle)===k?' on':''}" data-action="mb-cycle" data-value="${k}" aria-pressed="${mbPeriod(cycle)===k}">${mbPeriod(cycle)===k?`<span class="mb-tick">${icon('check')}</span>`:''}<span class="mb-plan-l">${mbPlanLabel(tier,k)}</span><b>${mbMoney(p)}<small>${u}</small></b>${mbPeriod(k)==='year'?`<span class="mb-plan-eq">≈ ${mbMoney(p/12)}/mo</span>`:''}</button>`;}).join('')}</div>`;
+const mbPlanMeta=(tier,cycle)=>{const p=MB_PRICES[tier][cycle],d=mbDate(cycle);return `<p class="mb-plan-meta">${icon('refresh')}<span>Next charge on <b>${d}</b> · ${mbMoney(p)}${mbPeriod(cycle)==='year'?'/yr':'/mo'}</span></p>`;};
+const mbSwitchCards=(tier,cycle,act)=>`<div class="mb-plans">${['month','year'].map(k=>{const p=MB_PRICES[tier][k];return `<button class="mb-plan${cycle===k?' on':''}" data-action="${act}" data-value="${k}" aria-pressed="${cycle===k}">${cycle===k?`<span class="mb-tick">${icon('check')}</span>`:''}<span class="mb-plan-l">${MB_TIERS[tier].name}.${mbCycleName(k)}</span><b>${mbMoney(p)}<small>${k==='year'?'/yr':'/mo'}</small></b>${k==='year'?`<span class="mb-plan-eq">≈ ${mbMoney(p/12)}/mo</span>`:''}</button>`;}).join('')}</div>`;
+const mbCurrentRow=()=>{const tier=mbNowTier(),p=state.member?state.memberPlan:null;return `<div class="mb-cur"><span class="mb-cur-ic">${icon('crown')}</span><span class="grow"><small>Current plan</small><b>${esc(MB_TIERS[tier].name)}${p&&p.cycle?' · '+esc(mbCycleName(p.cycle)):''}</b></span>${state.member?'<span class="mb-entry-tag">Active</span>':''}</div>`;};
+const mbPendingNote=()=>state.memberPending&&MB_TIERS[state.memberPending.tier]?`<p class="mb-pending">${icon('clock')}<span>Downgrade to <b>${esc(MB_TIERS[state.memberPending.tier].name)}</b> scheduled · effective ${esc(state.memberPending.at||'end of period')}</span><button class="mb-link" data-action="mb-down-cancel">Cancel</button></p>`:'';
+const mbSwitchLinks=()=>`<div class="mb-switch"><button data-go="membership-upgrade">${icon('arrow')} Upgrade plan</button><button data-go="membership-downgrade">${icon('arrow')} Downgrade plan</button></div>`;
+
+function mbPlanPanel(tier,cycle,cfg){
+ return `<div class="mb-tier-tabs">${segments([['free','Free'],['plus','Plus'],['pro','Pro']],tier,'mb-tier')}</div>
+ ${tier==='free'?'':mbPlanCards(tier,cycle)+mbPlanMeta(tier,cycle)}
+ ${mbPendingNote()}
+ <div class="mb-benefits"><p class="mb-ben-head">${esc(cfg.note)}</p><p class="mb-quota-line"><b>${esc(cfg.quota)}</b><span>AI chats / month</span></p><div class="mb-sep"></div><ul>${cfg.benefits.filter(([x])=>!/AI chats/.test(x)).map(([x,on])=>`<li class="${on?'on':''}"><span class="mb-bic">${icon('check')}</span><span>${esc(x)}</span></li>`).join('')}</ul></div>`;
+}
+
+function mbDataPanel(){
+ const hs=mbHarnesses();
+ if(!hs.length)return `<div class="card soft center" style="padding:22px 12px">${icon('device')}<h4>No Smart Harness linked</h4><p class="muted">A data service needs a Smart Harness. Add a device first.</p></div>${navButton('device-add','Add device','primary')}`;
+ const sel=mbDataSel(),ds=state.dataServices||{},totals={month:0,year:0};
+ sel.forEach(id=>{const c=mbDevCycle(id);totals[c]+=(MB_DATA_CYCLES.find(x=>x[0]===c)||MB_DATA_CYCLES[0])[2];});
+ const total=sel.length?`<div class="mb-total"><span class="mb-total-label">Total payment</span><span class="mb-total-vals"><b>${mbMoney(totals.month+totals.year)}</b></span></div>`:'';
+ return `<div class="mb-devs">${hs.map(x=>{const on=sel.includes(x.id),cyc=mbDevCycle(x.id);return `<div class="mb-dev${on?' on':''}"><button class="mb-dev-main" data-action="mb-data-dev" data-value="${esc(x.id)}" aria-pressed="${on}"><span class="mb-dev-ic">${icon('device')}</span><span class="grow"><b>${esc(x.name)}</b><small>${esc(mbPetName(x.pet))} · ${icon('battery')} ${x.battery}%</small></span><span class="mb-radio">${on?icon('check'):''}</span></button><div class="mb-dev-cycles">${MB_DATA_CYCLES.map(([k,l,p])=>`<button class="mb-dc${cyc===k?' on':''}" data-action="mb-data-cycle" data-id="${esc(x.id)}" data-value="${k}" aria-pressed="${cyc===k}">${l} ${mbMoney(p)}</button>`).join('')}</div></div>`;}).join('')}</div>${total}`;
+}
+
+function membership(){
+ const tab=view.memberTab==='data'?'data':'plan';
+ const tier=MB_TIERS[view.memberTier]?view.memberTier:'plus';
+ const active=(state.member&&state.memberTier===tier&&state.memberPlan&&state.memberPlan.cycle)?state.memberPlan.cycle:'';
+ const cycle=active||(MB_CYCLES.some(c=>c[0]===view.memberCycle)?view.memberCycle:'month');
+ const cfg=MB_TIERS[tier],sel=mbDataSel();
+ const cta=tab==='data'?('Activate data service'+(sel.length?' · '+sel.length+' device'+(sel.length>1?'s':''):'')):(tier==='free'?'Continue with Free':'Upgrade now');
+ return `${segments([['plan','Membership'],['data','Data service']],tab,'mb-tab')}
+ ${tab==='data'?mbDataPanel():mbPlanPanel(tier,cycle,cfg)}
+ <div class="mb-foot"><label class="mb-agree"><input type="checkbox" data-action="mb-agree" ${view.memberAgree?'checked':''}><span>I have read and agree to the <b>Paid Service Agreement</b> (including auto-renewal rules) and <b>Billing Authorization</b>.</span></label><button class="primary mb-cta" data-action="mb-subscribe">${cta}</button></div>`;
+}
+
+function membershipUpgrade(){
+ const cur=mbNowTier(),targets=MB_ORDER.slice(MB_ORDER.indexOf(cur)+1);
+ if(!targets.length)return `${mbCurrentRow()}${empty('Already on the highest tier','Pro includes every benefit.','membership','Back to membership')}`;
+ const pick=targets.includes(view.memberUpTier)?view.memberUpTier:targets[0];
+ const cycle=view.memberUpCycle==='month'?'month':'year',p=MB_PRICES[pick][cycle];
+ return `${mbCurrentRow()}
+ <h4 class="mb-sec">Choose a higher tier</h4>
+ <div class="mb-targets">${targets.map(k=>`<button class="mb-target${pick===k?' on':''}" data-action="mb-up-tier" data-value="${k}"><b>${MB_TIERS[k].name}</b><small>${esc(MB_TIERS[k].quota)} AI chats / month</small></button>`).join('')}</div>
+ <h4 class="mb-sec">Billing cycle</h4>${mbSwitchCards(pick,cycle,'mb-up-cycle')}
+ <div class="card mbc-sum"><p class="mbc-lab">New plan</p><p class="mbc-line"><b>${MB_TIERS[pick].name}.${mbCycleName(cycle)}</b><span>${mbMoney(p)}${cycle==='year'?'/yr':'/mo'}</span></p><p class="mbc-note">Effective immediately. The remaining value of your current plan is prorated (demo).</p></div>
+ <button class="primary" data-action="mb-up-confirm">Confirm upgrade</button><p class="mb-note">Demo only · no real charge.</p>`;
+}
+
+function membershipDowngrade(){
+ const cur=mbNowTier();
+ if(cur==='free')return `${mbCurrentRow()}${empty('Already on Free','There is no lower tier to switch to.','membership','Back to membership')}`;
+ const targets=MB_ORDER.slice(0,MB_ORDER.indexOf(cur)),pick=targets.includes(view.memberDownTier)?view.memberDownTier:targets[targets.length-1];
+ const p=state.memberPlan||{},until=p.until||mbDate(p.cycle||'month'),cycle=view.memberDownCycle==='year'?'year':'month';
+ return `${mbCurrentRow()}
+ <h4 class="mb-sec">Choose a lower tier</h4>
+ <div class="mb-targets">${targets.map(k=>`<button class="mb-target${pick===k?' on':''}" data-action="mb-down-tier" data-value="${k}"><b>${MB_TIERS[k].name}</b><small>${k==='free'?'Free · no billing':`${mbMoney(MB_PRICES[k][cycle])}${cycle==='year'?'/yr':'/mo'}`}</small></button>`).join('')}</div>
+ ${pick==='free'?'':`<h4 class="mb-sec">Billing cycle after change</h4>${mbSwitchCards(pick,cycle,'mb-down-cycle')}`}
+ <div class="card mbc-sum"><p class="mbc-lab">Change takes effect</p><p class="mbc-line"><b>${esc(until)}</b><span>${MB_TIERS[pick].name}</span></p><p class="mbc-note">You keep your current ${MB_TIERS[cur].name} benefits until then. After that you move to ${MB_TIERS[pick].name}.</p></div>
+ <button class="primary" data-action="mb-down-confirm">Confirm downgrade</button><p class="mb-note">Demo only · no real charge.</p>`;
+}
 function feeding(){if(needPet())return needPet();return `<p class="muted">${esc(pet().name)}’s feeding plan</p>${state.feeding.filter(f=>f.pet===pet().id).map(f=>`<div class="card"><div class="row"><div class="grow"><b>${esc(f.name)}</b><p class="muted">${esc(f.time)} · ${f.grams} g · ${esc(state.foods.find(x=>x.id===f.food)?.name||'No food selected')}</p></div><input class="toggle" type="checkbox" data-change="feeding-enabled" data-id="${f.id}" ${f.enabled?'checked':''} aria-label="${esc(f.name)} Enabled"></div><div class="row between">${navButton('feeding-edit?id='+f.id,'Edit')}${action('delete-feeding','Delete','text-btn',`data-id="${f.id}"`)}</div></div>`).join('')||empty('No feeding plans yet','Plan the first meal for this pet.')}${navButton('feeding-edit','Add feeding plan','primary')}${navButton('foods','Manage my foods','secondary')}`;}
 function feedingEdit(){if(needPet())return needPet();const f=state.feeding.find(f=>f.id===param('id'))||{};return form('feeding',field('Plan name','name',f.name||'Breakfast','text','required maxlength="40"')+field('Feeding time','time',f.time||'08:00','time','required')+field('Portion (g)','grams',f.grams||60,'number','required min="1" max="2000" step="1"')+selectField('Food','food',[['','Choose later'],...state.foods.map(f=>[f.id,f.name])],f.food||''),'Save plan')+navButton('foods','Add or pick food','secondary');}
 function foods(){return `${state.foods.map(f=>`<div class="card"><div class="row">${icon('food')}<div class="grow"><b>${esc(f.name)}</b><p class="muted">${esc(f.brand)} · ${esc(f.type)}</p></div>${action('food-detail',icon('info'),'icon-btn',`data-id="${f.id}" aria-label="Food details"`)}</div>${action('delete-food','Delete food','text-btn',`data-id="${f.id}"`)}</div>`).join('')||empty('No foods yet','Add food first, then pick it in a feeding plan.')}${navButton('food-select','Pick a preset food','primary')}${navButton('food-add','Add custom food','secondary')}${navButton('feeding','Back to feeding plan','secondary')}`;}
@@ -1722,17 +1890,17 @@ function trainingReport(){
   <div class="tr-actions"><button class="secondary" data-action="training-share">${icon('share')} Share</button><button class="primary" data-action="training-save">${icon('bookmark')} Save</button></div>
  </div>`;
 }
-const renderers={home,health,ai,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,records,'record-edit':recordEdit,training,'training-report':trainingReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,vaccines,'vaccine-add':vaccineAdd,'device-bind':deviceBind};
+const renderers={home,health,ai,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,'health-data':healthData,records,'record-edit':recordEdit,training,'training-report':trainingReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,'membership-upgrade':membershipUpgrade,'membership-downgrade':membershipDowngrade,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,vaccines,'vaccine-add':vaccineAdd,'device-bind':deviceBind};
 function render(keepScroll=false){
  const pos=$('#app-content').scrollTop,doc=docMap[current.page],group=doc.dataset.group;
  $('#top-tabs').innerHTML=modules.map(([r,t,i])=>`<button class="tab ${r===group?'active':''}" role="tab" aria-selected="${r===group}" data-go="${r}">${icon(i)}${t}</button>`).join('');
  $('#bottom-nav').innerHTML=modules.filter(m=>!['login','monitor'].includes(m[0])).map(([r,t,i])=>`<button data-go="${r}" class="${r===group?'active':''}" aria-label="App navigation ${t}" aria-current="${r===group?'page':'false'}">${icon(i)}<span>${({home:'Home',health:'Health',ai:'AI Butler',discover:'Discover',profile:'Profile'})[r]}</span></button>`).join('');
- const noNav=group==='login'||['post','publish','share','device-bind','genetic','genetic-new','genetic-report','fence','fences','fence-edit','training-report'].includes(current.page);
+ const noNav=group==='login'||['post','publish','share','device-bind','genetic','genetic-new','genetic-report','fence','fences','fence-edit','training-report','membership','membership-upgrade','membership-downgrade'].includes(current.page);
  $('#bottom-nav').hidden=noNav;
  $('#bottom-nav').style.display=noNav?'none':'flex';
  const main=['home','health','ai','discover','profile','login'].includes(current.page);
  let header=(main||current.page==='share')?'':ib('back','Back','data-action="back"');
- header+=current.page==='home'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}${ib('plus','Add device','data-action="add-device-menu"')}`:(current.page==='login'?'':`<h2>${esc(current.page==='pet-edit'&&param('id')?'Edit Pet':(current.page==='fence'&&fzName()?fzName():(titles[current.page]||doc.dataset.en||doc.querySelector('h2').textContent)))}</h2>`);
+ header+=current.page==='home'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}${ib('plus','Add device','data-action="add-device-menu"')}`:(current.page==='login'?'':`<h2>${esc(current.page==='pet-edit'&&param('id')?'Edit Pet':(current.page==='fence'&&fzName()?fzName():(current.page==='membership'&&view.memberTab==='data'?'Data service':(titles[current.page]||doc.dataset.en||doc.querySelector('h2').textContent))))}</h2>`);
  if(current.page==='feedback')header=`<span class="spacer"></span>${ib('close','Close','data-action="back"')}`;
  if(current.page==='share')header+=ib('close','Close','data-action="share-close"');
  if(current.page==='health')header+=ib('clock','Health records','data-go="records"');
@@ -1875,6 +2043,50 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;
  const a=b.dataset.action,id=b.dataset.id,v=b.dataset.value;
  switch(a){
+ case 'mb-tab':view.memberTab=v||'plan';render(true);break;
+  case 'mb-tier':view.memberTier=v||'plus';render(true);break;
+  case 'mb-cycle':view.memberCycle=v||'auto-month';render(true);break;
+  case 'mb-up-tier':view.memberUpTier=v;render(true);break;
+  case 'mb-up-cycle':view.memberUpCycle=v||'year';render(true);break;
+  case 'mb-down-tier':view.memberDownTier=v;render(true);break;
+  case 'mb-down-cycle':view.memberDownCycle=v||'month';render(true);break;
+  case 'mb-up-confirm':{
+   const cur=mbNowTier(),targets=MB_ORDER.slice(MB_ORDER.indexOf(cur)+1);
+   const tier=targets.includes(view.memberUpTier)?view.memberUpTier:targets[0];if(!tier)break;
+   const cycle=view.memberUpCycle==='month'?'month':'year';
+   state.member=true;state.memberTier=tier;view.memberTier=tier;state.memberPlan={tier,cycle,price:MB_PRICES[tier][cycle],at:now(),until:mbDate(cycle),auto:false};state.memberPending=null;
+   save();go('membership');toast('Upgraded to '+MB_TIERS[tier].name+' (demo) · effective immediately');break;
+  }
+  case 'mb-down-confirm':{
+   const tier=MB_TIERS[view.memberDownTier]?view.memberDownTier:'free';
+   const p=state.memberPlan||{},until=p.until||mbDate(p.cycle||'month');
+   state.memberPending={tier,at:until};save();go('membership');toast('Downgrade to '+MB_TIERS[tier].name+' scheduled · effective '+until);break;
+  }
+  case 'mb-down-cancel':state.memberPending=null;refresh('Scheduled downgrade cancelled (demo)');break;
+  case 'mb-data-dev':{const arr=mbDataSel().slice(),i=arr.indexOf(v);if(i>=0)arr.splice(i,1);else{arr.push(v);(view.memberDataCycles||(view.memberDataCycles={}))[v]=mbDevCycle(v);}view.memberDataDevices=arr;render(true);break;}
+  case 'mb-data-cycle':{const id=b.dataset.id;if(!id)break;(view.memberDataCycles||(view.memberDataCycles={}))[id]=v||'month';render(true);break;}
+  case 'mb-agree':view.memberAgree=!!b.checked;break;
+  case 'mb-data-cancel':{
+   const id=b.dataset.id;if(!id)break;
+   confirm('Cancel data service','Billing stops for this Smart Harness. Demo only.',()=>{const ds=state.dataServices||(state.dataServices={});delete ds[id];save();refresh('Data service cancelled for this device (demo)');});
+   break;
+  }
+  case 'mb-subscribe':{
+   if(!view.memberAgree){toast('Please agree to the paid service terms first');break;}
+   if(view.memberTab==='data'){
+    if(!mbHarnesses().length){toast('Link a Smart Harness first');break;}
+    const ids=mbDataSel();if(!ids.length){toast('Choose at least one Smart Harness');break;}
+    ids.forEach(id=>{const cyc=MB_DATA_CYCLES.find(c=>c[0]===mbDevCycle(id))||MB_DATA_CYCLES[0];(state.dataServices||(state.dataServices={}))[id]={plan:'mobile',cycle:cyc[0],price:cyc[2],at:now()};});
+    refresh('Data service activated for '+ids.length+' Smart Harness device'+(ids.length>1?'s':'')+' (demo)');
+    break;
+   }
+   const tier=MB_TIERS[view.memberTier]?view.memberTier:'plus';
+   if(tier==='free'){state.member=false;state.memberTier='free';state.memberPlan=null;state.memberPending=null;refresh('Free plan selected · no membership charge');break;}
+   const cycle=view.memberCycle,wasActive=!!state.member&&state.memberTier===tier;
+   state.member=true;state.memberTier=tier;state.memberPlan={tier,cycle,price:MB_PRICES[tier][cycle],at:now(),until:mbDate(cycle),auto:mbAutoCycle(cycle)};state.memberPending=null;
+   refresh('Membership '+(wasActive?'renewed':'upgraded')+' to '+MB_TIERS[tier].name+' (demo) · '+(mbAutoCycle(cycle)?'next charge '+state.memberPlan.until:'expires '+state.memberPlan.until));
+   break;
+  }
  case 'back':back();break;
  case 'fence-pet':{
   const rows=state.pets.map(x=>{
@@ -2027,7 +2239,7 @@ case 'bind-scan':{const w=bindWiz();w.scanId='868681071353013';w.sn='';w.bindTyp
 case 'bind-sn-confirm':{const el=$('#bind-sn'),v=el?String(el.value||'').trim():'';const w=bindWiz();w.sn=v;if(!v){bindError('Enter the SN code.');render(true);break;}w.scanId=v;w.bindType='harness';w.error='';render(true);toast('SN confirmed');break;}
 case 'bind-rescan':{const w=bindWiz();w.scanId='';w.sn='';w.error='';render(true);break;}
 case 'bind-photo-remove':{const i=Number(v);if(petPhotoSlots[i]){try{URL.revokeObjectURL(petPhotoSlots[i]);}catch(e){}delete petPhotoSlots[i];render(true);}break;}
-case 'bind-bind':{const w=bindWiz();if(!w.scanId){bindError('Scan the QR code or enter an SN code first.');render(true);break;}state.devices.push({id:uid(),name:'Smart Harness',type:'harness',serial:w.scanId,pet:'',online:true,battery:100});w.bound=true;w.deviceId=state.devices[state.devices.length-1].id;w.error='';w.step=3;save();render();break;}
+case 'bind-bind':{const w=bindWiz();if(!w.scanId){bindError('Scan the QR code or enter an SN code first.');render(true);break;}state.devices.push({id:uid(),name:'Smart Harness',type:'harness',serial:w.scanId,pet:'',online:true,battery:100,collarBattery:100});w.bound=true;w.deviceId=state.devices[state.devices.length-1].id;w.error='';w.step=3;save();render();break;}
 case 'bind-breed':{syncBindDraft();const w=bindWiz();w.draft.breed=v;w.error='';render(true);break;}
 case 'bind-size':{syncBindDraft();const w=bindWiz();w.sizeFilter=v;w.error='';render(true);break;}
 case 'bind-back':{syncBindDraft();const w=bindWiz();w.error='';w.step=Math.max(1,w.step-1);render();break;}
@@ -2062,7 +2274,7 @@ case 'pet-wiz-next':{
    }else if(w.mode==='scan'&&w.deviceId){
     const dev=state.devices.find(x=>x.serial===w.deviceId);
     if(dev){dev.pet=p.id;toast('Device linked to '+p.name);}
-    else{state.devices.push({id:uid(),name:'Smart Harness',type:'harness',serial:w.deviceId,pet:p.id,online:true,battery:100,shockEnabled:false});toast('Device paired and linked to '+p.name);}
+    else{state.devices.push({id:uid(),name:'Smart Harness',type:'harness',serial:w.deviceId,pet:p.id,online:true,battery:100,collarBattery:100,shockEnabled:false});toast('Device paired and linked to '+p.name);}
    }
    if(w.shockModule){
     const sd=state.devices.find(x=>w.mode==='existing'?x.id===w.deviceId:x.serial===w.deviceId);
@@ -2078,6 +2290,7 @@ case 'pet-wiz-next':{
  case 'quick-settings':openQuickSettings();break;
  case 'qa-toggle':toggleQuick(v);break;
  case 'range':view.range=v;render(true);break;
+ case 'hd-tab':view.hdTab=v;render(true);break;
 case 'topic-focus':{if(view.topicPanelOpen)break;view.topicPanelOpen=true;render(true);const i=document.querySelector('.topic-input');if(i)i.focus();break;}
 case 'clear-topics':view.topicPanelOpen=false;render(true);break;
 case 'remove-topic':publishDraft.tags=String(publishDraft.tags||'').split(/[,\s]+/).filter(x=>x&&x!==v).join(' ');render(true);break;
@@ -2446,7 +2659,7 @@ document.addEventListener('submit',e=>{
  }
  case 'device':{
   if(!s('name')||!s('serial')){error('Please fill in the device name and serial.');return;}if(state.devices.some(x=>x.serial===s('serial'))){error('That demo serial already exists, please use another.');return;}
-  const item={id:uid(),name:s('name'),type:s('type'),serial:s('serial'),pet:s('pet'),online:true,battery:100};state.devices.push(item);save();go('device-detail?id='+item.id);toast('Demo device paired');break;
+  const item={id:uid(),name:s('name'),type:s('type'),serial:s('serial'),pet:s('pet'),online:true,battery:100};if(item.type==='harness')item.collarBattery=100;state.devices.push(item);save();go('device-detail?id='+item.id);toast('Demo device paired');break;
  }
  case 'checkin':if(!s('place')){error('Please enter a check-in place.');return;}state.checkins.unshift({pet:pet().id,place:s('place'),time:now()});refresh('Checked in (demo)');break;
  case 'ai':if(s('message')||view.aiAttach)sendAi(s('message'));else error('Please enter a message, or attach a photo or DNA report.');break;
@@ -2470,7 +2683,6 @@ document.addEventListener('submit',e=>{
  case 'personal':if(!s('name')){error('Display name cannot be empty.');return;}state.profile=Object.assign({},state.profile,{name:s('name'),location:s('location'),bio:s('bio')});save();go('profile');toast('Profile updated');break;
  case 'password':if(s('password')!==s('confirm')){error('The new passwords do not match.');return;}if(s('password')===s('old')){error('The new password must differ from the current one.');return;}f.reset();modal('Demo change complete','The form is cleared; no real account or password was changed.');break;
  case 'feedback':{const subj=s('subject'),body=s('body'),mail=s('email'),cb=$('[name="reply"]'),reply=!!(cb&&cb.checked);if(!subj){error('Please enter a subject.');return;}if(body.length<5){error('Please write at least 5 characters.');return;}if(reply&&!mail){error('Please enter your email.');return;}state.feedback.push({subject:subj,body:body,email:reply?mail:'',time:now()});refresh('Feedback sent');break;}
- case 'membership':state.member=true;refresh('Demo membership enabled; nothing is charged');break;
  case 'feeding':{
   if(!s('name')){error('Please name the plan.');return;}let f=state.feeding.find(f=>f.id===param('id'));if(!f){f={id:uid(),pet:pet().id,enabled:true};state.feeding.push(f);}Object.assign(f,{name:s('name'),time:s('time'),grams:Number(s('grams')),food:s('food')});save();go('feeding');toast('Feeding plan saved; no hardware command is sent');break;
  }

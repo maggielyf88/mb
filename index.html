@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="MoonBack 本地可交互 App 原型，左侧操作、右侧说明，离线可用。">
 <title>MoonBack · 可交互 App 原型</title>
-<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=147">
+<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=160">
 <script>
 /* Repair legacy demo data before the app script loads, so a cached older app.js can still render Discover / Profile. */
 (function(){
@@ -21,7 +21,7 @@
   }catch(e){}
 })();
 </script>
-<script defer src="app.js?v=183"></script>
+<script defer src="app.js?v=203"></script>
 </head>
 <body>
 <header class="topbar">
@@ -67,16 +67,16 @@
 <section class="doc-page" id="doc-home" data-en="Home · Pet status overview" data-page="home" data-group="home" hidden>
 <h2>首页 · 宠物状态总览</h2>
 <p class="lead">从宠物出发，看今天的整体状态。</p>
-<h3>页面构成</h3><p>品牌 Logo、消息与添加设备入口；宠物切换条（Lucky 金毛 / Milo 黑色拉布拉多 / Coco 腊肠犬，头像为与状态动效匹配的正面卡通图）；状态卡（标题、状态胶囊标签、Activity / Sleep 小卡、右侧宠物状态图：Lucky / Milo / Coco 分别使用本次生成的透明 GIF 动效，对应睡觉 / 走路 / 玩球，带呼吸与位移，随当前宠物切换，另有 AI 洞察条）；Quick Access 四个彩色圆形入口（My Pet·狗、Voice Translation·麦克风、Device·设备、Electronic Fence·围栏，图标 SVG 已内联，离线可用），标题右侧 See All 可自定义入口；Focus on Lucky 提示卡；关联设备列表。</p>
+<h3>页面构成</h3><p>品牌 Logo、消息与添加设备入口；宠物切换条（Lucky 金毛 / Milo 黑色拉布拉多 / Coco 腊肠犬 / Bobo 萨摩耶 / Hamm 哈士奇，头像为与状态动效匹配的正面卡通图）；状态卡（标题、状态胶囊标签、Activity / Sleep 小卡、右侧宠物状态图：Lucky / Milo / Coco 使用透明 GIF 动效，对应睡觉 / 走路 / 玩球；Bobo / Hamm 使用静态照片，随当前宠物切换，另有 AI 洞察条）；Quick Access 四个彩色圆形入口（My Pet·狗、Voice Translation·麦克风、Device·设备、Electronic Fence·围栏，图标 SVG 已内联，离线可用），标题右侧 See All 可自定义入口；Focus on Lucky 提示卡；关联设备列表。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>点右上角「+」或设备区底部「+ Add Device」，打开同一个添加设备弹框（Smart Harness / Smart House，型号均为 Model 001）。</li>
 <li>选择 Smart Harness 并确认后进入参数弹框：参数以 <code>MQTT_Protocol.pdf</code> 为准（MQTT 3.1.1、Broker、Client ID、Topic、上报字段、事件与可配置上报间隔）；先选 Linked pet 关联宠物（下拉列出系统内已添加的宠物，默认当前选中），再填 IMEI 与上报间隔；添加完成后设备归属该宠物。</li>
 <li>点 Smart House 会提示「Device in production」，暂不提供后续弹框。</li>
-<li>可切换 Lucky、Milo、Coco 或 All Pets；点状态卡进入健康详情，点洞察条进入 AI 管家。</li>
+<li>可切换 Lucky、Milo、Coco、Bobo、Hamm 或 All Pets；点状态卡进入健康详情，点洞察条进入 AI 管家。</li>
 <li>点 Quick Access 的 Electronic Fence 入口时先在首页弹出 Fences nearby：按宠物设备当前位置列出界内或 200 m 内的候选围栏（先 Inside zone、再按距离由近到远），**每只宠物只能选一个**（行内单选，点另一行即替换），底部 Turn on fence 只有选中后才可点，点击即把所选围栏置为正在使用并进入该围栏的控制台（正在使用页面），View fences 进入围栏设置页；无候选围栏时不弹窗、直接进入围栏控制台。</li>
 <li>Quick Access 标题右侧 See All 打开设置菜单：My Pet / Voice Translation / Device / Electronic Fence / Genetic Test 五项可开关，最多同屏 4 个；按住左侧手柄可拖拉调整顺序，顺序与显示状态随刷新保留。</li>
-<li>设备区按当前宠物过滤：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 无设备（显示 No devices yet）、All Pets 合计 3 台。</li>
+<li>设备区按当前宠物过滤：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices yet）、All Pets 合计 4 台。</li>
 <li>新用户首次可点设备区「Add Device」进入首次绑定流程：只支持扫码绑定（智能设备 / 基因检测盒），没有「选择已有设备」「稍后绑定」选项；必须先绑定产品、创建宠物并完成关联才能进入首页。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>新设备只写入当前浏览器的演示数据；参数为协议文档摘要，不建立真实 Broker 连接。</p><p class="from-phone">【手机框迁出】设备在线/离线状态为示例，可在设备详情中切换；首页状态卡与数值不代表真实检测结果。</p></div>
@@ -86,11 +86,11 @@
 <section class="doc-page" id="doc-health" data-en="Health · Data &amp; trends" data-page="health" data-group="health" hidden>
 <h2>健康 · 数据与趋势</h2>
 <p class="lead">看懂状态，理解变化。</p>
-<h3>页面构成</h3><p>按当前宠物展示活动、生命体征、睡眠与消化四类健康示例数据，可进入指标详情与专业报告。</p>
+<h3>页面构成</h3><p>按当前宠物展示活动、生命体征与睡眠三类健康示例数据，并展示该宠物的基因检测结果与报告入口；指标按实际绑定硬件过滤，本期无摄像头，不展示消化状态。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>选择宠物，切换 Today、7 Days 或指定日期，数据与趋势随之变化。</li>
-<li>点指标卡查看详情；点报告入口查看当前宠物的专业报告。</li>
+<li>点指标卡查看详情；点报告入口查看当前宠物的专业报告。</li><li>无设备的宠物（Bobo、Hamm）页面显示空状态并引导绑定设备；有基因检测记录的宠物额外显示 Genetic test results 卡片，报告就绪可直接 View report。</li>
 <li>点健康检测查看检测进度，结果回到当前宠物；可通过病历与兽医入口进入随访流程。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>图表由网页组件绘制，跟随切换自适应；数据为演示数据，不代表真实检测或医疗判断。</p><p class="from-phone">【手机框迁出】健康指标与趋势均为示例数据，不代表真实检测或医疗判断。</p></div>
@@ -136,7 +136,7 @@
 <ul>
 <li>点昵称右侧的编辑按钮进入编辑资料；点头像可查看大图。</li>
 <li>点 Posts 或 Followers 查看对应列表；切换 Moments、Liked 查看内容。</li>
-<li>点 My pets（数量直接写在标题后）管理宠物，点 Genetic Test 打开检测记录——红色「N new」为未查看记录数，打开列表后消失；点右上角进入会员或设置中心。</li>
+<li>点 My pets（数量直接写在标题后）管理宠物，点 Genetic Test 打开检测记录——红色「N new」为未查看记录数，打开列表后消失；点用户名下方的 Upgrade / Renew Membership 或右上角皇冠进入会员订阅，右上角齿轮进入设置。</li>
 <li>点右下角悬浮气泡按钮进入在线兽医咨询记录；按钮位于底部导航上方，仅本页出现。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>示例账号默认 Kevin；社交数据反映当前演示内容与互动情况，不代表真实账号。</p><p class="from-phone">【手机框迁出】会员标识为演示状态，不产生真实订阅或扣费。</p></div>
@@ -219,7 +219,7 @@
 <section class="doc-page" id="doc-pets" data-en="My pets · Pet list" data-page="pets" data-group="home" hidden>
 <h2>我的宠物 · 宠物列表</h2>
 <p class="lead">管理每一位家庭成员。</p>
-<h3>页面构成</h3><p>展示当前演示账号下的宠物，串联宠物详情、档案创建与设备关联。</p>
+<h3>页面构成</h3><p>展示当前演示账号下的 5 只宠物（Lucky / Milo / Coco / Bobo / Hamm），串联宠物详情、档案创建与设备关联。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>点宠物卡查看详情；点 Add pet 填写新宠物信息。</li>
@@ -249,7 +249,7 @@
 <section class="doc-page" id="doc-pet-detail" data-en="Pet details" data-page="pet-detail" data-group="home" hidden>
 <h2>宠物详情</h2>
 <p class="lead">围绕一只宠物查看信息与设备。</p>
-<h3>页面构成</h3><p>聚合宠物基本信息、健康记录、关联设备与编辑入口。关联设备按本宠物过滤：Lucky 2 台、Milo 1 台、Coco 无设备（显示 No devices linked yet.）。</p>
+<h3>页面构成</h3><p>聚合宠物基本信息、健康记录、关联设备与编辑入口。关联设备按本宠物过滤：Lucky 2 台、Milo 1 台、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices linked yet.）。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>编辑信息、进入健康页、查看健康记录。</li>
@@ -289,14 +289,14 @@
 <section class="doc-page" id="doc-genetic" data-en="Genetic Test" data-page="genetic" data-group="health" hidden>
 <h2>基因检测</h2>
 <p class="lead">扫码盒子，跟进检测状态，在线查看报告。</p>
-<h3>页面构成</h3><p>按当前宠物展示基因检测记录，状态分为 Sample submitted（送检中，submitted）、Testing in progress（检测中，只读）、Report ready（报告可查看）。</p>
+<h3>页面构成</h3><p>顶部宠物切换条可直接切换宠物；按当前宠物展示基因检测记录，状态分为 Sample submitted（送检中，submitted）、Testing in progress（检测中，只读）、Report ready（报告可查看）。示例记录 3 条：Lucky 2 条（Report ready / Sample submitted）、Bobo 1 条（Testing in progress）。</p>
 <p>健康二级页：本页隐藏底部标签栏，含 New Genetic Test 与 Genetic Test Report；用左上角返回箭头回到上一页。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>点右上角「+」新增检测：扫码 → 宠物基本信息（可编辑）→ 确认生成 submitted 记录。</li>
 <li>送检中状态可录入运单号；检测中状态不可编辑；Report ready 后可在线查看 Genetic Test Report。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>两个 Simulate 按钮用于演示状态推进，并非真实送检；数据仅保存在本地。报告为示例，不构成医疗诊断。</p></div>
+<div class="callout"><h3>演示范围</h3><p>示例宠物共 5 只：Lucky、Milo、Coco、Bobo、Hamm；仅 Lucky 与 Bobo 有基因检测记录，其余宠物进入本页显示空状态。两个 Simulate 按钮用于演示状态推进，并非真实送检；数据仅保存在本地。报告为示例，不构成医疗诊断。</p></div>
 </section>
 
 <!-- ===== New Genetic Test｜下方文字可修改 ===== -->
@@ -355,7 +355,7 @@
 <section class="doc-page" id="doc-devices" data-en="My devices" data-page="devices" data-group="home" hidden>
 <h2>我的设备</h2>
 <p class="lead">查看已绑定的演示设备。</p>
-<h3>页面构成</h3><p>展示设备名称、类型、连接状态、电量与关联宠物。共 3 台：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 无设备；列表汇总全部设备，不按宠物分栏。</p>
+<h3>页面构成</h3><p>展示设备名称、类型、连接状态、电量与关联宠物。共 4 台：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 1 台（House）；Bobo 与 Hamm 无设备。列表汇总全部设备，不按宠物分栏。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>切换 All Devices / Harness / House 筛选。</li>
@@ -574,6 +574,21 @@
 <li>填写地点，点打卡，查看新增的时间记录。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>不调用定位权限，地点由用户输入，记录保存在本地。</p><p class="from-phone">【手机框迁出】打卡记录仅保存在本地。</p></div>
+</section>
+
+<!-- ===== Health data｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-health-data" data-en="Health Data" data-page="health-data" data-group="health" hidden>
+<h2>健康数据 · 基准与分析</h2>
+<p class="lead">同一界面两个 Tab：前 7 天只看原始值，再看分析结果。</p>
+<h3>页面构成</h3><p>顶部宠物切换条 + 两个 Tab（7-day baseline / Data &amp; analysis）。Tabs 上方为设备信息：显示设备类型与电量；Smart Harness 同时显示 Harness battery 与 Collar battery，Smart House 显示 Battery，无设备显示 No linked device。指标以卡片混排呈现：主指标用大数字、环形进度和强度条，其余指标用两列小卡（彩色插画 + 最新值 + 7 天均值），基准页不再使用折线图。按宠物实际绑定的硬件过滤：Smart Harness 提供 Daily steps、Active time；Smart Harness 或 Smart House 提供 Sleep duration、Heart rate、Breathing rate、Body temperature、HRV；Smart House 另提供 In-bed time、Resting time。本期无摄像头，不展示 Toileting / 消化状态。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>Baseline Tab：Tabs 上方先看设备信息，再以主指标大卡 + 两列小卡展示 10/23–10/29 的最新值和 7 天均值；不显示 Normal / High 徽标、趋势解读或健康总结；底部 Source 显示当前数据来源设备。</li>
+<li>Analysis Tab：同样先看设备信息，再沿用同一组卡片 + Health summary、Important changes、Needs attention 三块分析结果；结果由规则根据前 7 天数据生成，不提供疾病诊断。</li>
+<li>无设备的宠物（Bobo、Hamm）两个 Tab 均显示空态并引导绑定 Smart Harness / Smart House；基因检测结果在页面底部单列展示，Bobo 的检测中记录可 View progress，Lucky 的报告可 View report。</li>
+<li>可在顶部切换 Lucky / Milo / Coco / Bobo / Hamm：Lucky 显示全部卡片；Milo 无 In-bed / Resting；Coco 无 Daily steps / Active time；Bobo 与 Hamm 为空。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>7 天数值与分析文案均为本地演示数据，规则由原型前端生成，不代表真实检测或医疗判断；不接设备、不上传云端。</p></div>
 </section>
 
 <!-- ===== Health metric details｜下方文字可修改 ===== -->
@@ -958,12 +973,42 @@
 <section class="doc-page" id="doc-membership" data-en="Membership center" data-page="membership" data-group="profile" hidden>
 <h2>会员中心</h2>
 <p class="lead">演示权益与套餐选择。</p>
-<h3>页面构成</h3><p>展示会员套餐、权益与选择状态。</p>
+<h3>页面构成</h3><p>会员订阅分两栏：Membership 展示等级、续费时间与权益；Data service 展示设备与数据套餐。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>切换月付 / 年付，点选体验权益并更新演示会员标识。</li>
+<li>Profile 用户名下方的 Upgrade / Renew Membership 或右上角皇冠均可进入；会员只有 Free / Plus / Pro 三档。</li>
+<li>会员页等级下只列两张单次购买卡：Plus.Monthly / Plus.Yearly（Pro 同理），默认选中月付；Free 不显示价格卡与续费提示。Plus $7.99 / $79.9，Pro $16.99 / $159.9，单位紧跟数字，年卡标注折算月费。</li>
+<li>价格卡下方一行统一显示下次扣费日期与金额（Next charge on …），本页按新购买用户从当前时间计算。权益清单不含 Mobile data service。</li>
+<li>升级页与降级页为同网页内两个独立页面：升级立即生效，降级在当前周期结束后生效，可在会员页取消。会员页暂无入口，最终入口位置待确认。</li>
+<li>Data service 可同时勾选多台已绑定的 Smart Harness，每台各自选择按月 $9 或包年 $108，彼此独立；勾选后页面显示本次应付总金额（所选设备合计，不带 /mo /yr）。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>无真实付费订阅，不产生扣费。</p><p class="from-phone">【手机框迁出】会员套餐与权益为示例，无真实订阅或扣费。</p></div>
+<div class="callout"><h3>演示范围</h3><p>无真实付费订阅与扣费，数据服务不向设备下发真实指令。</p><p class="from-phone">【手机框迁出】价格、额度与权益为示例口径，正式定价与协议待确认。</p></div>
+</section>
+
+<!-- ===== Membership upgrade｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-membership-upgrade" data-en="Upgrade plan" data-page="membership-upgrade" data-group="profile" hidden>
+<h2>会员升级</h2>
+<p class="lead">从当前等级升级到更高等级。</p>
+<h3>页面构成</h3><p>顶部显示当前计划、可选更高等级与计费周期；下方显示新计划价格与立即生效说明。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择目标等级与月付 / 年付；确认后立即更新会员等级，差价按剩余周期折算（演示）。</li>
+<li>已是 Pro 时显示最高等级空状态。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不产生真实扣费，升级立即生效仅用于演示。</p></div>
+</section>
+
+<!-- ===== Membership downgrade｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-membership-downgrade" data-en="Downgrade plan" data-page="membership-downgrade" data-group="profile" hidden>
+<h2>会员降级</h2>
+<p class="lead">选择更低等级，在当前周期结束后生效。</p>
+<h3>页面构成</h3><p>顶部显示当前计划与可选更低等级；下方显示生效日期与权益保留说明。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择目标等级后确认降级，会员页显示 scheduled 提示，可在到期前取消。</li>
+<li>已是 Free 时显示无更低等级的空状态。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>降级不立即扣费或变更权益，到期时间按演示周期计算。</p></div>
 </section>
 
 <!-- ===== Feeding plan｜下方文字可修改 ===== -->
