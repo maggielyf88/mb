@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宠物健康报告模块 · 设计交付</title>
+<style>
+:root{
+  --bg:#F3EFEA; --card:#FFFFFF; --app:#F7F4F0;
+  --brand:#F58426; --brand-d:#E6701A; --brand-p:#CF5E10;
+  --brand-l:#FFF1E4; --brand-l2:#FDE6D2; --brand-line:#F6C9A4;
+  --t1:#1F1D1B; --t2:#5C574F; --t3:#8C8780; --t4:#B5AFA7;
+  --line:#EFEAE4; --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 72px}
+
+/* ---------- 顶部 ---------- */
+header{display:flex;align-items:center;gap:15px;padding:34px 0 30px}
+.mark{
+  width:48px;height:48px;border-radius:15px;flex:0 0 auto;
+  background:linear-gradient(140deg,#FBA94F,#F58426);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  box-shadow:0 8px 20px -8px rgba(245,132,38,.6);
+}
+h1{font-size:25px;font-weight:800;letter-spacing:-.7px;margin:0 0 5px;line-height:1.2}
+.sub{font-size:13px;color:var(--t3);margin:0;letter-spacing:.1px}
+
+/* ---------- Demo 主卡 ---------- */
+.hero{
+  background:linear-gradient(118deg,#2B2420 0%,#3B2E26 48%,#4A3527 100%);
+  border-radius:24px; padding:38px 42px; color:#fff;
+  display:flex;align-items:center;gap:40px;position:relative;overflow:hidden;
+  box-shadow:0 20px 48px -24px rgba(60,40,20,.55);
+}
+.hero::before{
+  content:"";position:absolute;right:-60px;top:-90px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,132,38,.26),transparent 68%);pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;opacity:.06;pointer-events:none;
+  background:repeating-linear-gradient(115deg,#fff 0 1px,transparent 1px 16px);
+}
+.hero-l{flex:1 1 auto;min-width:0;position:relative;z-index:1;padding:12px 0}
+.tag{
+  display:inline-block;font-size:11px;font-weight:800;letter-spacing:1px;
+  color:#FFD7AF;border:1px solid rgba(255,215,175,.35);
+  padding:5px 11px;border-radius:999px;margin-bottom:18px;
+}
+.hero h2{font-size:32px;font-weight:800;letter-spacing:-1px;margin:0 0 14px;line-height:1.2}
+.hero p{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.68);margin:0 0 26px;max-width:520px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--brand);color:#fff;text-decoration:none;
+  font-size:14px;font-weight:700;padding:13px 22px;border-radius:13px;
+  box-shadow:0 8px 22px -8px rgba(245,132,38,.7);
+  transition:background .16s var(--ease),transform .16s var(--ease),box-shadow .16s var(--ease);
+}
+.btn:hover{background:var(--brand-d);transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(245,132,38,.8)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero-note{font-size:11px;color:rgba(255,255,255,.4);margin-top:14px}
+
+/* 手机示意 */
+.hero-r{flex:0 0 auto;position:relative;z-index:1}
+.mini-phone{
+  width:168px;height:340px;border-radius:26px;background:#171514;padding:7px;
+  box-shadow:0 20px 44px -14px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08);
+  transform:rotate(-4deg);
+}
+.mini-screen{
+  width:100%;height:100%;border-radius:20px;background:var(--app);
+  padding:15px 12px;display:flex;flex-direction:column;gap:8px;
+}
+.ms-bar{height:7px;width:44px;border-radius:4px;background:#E9E2D9;margin:2px 0 6px}
+.ms-avatar{width:30px;height:30px;border-radius:10px;background:linear-gradient(140deg,#FBE3CC,#F0BE90);flex:0 0 auto}
+.ms-row{display:flex;align-items:center;gap:7px}
+.ms-line{height:6px;border-radius:4px;background:#EFEAE4}
+.ms-card{background:#fff;border-radius:12px;padding:10px 9px;display:flex;flex-direction:column;gap:7px;box-shadow:0 2px 8px -5px rgba(60,40,20,.2)}
+.ms-card.score{background:linear-gradient(135deg,#FFF7EF,#FFEFDD)}
+.ms-big{font-size:23px;font-weight:800;letter-spacing:-1px;color:var(--t1);line-height:1}
+.ms-big small{font-size:9px;color:var(--t4);font-weight:600;letter-spacing:0}
+.ms-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ms-cell{background:#FBF8F5;border-radius:8px;padding:7px 3px;text-align:center}
+.ms-dot{width:13px;height:13px;border-radius:5px;background:var(--brand-l);margin:0 auto 5px}
+.ms-pill{height:5px;border-radius:4px;background:var(--brand);width:70%}
+.ms-tabs{display:flex;gap:4px;margin-top:auto}
+.ms-tab{flex:1;height:20px;border-radius:6px;background:#EFEAE4}
+.ms-tab.on{background:var(--brand-l)}
+
+/* ---------- 特性 ---------- */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 46px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:19px 20px;box-shadow:0 2px 10px -8px rgba(60,40,20,.18)}
+.feat-ico{width:34px;height:34px;border-radius:11px;background:var(--brand-l);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:11px}
+.feat b{display:block;font-size:14px;font-weight:700;margin-bottom:5px;letter-spacing:-.2px}
+.feat span{font-size:11.5px;color:var(--t3);line-height:1.6}
+
+/* ---------- 设计稿 ---------- */
+.sec-hd{display:flex;align-items:baseline;gap:10px;margin:0 0 18px}
+.sec-hd h2{font-size:20px;font-weight:800;letter-spacing:-.5px;margin:0}
+.sec-hd em{font-style:normal;font-size:11.5px;color:var(--t4);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dcard{
+  background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  cursor:pointer;text-align:left;padding:0;width:100%;display:block;
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease);
+  box-shadow:0 2px 10px -8px rgba(60,40,20,.18);
+}
+.dcard:hover{transform:translateY(-3px);border-color:var(--brand-line);box-shadow:0 16px 34px -16px rgba(245,132,38,.32)}
+.dcard:active{transform:scale(.985)}
+.dcard:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.thumb{height:186px;overflow:hidden;background:#EAE3DA;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .35s var(--ease)}
+.dcard:hover .thumb img{transform:scale(1.04)}
+.zoom{
+  position:absolute;right:10px;bottom:10px;width:29px;height:29px;border-radius:9px;
+  background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;
+  color:var(--brand-p);box-shadow:0 2px 8px -3px rgba(60,40,20,.3);
+}
+.dmeta{padding:14px 16px 15px}
+.dmeta b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.2px;margin-bottom:4px}
+.dmeta span{font-size:11.5px;color:var(--t3)}
+.dmeta i{font-style:normal;color:var(--brand);font-weight:700}
+
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--t4);line-height:1.7}
+
+/* ---------- 灯箱 ---------- */
+.lb{position:fixed;inset:0;background:rgba(28,23,19,.88);z-index:99;display:none;align-items:center;justify-content:center;flex-direction:column;padding:40px;backdrop-filter:blur(4px)}
+.lb.open{display:flex}
+.lb-hd{display:flex;align-items:center;gap:14px;color:#fff;margin-bottom:16px;width:100%;max-width:1100px}
+.lb-hd b{font-size:15px;font-weight:700}
+.lb-close{margin-left:auto;width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.13);color:#fff;border:0;cursor:pointer;font-size:19px;line-height:1;transition:background .16s var(--ease)}
+.lb-close:hover{background:var(--brand)}
+.lb-body{max-width:1100px;max-height:calc(100vh - 130px);overflow:auto;border-radius:12px;background:#fff;box-shadow:0 24px 70px -20px rgba(0,0,0,.7)}
+.lb-body img{display:block;max-width:100%;height:auto}
+.lb-hint{font-size:11px;color:rgba(255,255,255,.45);margin-top:13px}
+
+@media(max-width:900px){
+  .wrap{padding:0 18px 50px}
+  .hero{flex-direction:column;padding:30px 26px;gap:26px}
+  .hero-r{align-self:center}
+  .feats,.grid{grid-template-columns:1fr}
+  h1{font-size:21px}
+  .hero h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mark">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="8" cy="8.6" rx="1.9" ry="2.5"/><ellipse cx="16" cy="8.6" rx="1.9" ry="2.5"/>
+        <path d="M12 12.6c2.6 0 4.6 2 4.6 4.2 0 1.9-1.7 2.9-4.6 2.9s-4.6-1-4.6-2.9c0-2.2 2-4.2 4.6-4.2z"/>
+      </svg>
+    </div>
+    <div>
+      <h1>宠物健康报告模块 · 设计交付</h1>
+      <p class="sub">交互 Demo 与原始设计稿 · 5 套方案 / 25 个界面</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-l">
+      <span class="tag">可直接打开</span>
+      <h2>把设计稿点起来</h2>
+      <p>单文件 HTML，双击即开，无需联网。顶部切换 5 套方案，所有界面接入同一套跳转链路 —— 前进返回、日期切换、分段 tab、分享弹窗、图表入场动画全部可操作。</p>
+      <a class="btn" href="index-standalone.html" target="_blank" rel="noopener">
+        打开交互 Demo
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15.6"/><polyline points="13.6,5.6 20,12 13.6,18.4"/></svg>
+      </a>
+      <div class="hero-note">建议用 Chrome / Edge 打开 · 工具栏支持缩放与全屏</div>
+    </div>
+
+    <div class="hero-r" aria-hidden="true">
+      <div class="mini-phone"><div class="mini-screen">
+        <div class="ms-bar"></div>
+        <div class="ms-row">
+          <div class="ms-avatar"></div>
+          <div style="flex:1"><div class="ms-line" style="width:64%;margin-bottom:6px"></div><div class="ms-line" style="width:88%;height:5px"></div></div>
+        </div>
+        <div class="ms-card score">
+          <div class="ms-line" style="width:52%"></div>
+          <div style="display:flex;align-items:flex-end;justify-content:space-between">
+            <div class="ms-big">88<small>/100</small></div>
+            <div style="width:52px;height:40px;border-radius:9px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 5px,rgba(255,255,255,0) 5px 11px),linear-gradient(140deg,#FBE3CC,#F2C49C)"></div>
+          </div>
+          <div class="ms-grid">
+            <div class="ms-cell"><div class="ms-dot"></div><div class="ms-line" style="height:4px"></div></div>
+            <div class="ms-cell"><div class="ms-dot"></div><div class="ms-line" style="height:4px"></div></div>
+            <div class="ms-cell"><div class="ms-dot"></div><div class="ms-line" style="height:4px"></div></div>
+          </div>
+        </div>
+        <div class="ms-card">
+          <div class="ms-line" style="width:44%"></div>
+          <div class="ms-grid">
+            <div class="ms-cell"><div class="ms-dot" style="background:#FDEBEC"></div><div class="ms-line" style="height:4px"></div></div>
+            <div class="ms-cell"><div class="ms-dot" style="background:#E8F1FE"></div><div class="ms-line" style="height:4px"></div></div>
+            <div class="ms-cell"><div class="ms-dot" style="background:#EEEBFE"></div><div class="ms-line" style="height:4px"></div></div>
+          </div>
+        </div>
+        <div class="ms-card" style="flex:1"><div class="ms-line" style="width:60%"></div><div class="ms-line" style="width:92%;height:4px"></div><div class="ms-line" style="width:78%;height:4px"></div><div class="ms-pill" style="width:46%;margin-top:8px"></div></div>
+        <div class="ms-tabs"><div class="ms-tab on"></div><div class="ms-tab"></div><div class="ms-tab"></div><div class="ms-tab"></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="feats">
+    <div class="feat">
+      <div class="feat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="1.8"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.8"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.8"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.8"/></svg></div>
+      <b>5 套方案一键切换</b>
+      <span>顶部 tab 切换设计方向，手机与右侧说明同步替换</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M8 10.5h5M10.5 8v5"/></svg></div>
+      <b>放大看细节</b>
+      <span>工具栏可缩放至 150%，或进入全屏模式；放大后可滚动查看</span>
+    </div>
+    <div class="feat">
+      <div class="feat-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 19 6v5.4c0 4.4-2.9 7.6-7 9.2-4.1-1.6-7-4.8-7-9.2V6z"/><polyline points="9,12 11.2,14.2 15.2,10.2"/></svg></div>
+      <b>评审友好</b>
+      <span>可点区域高亮、右侧模块说明、面包屑路径与返回</span>
+    </div>
+  </section>
+
+  <div class="sec-hd">
+    <h2>原始设计稿</h2>
+    <em>点击卡片查看大图</em>
+  </div>
+
+  <section class="grid">
+    <button class="dcard" data-img="designs/design-1.jpg" data-title="方案 ① 概览与历史版">
+      <div class="thumb"><img src="designs/design-1.jpg" alt="方案一设计稿"><div class="zoom"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M8 10.5h5M10.5 8v5"/></svg></div></div>
+      <div class="dmeta"><b>方案 ① 概览与历史版</b><span><i>4</i> 个界面 · 首页 / 日报 / 周报 / 历史</span></div>
+    </button>
+
+    <button class="dcard" data-img="designs/design-2.jpg" data-title="方案 ② 每日 + 每周 + 分享版">
+      <div class="thumb"><img src="designs/design-2.jpg" alt="方案二设计稿"><div class="zoom"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M8 10.5h5M10.5 8v5"/></svg></div></div>
+      <div class="dmeta"><b>方案 ② 每日 + 每周 + 分享版</b><span><i>5</i> 个界面 · 含详细指标下钻</span></div>
+    </button>
+
+    <button class="dcard" data-img="designs/design-3.jpg" data-title="方案 ③ 生命体征 + 趋势版">
+      <div class="thumb"><img src="designs/design-3.jpg" alt="方案三设计稿"><div class="zoom"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M8 10.5h5M10.5 8v5"/></svg></div></div>
+      <div class="dmeta"><b>方案 ③ 生命体征 + 趋势版</b><span><i>5</i> 个界面 · 体征明细与趋势分析</span></div>
+    </button>
+
+    <button class="dcard" data-img="designs/design-4.jpg" data-title="方案 ④ 完整版">
+      <div class="thumb"><img src="designs/design-4.jpg" alt="方案四设计稿"><div class="zoom"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M8 10.5h5M10.5 8v5"/></svg></div></div>
+      <div class="dmeta"><b>方案 ④ 完整版</b><span><i>7</i> 个界面 + 分享弹窗 · 含空状态</span></div>
+    </button>
+
+    <button class="dcard" data-img="designs/design-5.jpg" data-title="方案 ⑤ 导出报告版">
+      <div class="thumb"><img src="designs/design-5.jpg" alt="方案五设计稿"><div class="zoom"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4 21 21M8 10.5h5M10.5 8v5"/></svg></div></div>
+      <div class="dmeta"><b>方案 ⑤ 导出报告版</b><span><i>4</i> 个界面 + 导出弹窗</span></div>
+    </button>
+
+    <div class="dcard" style="cursor:default;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFF7EF,#FFFDFB);border-style:dashed">
+      <div style="text-align:center;padding:24px">
+        <div style="width:42px;height:42px;border-radius:14px;background:var(--brand-l);color:var(--brand);display:flex;align-items:center;justify-content:center;margin:0 auto 12px">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.4h7.6L19 8.8v11.8H6z"/><path d="M13.4 3.6v5.4H19"/><path d="M9 14h6M9 17.4h4"/></svg>
+        </div>
+        <b style="font-size:13px;display:block;margin-bottom:5px">交付内容</b>
+        <span style="font-size:11.5px;color:var(--t3);line-height:1.6">交互 Demo（单文件）<br>5 张原始设计稿</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    交互 Demo 为单文件 HTML，不依赖网络、不加载外部资源。设计稿为原始 JPG，点击卡片可查看完整大图。<br>
+    建议在桌面浏览器中使用，窗口越宽演示效果越好。
+  </footer>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="设计稿大图">
+  <div class="lb-hd">
+    <b id="lb-title"></b>
+    <button class="lb-close" id="lb-close" aria-label="关闭">×</button>
+  </div>
+  <div class="lb-body"><img id="lb-img" src="" alt="设计稿大图"></div>
+  <div class="lb-hint">按 Esc 或点击空白处关闭</div>
+</div>
+
+<script>
+(function () {
+  var lb = document.getElementById('lb');
+  var img = document.getElementById('lb-img');
+  var title = document.getElementById('lb-title');
+
+  function open(src, t) {
+    img.src = src;
+    title.textContent = t;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lb-close').focus();
+  }
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.dcard[data-img]'), function (card) {
+    card.addEventListener('click', function () { open(card.dataset.img, card.dataset.title); });
+  });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.className === 'lb-body') close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
+})();
+</script>
+</body>
+</html>

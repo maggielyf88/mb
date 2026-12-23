@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="MoonBack 本地可交互 App 原型，左侧操作、右侧说明，离线可用。">
 <title>MoonBack · 可交互 App 原型</title>
-<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=160">
+<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=210">
 <script>
 /* Repair legacy demo data before the app script loads, so a cached older app.js can still render Discover / Profile. */
 (function(){
@@ -21,7 +21,7 @@
   }catch(e){}
 })();
 </script>
-<script defer src="app.js?v=203"></script>
+<script defer src="app.js?v=287"></script>
 </head>
 <body>
 <header class="topbar">
@@ -75,7 +75,7 @@
 <li>点 Smart House 会提示「Device in production」，暂不提供后续弹框。</li>
 <li>可切换 Lucky、Milo、Coco、Bobo、Hamm 或 All Pets；点状态卡进入健康详情，点洞察条进入 AI 管家。</li>
 <li>点 Quick Access 的 Electronic Fence 入口时先在首页弹出 Fences nearby：按宠物设备当前位置列出界内或 200 m 内的候选围栏（先 Inside zone、再按距离由近到远），**每只宠物只能选一个**（行内单选，点另一行即替换），底部 Turn on fence 只有选中后才可点，点击即把所选围栏置为正在使用并进入该围栏的控制台（正在使用页面），View fences 进入围栏设置页；无候选围栏时不弹窗、直接进入围栏控制台。</li>
-<li>Quick Access 标题右侧 See All 打开设置菜单：My Pet / Voice Translation / Device / Electronic Fence / Genetic Test 五项可开关，最多同屏 4 个；按住左侧手柄可拖拉调整顺序，顺序与显示状态随刷新保留。</li>
+<li>Quick Access 标题右侧 See All 打开设置菜单：My Pet / Voice Translation / Device / Electronic Fence / Training / Genetic Test / Events 七项可开关，最多同屏 8 个，首页按每行 4 个分两行排列；按住左侧手柄可拖拉调整顺序，顺序与显示状态随刷新保留。Electronic Fence 与 Training 为两个独立模块：前者只管地理围栏与越界预警，后者只管训练计划与训练报告，互不混用。</li>
 <li>设备区按当前宠物过滤：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices yet）、All Pets 合计 4 台。</li>
 <li>新用户首次可点设备区「Add Device」进入首次绑定流程：只支持扫码绑定（智能设备 / 基因检测盒），没有「选择已有设备」「稍后绑定」选项；必须先绑定产品、创建宠物并完成关联才能进入首页。</li>
 </ul>
@@ -84,16 +84,32 @@
 
 <!-- ===== Health · Data & trends｜下方文字可修改 ===== -->
 <section class="doc-page" id="doc-health" data-en="Health · Data &amp; trends" data-page="health" data-group="health" hidden>
-<h2>健康 · 数据与趋势</h2>
-<p class="lead">看懂状态，理解变化。</p>
-<h3>页面构成</h3><p>按当前宠物展示活动、生命体征与睡眠三类健康示例数据，并展示该宠物的基因检测结果与报告入口；指标按实际绑定硬件过滤，本期无摄像头，不展示消化状态。</p>
+<h2>健康 · 睡眠首页与报告</h2>
+<p class="lead">先看昨晚，再看趋势。</p>
+<h3>硬件组合演示</h3>
+<p>在下方点选组合，左侧 App 立即切换；切换宠物会自动恢复「跟随设备」，按该宠物实际绑定设备展示数据。</p>
+<div class="doc-combo" role="group" aria-label="硬件组合演示">
+  <button type="button" data-doc-combo="auto" data-action="hb-combo" data-value="auto" aria-pressed="true">跟随设备</button>
+  <button type="button" data-doc-combo="house" data-action="hb-combo" data-value="house" aria-pressed="false">仅狗屋</button>
+  <button type="button" data-doc-combo="harness" data-action="hb-combo" data-value="harness" aria-pressed="false">仅胸背</button>
+  <button type="button" data-doc-combo="house+harness" data-action="hb-combo" data-value="house+harness" aria-pressed="false">狗屋+胸背</button>
+  <button type="button" data-doc-combo="house+harness+gps" data-action="hb-combo" data-value="house+harness+gps" aria-pressed="false">+ GPS</button>
+  <button type="button" data-doc-combo="all" data-action="hb-combo" data-value="all" aria-pressed="false">四设备全配</button>
+  <button type="button" data-doc-combo="none" data-action="hb-combo" data-value="none" aria-pressed="false">无设备</button>
+</div>
+<h3>页面构成</h3><p>按 designs 设计图重排：顶部宠物与设备（仅显示设备名与图标，不显示在线状态与电量；宠物名右侧保留单个报告历史图标，点击进入报告历史列表页） → 今日状态总结（左侧 Recovery 当日总分值，右侧睡眠评分与运动指数上下排列，下方预警提示）→ 时长统计（无模块标题，仅三张卡：在窝 11.0h 保留全天占比条；离窝/独处时长、睡眠时长统计去除柱状图，改为「较前天」增加/下降的分钟差值）→ 多样化活动数据卡 → 电子围栏使用情况（昨日开启次数 / 昨日时长 / 在栏率 / 被预警次数 / 总结）→ 训练事项总结（训练时长 / 训练评分 / 总结 / 下一步建议）→ 报告入口（仅「今日健康报告」「本周健康报告」两项，两张总结卡位于其上方）。去除重复 Hero、三项指标、覆盖卡与六维卡，活动数据卡不再显示标题；采集参数格与口径说明已移除。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>选择宠物，切换 Today、7 Days 或指定日期，数据与趋势随之变化。</li>
-<li>点指标卡查看详情；点报告入口查看当前宠物的专业报告。</li><li>无设备的宠物（Bobo、Hamm）页面显示空状态并引导绑定设备；有基因检测记录的宠物额外显示 Genetic test results 卡片，报告就绪可直接 View report。</li>
-<li>点健康检测查看检测进度，结果回到当前宠物；可通过病历与兽医入口进入随访流程。</li>
+<li>点「今日健康报告」查看睡眠、活动与心肺数据；报告包含睡眠评分、昨晚概览、睡眠表现、活力与心肺卡及 AI 分析。</li>
+<li>「电子围栏使用情况」按当前宠物展示昨日开启次数、昨日时长、在栏率、被预警次数（取近期越界告警）与一段总结。</li>
+<li>「训练事项总结」取当前宠物最近一次训练记录：训练时长、训练评分、总结与下一步建议；无记录宠物显示空态。</li>
+<li>点「本周健康报告」查看七天平均值、睡眠评分双周趋势与胸背活动汇总；页内可进入趋势分析、详细数据和历史周报，趋势支持睡眠评分及生命体征切换。</li>
+<li>无设备的宠物（Bobo、Hamm）显示空状态并引导绑定设备，不显示「今日健康报告」「本周健康报告」入口。</li>
+<li>切换宠物时自动恢复跟随设备：Lucky 狗屋+胸背、Milo 仅胸背、Coco 仅狗屋、Bobo/Hamm 无设备；同一宠物下可在上方点「+ GPS」「四设备全配」演示 PRD 组合，各组合按表 3.6 显示可输出与不可输出的指标，缺失维度标为未评估并按剩余权重归一化。</li>
+<li>狗屋+胸背组合的「今日状态总结」左侧为 Recovery 当日总分值（睡眠评分与运动指数的综合分，环形显示），右侧上下排列睡眠评分与运动指数；仅胸背组合改为左侧一句话活动总结、右侧运动指数。</li><li>仅狗屋组合采用睡眠优先版式：健康首页为「昨晚睡眠评分」大卡、睡眠时长/夜间醒来/夜间躁动三卡、生命体征三卡与 AI 健康洞察；日报为 AI 睡眠报告、睡眠评分环、睡眠表现四行、生命体征三卡与 AI 分析与建议。</li><li>报告按设备组合过滤指标：仅狗屋（Coco）只输出在窝、睡眠与心肺，仅胸背（Milo）只输出步数、活动、血氧、围栏与训练；缺失侧整卡不显示，不再留「未评估」占位。</li>
+<li>健康首页保留今日健康报告与本周健康报告两个入口行；宠物卡右上角另有单个报告历史快捷图标，进入后可切换每日 / 每周报告列表并点进对应报告；手机框内为中文演示文案，右侧说明为中文。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>图表由网页组件绘制，跟随切换自适应；数据为演示数据，不代表真实检测或医疗判断。</p><p class="from-phone">【手机框迁出】健康指标与趋势均为示例数据，不代表真实检测或医疗判断。</p></div>
+<div class="callout"><h3>演示范围</h3><p>图表由网页组件绘制，日期切换为视觉演示；数据为演示数据，不代表真实检测或医疗判断。</p><p class="from-phone">【手机框迁出】健康指标与趋势均为示例数据，不代表真实检测或医疗判断。</p></div>
 </section>
 
 <!-- ===== AI Butler · Pet-exclusive chat｜下方文字可修改 ===== -->
@@ -249,40 +265,14 @@
 <section class="doc-page" id="doc-pet-detail" data-en="Pet details" data-page="pet-detail" data-group="home" hidden>
 <h2>宠物详情</h2>
 <p class="lead">围绕一只宠物查看信息与设备。</p>
-<h3>页面构成</h3><p>聚合宠物基本信息、健康记录、关联设备与编辑入口。关联设备按本宠物过滤：Lucky 2 台、Milo 1 台、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices linked yet.）。</p>
+<h3>页面构成</h3><p>聚合宠物基本信息、事件档案入口、关联设备与编辑入口。关联设备按本宠物过滤：Lucky 2 台、Milo 1 台、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices linked yet.）。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>编辑信息、进入健康页、查看健康记录。</li>
-<li>Genetic Test：跟进基因检测进度并在线查看报告；Vaccination records：查看疫苗接种记录与下次接种时间。</li>
+<li>编辑信息、进入健康页、查看事件档案（Events）。</li>
+<li>Events：进入该宠物的事件档案（疫苗、用药、健康、生活、异常）；Genetic Test：跟进基因检测进度并在线查看报告。</li>
 <li>点关联设备查看详情；删除宠物前需确认，删除后返回宠物列表。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>进入某只宠物的详情即把当前宠物切为该宠物，后续健康页与 AI 页沿用此上下文。</p></div>
-</section>
-
-<!-- ===== Health records｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-records" data-en="Health records" data-page="records" data-group="health" hidden>
-<h2>健康记录</h2>
-<p class="lead">每条记录都对应一只宠物。</p>
-<h3>页面构成</h3><p>按当前宠物展示疫苗与健康记录。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>新增记录，填写名称、日期、下次日期与备注。</li>
-<li>编辑或删除已有记录，列表即时更新。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>记录仅保存在本地，不同步到医疗或设备系统。</p></div>
-</section>
-
-<!-- ===== Add/edit health record｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-record-edit" data-en="Add / Edit health record" data-page="record-edit" data-group="health" hidden>
-<h2>新增 / 编辑健康记录</h2>
-<p class="lead">记录一次疫苗或健康事件。</p>
-<h3>页面构成</h3><p>演示健康记录表单与保存流程。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>填写记录名称、发生日期，选填下次日期与备注。</li>
-<li>校验日期先后，保存后回到当前宠物的健康记录列表。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>填写内容只归属当前选中的宠物。</p></div>
 </section>
 
 <!-- ===== Genetic Test｜下方文字可修改 ===== -->
@@ -323,32 +313,6 @@
 <li>点 Back to Genetic Test 返回检测列表。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>报告内容为示例数据，仅供演示，不构成兽医诊断。</p></div>
-</section>
-
-<!-- ===== Vaccination Records｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-vaccines" data-en="Vaccination Records" data-page="vaccines" data-group="health" hidden>
-<h2>疫苗接种记录</h2>
-<p class="lead">下次接种时间与历史记录一目了然。</p>
-<h3>页面构成</h3><p>顶部显示下次疫苗、失效日期与倒计时；下方按日期倒序列出接种记录。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>新增接种记录（疫苗名称、接种日期、下次失效、剂量、诊所、备注）。</li>
-<li>删除记录后，下次接种时间重新计算。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>记录仅保存在本地；无失效日期时显示 Not scheduled。</p></div>
-</section>
-
-<!-- ===== Add Vaccination Record｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-vaccine-add" data-en="Add Vaccination Record" data-page="vaccine-add" data-group="health" hidden>
-<h2>新增疫苗接种记录</h2>
-<p class="lead">记录一次接种。</p>
-<h3>页面构成</h3><p>演示接种记录表单与保存流程。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>填写疫苗名称与接种日期（必填），下次失效日期、剂量、诊所与备注选填。</li>
-<li>校验日期先后，保存后回到当前宠物的接种记录列表。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>填写内容只归属当前选中的宠物。</p></div>
 </section>
 
 <!-- ===== My devices｜下方文字可修改 ===== -->
@@ -432,8 +396,7 @@
 <h3>可交互内容</h3>
 <ul>
 <li>进入本页不再自动弹提示；附近围栏的开启提示改到首页点 Electronic Fence 时弹出（Fences nearby：单选一行 → Turn on fence／View fences），进入本页即为已选定的围栏控制台。</li>
-<li>地图上方不再出现「附近围栏」提示卡：附近围栏的发现与开启统一在首页入口弹窗完成，控制台只呈现当前生效围栏，避免同一件事在两个位置重复提示。</li>
-<li>当前生效围栏若为<b>训练围栏</b>：宠物卡下方出现橙色 Training fence 条（Training 徽标＋训练计划摘要＋日期范围），地图上该围栏范围改为橙色描边与橙色浅底，Fence alerts 卡与开关、下方五个动作按钮的图标底色也一并转暖橙 #D9762F，与常规围栏的品牌蓝区分；常规围栏不显示该条、整体保持蓝色。</li>
+<li>地图上方不再出现「附近围栏」提示卡：附近围栏的发现与开启统一在首页入口弹窗完成，控制台只呈现当前生效围栏，避免同一件事在两个位置重复提示。本模块只处理常规围栏；训练围栏与训练计划已拆到 Training 模块。</li>
 <li>切换宠物（默认第一只）：点顶部宠物卡打开 Switch pet，每行显示该宠物<b>正在使用的围栏名称＋在围栏内的状态</b>（Inside zone 绿／Outside zone 红）；没有正在使用的围栏时显示 Fence off 并给出 Choose fence 按钮（点击切到该宠物并进入围栏设置页去选）；未绑定设备的宠物显示 No device；当前宠物行带 Current 标记。</li>
 <li>点围栏开关可启停当前围栏，关闭只保留范围不再告警。</li>
 <li>标题栏右侧关闭按钮：点击先二次确认（Turn off this fence? · 说明该围栏将停止看护该宠物），确认后关闭当前围栏并弹出使用报告；报告里点 Done 或右上角 ×，关闭后直接进入围栏管理页（Manage fences）。报告内的 Turn alerts back on 可一键恢复，恢复时不跳转。</li>
@@ -471,7 +434,7 @@
 <section class="doc-page" id="doc-fences" data-en="Manage fences" data-page="fences" data-group="home" hidden>
 <h2>围栏管理</h2>
 <p class="lead">多围栏列表与下发同步状态。</p>
-<h3>页面构成</h3><p>顶部为宠物切换条（圆形头像＋名字，选中态蓝圈蓝字）；下方统计头四格：In use（当前生效的围栏，最多 1 个，带设备图标；<b>数字可直接点击，跳到该围栏的正在使用页</b>）／Regular（该宠物常规围栏数）／Training（该宠物训练围栏数）／Total（该宠物全部围栏数，恒等于 Regular＋Training）；中部为围栏卡片，每行只有类型标识（Regular／Training）、名称、形状／面积（训练围栏改为显示下次训练时间或已失效）与右侧启停开关，不显示同步状态或更新时间，正在使用的围栏以蓝色描边＋浅蓝底＋加粗名称＋设备图标加重显示，默认最多 4 张；底部为最近越界告警与 History 入口（每次开启围栏的会话记录）。本页隐藏全局底部导航，末端以 Back to live view 返回控制台。</p>
+<h3>页面构成</h3><p>顶部为宠物切换条（圆形头像＋名字，选中态蓝圈蓝字）；下方统计头三格：In use（当前生效的围栏，最多 1 个，带设备图标；<b>数字可直接点击，跳到该围栏的正在使用页</b>）／Active（已启用的围栏数）／Total（该宠物全部围栏数）；中部为围栏卡片，每行只有名称、形状／面积与右侧启停开关，不显示同步状态或更新时间，正在使用的围栏以蓝色描边＋浅蓝底＋加粗名称＋设备图标加重显示，默认最多 4 张；底部为最近越界告警与 History 入口（每次开启围栏的会话记录）。本页隐藏全局底部导航，末端以 Back to live view 返回控制台。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>点头像切换宠物，围栏列表随之刷新；该宠物无设备时显示 Location device required 空态。</li>
@@ -480,21 +443,18 @@
 <li>越界告警标注 hdop，精度差的一条直接标出 low accuracy。</li>
 <li>围栏超过 4 个时列表只展示前 4 张，点 Show N more 展开全部围栏并出现搜索栏，按名称筛选；Show less 收起。</li>
 <li>In use 同一时刻只有一个：取第一个已启用且已同步到设备的围栏（本月示例为 Home zone）；该行以蓝色描边、浅蓝底、加粗名称和设备图标整体加重显示，名称右侧带「In use」动态标识（5px 蓝色脉冲点，1.5 s 呼吸）。</li>
-<li>卡片左侧不再是图标，而是类型标识：常规围栏为蓝色 <b>Regular</b>、训练围栏为橙色 <b>Training</b>。训练围栏的副行显示下次训练时间（如 Next: Wed 08:00–08:30，今天／明天会写成 today／tomorrow）；计划已过结束日期时名称右侧出现灰色 <b>Expired</b> 标识、副行改为 Plan ended Nov 10。常规围栏副行仍显示形状与面积。</li>
+<li>卡片副行显示围栏形状与面积；训练围栏与训练计划已拆到 Training 模块，本页不再出现 Training 类型或训练时间。</li>
 <li>同一宠物同一时刻只能启用 1 个围栏：打开某行开关时，若该宠物已有启用的围栏，系统自动把它关掉并降为草稿，提示「“旧围栏名” turned off · one fence per pet」；列表里因此不会出现两行同时为开。多只宠物各自独立，互不影响。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>同步状态与告警为本地演示，不代表真实设备。</p><p class="from-phone">【演示器行为】刷新页面时九个示例围栏（Lucky 7 个含 1 个训练围栏，Milo 2 个含 1 个已失效训练围栏）的启停与同步状态会回到初始态（Retry sync 恢复），自己新建的围栏保持不变。</p></div>
+<div class="callout"><h3>演示范围</h3><p>同步状态与告警为本地演示，不代表真实设备。</p><p class="from-phone">【演示器行为】刷新页面时示例围栏（Lucky 6 个、Milo 1 个）的启停与同步状态会回到初始态（Retry sync 恢复），自己新建的围栏保持不变。</p></div>
 </section>
 
 <section class="doc-page" id="doc-fence-edit" data-en="Fence editor" data-page="fence-edit" data-group="home" hidden>
 <h2>围栏编辑</h2>
 <p class="lead">在地图上画范围并按规则校验。</p>
-<h3>页面构成</h3><p>顶部为宠物选择（无智能胸背的宠物灰显）；地图上只有 4 个顶点手柄；其下依次为<b>围栏类型切换（Regular／Training）</b>、名称、<b>训练计划（仅 Training 显示）</b>、Warning 开关（开启后先显示方案选择区，选择或新建方案才展开 L1–L4 四级设置）、底部单个 Save 按钮；删除在右上角垃圾桶图标（仅编辑已有围栏时出现），点击弹确认框。选择 Training 时标题变为 New／Edit training fence 并把主色换成暖橙 #D9762F。</p>
+<h3>页面构成</h3><p>顶部为宠物选择（无智能胸背的宠物灰显）；地图上只有 4 个顶点手柄；其下依次为名称、Warning 开关（开启后先显示方案选择区，选择或新建方案才展开 L1–L4 四级设置）、底部单个 Save 按钮；删除在右上角垃圾桶图标（仅编辑已有围栏时出现），点击弹确认框。本页只编辑常规围栏；训练围栏与训练计划已拆到 Training 模块。</p>
 <h3>可交互内容</h3>
 <ul>
-<li>围栏类型：Regular（常规，默认）／Training（训练）。切到 Training 时该围栏除名称、范围、Warning 四级设置外，额外出现训练计划区；标题栏变成 Edit training fence、类型按钮与计划卡改用暖橙，与控制台普通围栏的蓝色区分开。类型按钮右侧的 ? 帮助标识点击后可看两种模式的对照说明（常规全天生效／训练只在计划时段生效、单次窗口 ≤30 分钟）。</li>
-<li>训练计划：一张单层卡片，采用手机闹钟式行布局（左字段、右值带箭头）——Start date／End date、Starts／Ends 用原生输入（时间范围仍可起止选择）；Repeat 为下拉行，点开列出 Daily／Weekly／Custom／No repeat 并在当前项打勾；Weekly 时下方七个圆点选星期（可多选），Custom 时填「每 N 天」，No repeat 表示仅开始当天执行一次。卡片底部显示下次计划开始时间（Next: today／tomorrow／星期 + 起止时间），计划已失效则不显示。固定 1 条计划，无 Plan 序号行与 Add plan 入口。</li>
-<li>训练计划单次窗口不超过 30 分钟：把 Ends 或 Starts 拖过 30 分钟时立即提示 A training window can be 30 minutes at most，并自动把 Ends 收到 Starts＋30 分钟；保存时再校验一次。其余校验为起止日期不早于结束、时间需 from &lt; to、Weekly 至少选 1 天。</li>
 <li>只支持 4 点手绘：拖动 4 个顶点改变形状，边自交叉或超过 50 km² 时保存置灰并给出原因。</li>
 <li>顶部切换宠物即为该宠物新建围栏；选择没有智能胸背的宠物会弹出提示，并可直接去添加设备。</li>
 <li>开启 Warning 后先显示方案选择区：下拉框（默认 Select a warning plan，选项为已保存方案）＋ 文字 or ＋ 按钮 Add a new plan。点 Add a new plan 或选中已有方案，才展开下方预警级别设置；关闭 Warning 再开、或重新进入编辑页时回到方案选择态。</li>
@@ -515,42 +475,124 @@
 <section class="doc-page" id="doc-history" data-en="History · every fence session" data-page="history" data-group="home" hidden>
 <h2>历史记录</h2>
 <p class="lead">每次开启围栏都会留下一条会话记录。</p>
-<h3>页面构成</h3><p>进入口在围栏控制台与围栏列表底部，入口名为 History。页面按时间倒序列出该宠物的每次会话卡：左上为类型标识（Regular／Training）、右侧为围栏名，下一行为日期＋起止时间＋时长；卡片下方三行分别是 Location（地点与越界距离）、Alerts（本次告警次数与最高等级）、Report（常规围栏为 Usage report、训练围栏为 Training report）。</p>
+<h3>页面构成</h3><p>进入口在围栏控制台与围栏列表底部，入口名为 History。页面按时间倒序列出该宠物的每次会话卡：右侧为围栏名，下一行为日期＋起止时间＋时长；卡片下方三行分别是 Location（地点与越界距离）、Alerts（本次告警次数与最高等级）、Report（Usage report）。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>Location 行点击进入 Location history（该次活动的轨迹示意页）。</li>
 <li>Alerts 行点击弹出 Session alerts，逐条列出本次会话的告警时间与触发的动作等级；本次无告警时显示 No alerts during this session。</li>
-<li>Report 行点击弹出对应报告：只有 Active time（本次生效时长）与 Alerts sent（告警下发次数）两格，常规围栏再加一格 Out of zone（越界距离）；下方是一段 1–2 句的会话总结，说明越界表现、动作是否起效与下次建议，<b>训练围栏把评分写在总结里</b>，不再单列 Highest level 与 Score 两格。</li>
+<li>Report 行点击弹出 Usage report：Active time（本次生效时长）、Alerts sent（告警下发次数）、Out of zone（越界距离）三格；下方是一段 1–2 句会话总结，说明越界表现、动作是否起效与下次建议。训练记录与评分已拆到 Training 模块。</li>
 <li>最高等级达到 L3 时 Alerts 行数值转为红色，便于快速扫出严重会话。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>会话记录为本地示例数据（Lucky 3 条含 1 条训练、Milo 2 条含 1 条训练），不接设备、不随时间新增。</p><p class="from-phone">【演示器行为】点击任一行只做前端展示，不产生真实轨迹文件或报告导出。</p></div>
+<div class="callout"><h3>演示范围</h3><p>会话记录为本地示例数据（Lucky 2 条、Milo 1 条），不接设备、不随时间新增。</p><p class="from-phone">【演示器行为】点击任一行只做前端展示，不产生真实轨迹文件或报告导出。</p></div>
+</section>
+<section class="doc-page" id="doc-events" data-en="Events" data-page="events" data-group="home" hidden>
+<h2>事件记录</h2>
+<p class="lead">每只宠物一份事件档案：疫苗、用药、健康、生活、异常都能记录与安排。</p>
+<h3>页面构成</h3><p>顶部宠物切换条；Upcoming / History 两个 Tab；类型筛选胶囊（All 与 Vaccine、Medication、Health、Lifestyle、Abnormal、Other）。Upcoming 每行是类型图标 + 标题 + 规则或备注 + 右侧到期状态（Today 橙、Overdue 红）与 ✓ 打卡；History 按时间倒序显示 Done / Skipped。</p>
+<h3>可交互内容</h3><ul>
+<li>Upcoming：一次性事件显示日期与时间；重复事件显示规则（每日 / 每周 / 每月 / 每年、每 N 个周期、每天多个时间点、重复 X 天或指定多个日期 On dates）；疫苗的每个 Next due 各占一行。</li>
+<li>点行进入事件详情；点右侧 ✓ 直接完成当前一次（重复事件写入一条 occurrence 记录；疫苗为顺延一年并新增一条接种记录）。</li>
+<li>右上 + 新建事件；History 可按类型筛选；Bobo / Hamm 无事件时显示空态，可直接新增（Events 不依赖设备）。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>事件与打卡记录仅保存在本地，不推送真实提醒；异常事件（Out of zone、Battery low、Sleep insight、Heart rate high、Recall completed）与疫苗、用药为演示种子，不由设备或医疗系统自动生成。</p></div>
 </section>
 
-<section class="doc-page" id="doc-training" data-en="Training records · Auto-generated after each session" data-page="training" data-group="profile" hidden>
-<h2>训练记录</h2>
-<p class="lead">每次训练结束后自动生成一条记录，按时间倒序。</p>
-<h3>页面构成</h3><p>顶部为训练概览（Sessions／This week／Best score），下方为最近会话列表：每行显示评分色块（绿／橙／红）、训练计划、宠物名、日期、时长与结束原因，点行进入对应训练报告。入口在个人中心的 Training records 卡。</p>
+<!-- ===== Event detail｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-event-detail" data-en="Event details" data-page="event-detail" data-group="home" hidden>
+<h2>事件详情</h2>
+<p class="lead">一只宠物的一条事件：规则、下次时间、备注与打卡记录。</p>
+<h3>页面构成</h3><p>顶部类型图标 + 标题 + 类型标签（Done / Skipped、Auto）；信息卡列出 Pet、When 或 Repeat、Duration / Dates、Next、Next due（多个日期逐行）、Dose、Vet / clinic、Symptoms、Reminder、Source；Notes 单独一张卡；重复事件再显示 Recent 打卡记录。</p>
+<h3>可交互内容</h3><ul>
+<li>重复事件：Mark done（记录当前 occurrence）、Skip、Snooze 1 day。</li>
+<li>一次性事件：Mark done / Skip；疫苗且含 Next due 时显示 Record booster，点击后新增一条今天的接种记录（顺延一年写入新记录），并把所点的那条 Next due 从原记录移出；列表行右侧 ✓ 同口径。</li>
+<li>底部 Edit 进入编辑页，Delete 二次确认后删除该事件及其打卡记录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>打卡与顺延只更新本地演示数据，不写入设备或医疗系统。</p></div>
+</section>
+
+<!-- ===== Event edit｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-event-edit" data-en="New / Edit event" data-page="event-edit" data-group="home" hidden>
+<h2>新增 / 编辑事件</h2>
+<p class="lead">单页表单，一次性与重复事件共用。</p>
+<h3>页面构成</h3><p>字段顺序：Pet（默认当前宠物）、Type（Vaccine / Medication / Health / Lifestyle / Abnormal / Other 六项胶囊）、Title、Repeat 分段（One-time / Repeat）、时间或重复规则、类型专属字段、Reminder、Notes。</p>
+<h3>可交互内容</h3><ul>
+<li>One-time：Date 必填，Time 选填。</li>
+<li>Vaccine 的 Next due date &amp; time 可增删多条（最多 8 条），每条同时选日期与时间；Upcoming、详情、行副标题与 Booster 顺延均带时间，旧的单日期数据仍兼容。</li>
+<li>Reminder 新增 15 minutes before、1 hour before 与 Custom：自定义可填提前 X 分钟／小时／天，详情页显示实际值；旧提醒选项仍兼容。</li>
+<li>Vaccine 仅在 Repeat 模式下显示 Next due date &amp; time；One-time 模式下隐藏该区块，其他字段与 Repeat 选项不变。</li>
+<li>Repeat 的 Times 仅 Medication 可增删多个时间点；其他类型固定一个时间，无 Add time 与删除按钮。</li>
+<li>Repeat：Frequency（Daily / Weekly / Monthly / Yearly）+ Every N；Weekly 可选多个星期；Times 可添加/删除最多 8 个时间点（默认 1 个）；Ends 三选 Never / After X days / On date；On date 可添加/删除多个日期（最多 8 个），重复只落在这些日期的 Times 时间点上。</li>
+<li>类型联动：Vaccine 显示 Next due（可添加/删除多个日期，最多 8 个，每个日期在 Upcoming 各占一行）/ Dose / Vet clinic，Medication 显示 Dose，Health 显示 Symptoms；Reminder 为 No reminder / On due / 1 day before / 3 days before。</li>
+<li>保存后回到 Events 列表并 toast；编辑重复事件只改规则，不改已有打卡记录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>内容只归属所选宠物；不校验真实医疗周期。</p></div>
+</section>
+
+<section class="doc-page" id="doc-training" data-en="Training · plans &amp; reports" data-page="training" data-group="profile" hidden>
+<h2>训练</h2>
+<p class="lead">训练计划与训练报告互相独立，报告在每次训练结束后自动生成。</p>
+<h3>页面构成</h3><p>顶部为训练概览（Sessions／This week／Best score）；其下为计划卡区，每张卡标题下显示宠物名与计划起止日期、已训练／总训练次数（未结束如 3 / 12 sessions；已结束计划按全部完成显示，如 12 / 12 sessions）；计划名右侧为 Copy 复制图标（复制为今天起的新计划）；未结束卡右上角为 Edit 铅笔图标（进计划编辑页），按钮区为 Pause／Delete；已结束卡不显示 Edit／Pause／Delete，只显示 Report 按钮（进整份训练计划报告）；下次训练或已结束状态徽标在按钮下方；新增计划入口在标题 Training 右侧的 + 图标；再下方为 Recent sessions 最近会话列表：每行显示评分环形图（绿／橙／红，按分数填充）、训练计划、宠物名、日期、时长与结束原因，点行进入对应训练报告。标题 Training 右侧的 + 图标新增训练计划、History 图标进入 Training history 训练历史记录页；入口在首页 Quick Access 的 Training 图标与个人中心的 Training 卡。</p>
 <h3>可交互内容</h3>
 <ul>
+<li>训练计划：Add training plan 进入计划编辑页，先在地图上画该计划专用的训练区域并设 Warning 预警，再填计划名、宠物、起止日期、起止时间、Repeat（Daily／Weekly／Custom／No repeat）与自定义天数；单次窗口不超过 30 分钟，保存时校验区域与日期时间。Copy 复制计划（新 id、名称加 copy、进度清零、日期从今天起按原跨度重排）；Edit 图标载入原值；Pause 切换暂停，暂停后状态徽标显示 Paused、按钮变 Resume；Delete 弹确认；已结束（Ended）计划只留 Report，点击进入 Training plan report（含全部 12 条训练会话数据）；计划状态按当前日期计算；区域信息在编辑页内设置。</li>
+<li>训练计划与电子围栏彻底分开：围栏侧不再有 Regular／Training 类型切换、训练计划与橙色训练主题；训练侧不再出现围栏范围编辑。</li>
 <li>三条示例会话（Milo 88 分、Lucky 76 分、Milo 64 分），分别对应正常结束、到达时长、主人离开训练区域三种结束原因。</li>
 <li>点任意一行进入 Training Report，报告按 id 区分，内容随会话变化。</li>
 <li>列表为只读：报告在训练结束时自动生成，本原型不提供手动新增／删除。</li>
 </ul>
-<div class="callout"><h3>演示范围</h3><p>会话数据为本地示例，不接设备、不上传；评分与统计为示意值。</p><p class="from-phone">【演示器行为】训练记录由示例数据渲染，刷新后保持不变。</p></div>
+<div class="callout"><h3>演示范围</h3><p>计划与会话数据为本地示例，不接设备、不上传；评分与统计为示意值。</p><p class="from-phone">【演示器行为】训练计划与记录保存在本地，刷新后保持不变。</p></div>
 </section>
 
+<section class="doc-page" id="doc-training-plan" data-en="Training plan · Add &amp; edit" data-page="training-plan" data-group="profile" hidden>
+<h2>训练计划</h2>
+<p class="lead">新增或编辑一条带专用训练区域、按时段生效的训练计划。</p>
+<h3>页面构成</h3><p>顶部为宠物选择条；其下 <b>Training area</b> 区域设置：地图画 1–4 个矩形（顶点可拖、框内可整体移动、须连通、单块 ≤50 km²）、地点搜索、Plan name、Warning 开关与预警方案／L1–L4 四级设置；再下为 <b>Schedule</b>：Training Date（起止日期双选择器）与 Training time（起止时间双选择器，窗口 ≤30 分钟）、Repeat（Daily／Weekly／Custom／No repeat）；Repeat 联动显隐：Daily 仅显示 Repeat every (days)，Weekly 仅显示 On days，Custom 仅显示 Training dates（日期多选，限定在 Training Date 范围内），No repeat 三者均不显示；底部 Save 与 Delete（仅编辑已有计划时显示）。本页隐藏全局底部导航。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>训练区域为该计划私有：地图交互与围栏编辑页一致（拖顶点、整体移动、Add rectangle、滚轮缩放 1–2.8×、地点搜索），但该区域只存在计划里，<b>不进入围栏列表、不占用设备槽位、不参与自动匹配</b>；区域名称默认取计划名。</li>
+<li>Warning 预警与围栏编辑页同一套：选方案或新建后展开 L1–L4 四级（Push／Vibrate／Voice／Shock），L1／L2 默认开启且锁定；这些设置随计划保存，使用时按计划时段生效。</li>
+<li>单次窗口不超过 30 分钟：Training time 起止相差超过 30 分钟时保存拦截并提示。</li>
+<li>日期与时间校验：Training Date 结束不早于开始、结束时间晚于开始时间；Weekly 至少选一天，Custom 至少选一个日期且须落在 Training Date 范围内。</li>
+<li>保存后回到 Training 页，计划卡显示计划名、宠物名与起止日期，下次训练或已结束徽标在 Edit／Delete 下方。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>训练区域、面积与预警均为本地示意，不下发设备、不进入围栏管理。</p><p class="from-phone">【演示器行为】计划与区域保存在浏览器本地，刷新后保持不变。</p></div>
+</section>
+<section class="doc-page" id="doc-training-history" data-en="Training history · all session reports" data-page="training-history" data-group="profile" hidden>
+<h2>训练历史记录</h2>
+<p class="lead">所有训练会话报告，按时间倒序。</p>
+<h3>页面构成</h3><p>顶部为历史概览（Sessions／Average／Best score），其下为宠物切换条、Plan reports 计划报告列表（已结束计划，显示 100% 完成率环形图、计划名、宠物·起止日期与 total/total sessions 如 12 / 12，点行进整份计划报告）与 All sessions 列表（带条数徽标）；每行显示评分环形图（绿／橙／红，按分数填充）、训练计划、宠物名、日期、时长与结束原因，点行进入对应 Training Report。本页隐藏全局底部导航，入口在 Training 页标题右侧的 History 图标。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>默认显示全部会话与全部已结束计划报告；点顶部宠物头像只看该宠物，点 All 恢复全部；Plan reports／All sessions 徽标随筛选更新；计划报告行进入 Training plan report。</li>
+<li>点任意一行进入 Training Report，按 id 区分、内容随会话变化。</li>
+<li>列表为只读，报告在训练结束时自动生成，本原型不提供手动新增／删除。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>会话数据为本地示例，不接设备；评分与统计为示意值。</p><p class="from-phone">【演示器行为】历史记录由示例数据渲染，刷新后保持不变。</p></div>
+</section>
 <section class="doc-page" id="doc-training-report" data-en="Training Report · Auto-generated style" data-page="training-report" data-group="profile" hidden>
 <h2>训练报告</h2>
 <p class="lead">训练结束后自动生成的单页报告样式，只读、可分享可保存。</p>
 <h3>页面构成</h3><p>暖橙＋品牌蓝的单页报告卡：顶部眉标 MOONBACK · TRAINING REPORT、宠物名与会话日期／计划／区域；其下为大号评分环（0–100）与结论标签，四宫格关键指标（Duration／Boundary events／Recalls／Response rate），分阶段反馈横向条形（L1 声音／L2 振动／L3 干预／召回），会话事件时间轴，AI 小结与下节训练建议，底部 Share／Save 按钮。本页隐藏全局底部导航。</p>
 <h3>样式要点</h3>
 <ul>
-<li>评分环用 SVG 描边按分数填充，85 分以上绿、70–84 橙、70 分以下红；列表页评分色块同口径。</li>
+<li>评分环用 SVG 描边按分数填充，85 分以上绿、70–84 橙、70 分以下红；训练页与历史页的评分环形图同口径。</li>
 <li>条形图宽度按该阶段次数相对最大值换算，L3 干预为 0 时显示空条，体现「本次未使用电刺激」。</li>
 <li>时间轴只显示相对训练区域的事件，不显示坐标；电刺激状态显著标注 Not authorized。</li>
 <li>报告内文案全英文，图标为内联 SVG，无外部字体与 CDN。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>报告为只读示例，Share／Save 仅弹出演示提示，不导出文件、不接分享 SDK。</p><p class="from-phone">【演示器行为】评分、指标、时间轴与 AI 小结均为本地示例数据。</p></div>
+</section>
+<section class="doc-page" id="doc-training-plan-report" data-en="Training plan report · whole plan" data-page="training-plan-report" data-group="profile" hidden>
+<h2>训练计划报告</h2>
+<p class="lead">已结束训练计划的整份报告：完成进度、计划设置与会话记录汇总。</p>
+<h3>页面构成</h3><p>暖橙＋品牌蓝单页报告：顶部眉标 MOONBACK · TRAINING PLAN REPORT、计划名、宠物与 Repeat／起止日期，右下 Plan ended 徽标；其下为完成率环形图（done/total 百分比）与结论标签（Plan completed／Mostly completed／Ended early），四宫格关键指标（Sessions done／Completion／Session reports／Average score），Plan setup 卡（Pet／Date range／Schedule／Training area 面积与矩形数／Warning 启用级别数），Session reports 列表（按计划 totalCount 生成的 12 条训练会话，每条含评分环形图、日期、时长与结束原因，点行进该次训练报告），AI plan summary 与 Next steps，底部 Share／Save。本页隐藏全局底部导航。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>入口：Training 页已结束计划卡的 Report 按钮，或 Training history 的 Plan reports 行；参数 id 区分计划。</li>
+<li>已结束计划视为全部完成（done＝total，如 12 / 12、完成率 100%）；平均分与 Best 由这 12 条会话实时计算；区域面积按计划自有 rects 的并集计算。</li>
+<li>列表与会话记录只读；Share／Save 仅弹演示提示。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>计划与会话均为本地示例数据，不接设备、不上传。</p><p class="from-phone">【演示器行为】报告由本地示例数据计算生成，刷新后保持不变。</p></div>
 </section>
 
 <section class="doc-page" id="doc-trajectory" data-en="Location trail" data-page="trajectory" data-group="home" hidden>
@@ -576,11 +618,44 @@
 <div class="callout"><h3>演示范围</h3><p>不调用定位权限，地点由用户输入，记录保存在本地。</p><p class="from-phone">【手机框迁出】打卡记录仅保存在本地。</p></div>
 </section>
 
+<section class="doc-page" id="doc-daily-sleep" data-en="今日健康报告" data-page="daily-sleep" data-group="health" hidden>
+<h2>今日健康报告</h2>
+<p class="lead">一页看懂昨晚的睡眠，并按 PRD 口径给出六维深度分析。</p>
+<h3>页面构成</h3><p>日期切换下方依次展示 AI 健康总结（综合睡眠、运动、血氧、围栏、训练的文案；评分环下方标注 Recovery、右侧并列睡眠评分与运动指数两项带进度条与口径说明的指数；评分区不再放四卡；深睡占比 / 夜间中断 / 压力指数 / 夜间最低心率四张活泼卡置于睡眠表现标题下方、数据行之前，避开今日健康概览的运动、血氧明细重复项）、今日健康概览（总睡眠时长、主要休息时段、白天小睡，并新增运动、血氧、电子围栏、训练记录四行明细）、睡眠表现（合并睡眠连续性 / 夜间躁动 / 睡眠规律性、睡眠分布与中断；近期变化值置于柱状图上方），再按《宠物智能硬件矩阵 PRD v1.2》《宠物健康模块 PRD》追加深度信息：活力卡与心肺卡两张带标题的信息卡（心肺卡合并睡眠期平均静息心率 / 呼吸频率 / HRV，每行显示变化图标，少量示例标异常）、电子围栏记录与训练记录两张独立卡（PRD 6.1 安全卡 / 5.5）、深度分析与总结（PRD 6.3 六维聚合、归因判断、≤3 条含目标值建议），最后为 AI 分析与建议。</p>
+<h3>可交互内容</h3><ul><li>仅狗屋切换为睡眠优先日报：AI 睡眠报告 Hero、睡眠评分环、睡眠表现四行、生命体征三卡、AI 分析与建议（表现良好 3 条 + 今日建议 2 条）。</li><li>按设备组合过滤：仅狗屋隐藏运动、血氧、电子围栏、训练与活力卡，心肺卡只留心率/呼吸/HRV；仅胸背隐藏睡眠表现、睡眠评分与心肺指标，心肺卡改为「血氧卡」。</li><li>顶部日期左右切换为视觉演示，展示不同日期的报告壳层。</li><li>评分环、状态条与分段图均为网页组件绘制，随手机宽度自适应。</li><li>活力卡与心肺卡按当前宠物实际绑定设备组合输出，缺失指标标「未评估」；心率相关指标异常时以红色状态标签突出。</li><li>深度分析中的睡眠评分 88、运动指数、总睡眠 / 深睡 / 中断、在栏率、被预警次数、训练时长与评分均与健康首页同口径，随宠物切换同步。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>数值为示例，不代表真实检测或医疗判断。</p></div>
+</section>
+
+<section class="doc-page" id="doc-weekly-report" data-en="每周健康报告" data-page="weekly-report" data-group="health" hidden>
+<h2>每周健康报告</h2>
+<p class="lead">七天平均值、趋势对比与胸背活动汇总。</p>
+<h3>页面构成</h3><p>顶部日期范围下方依次为：AI 周报摘要卡（宠物照片 + 定性总结）、睡觉综合评分与运动综合评分两张概览卡（较上周变化）、运动指数趋势卡（近 7 天柱状图，末点气泡显示当日指数）、睡眠评分趋势卡（本周橙色实线与上周灰色虚线双线对比，Y 轴 60–100，末点气泡显示当日分值）、本周关键指标卡（平均睡眠时长 / 平均静息心率 / 平均呼吸频率 / 平均 HRV / 日均运动量（卡路里）/ 平均血氧，右侧显示较上周变化）、睡眠与作息三行、胸背活力卡（本周日均：步数 / 活动 / GPS / 热量）与心肺卡（本周平均：静息心率 / 夜间最低心率 / 呼吸频率 / HRV / 静息血氧 / 血氧恢复时长）各含图标与较上周变化、异常事项卡，以及 AI 健康洞察（三条洞察 + 本周建议）。</p>
+<h3>可交互内容</h3><ul><li>仅狗屋时概览区并列「睡觉综合评分」与「本周平均睡眠时长 8小时36分钟 · 较上周 ↑ +18分钟」两张卡。</li><li>概览卡、趋势图、关键指标与洞察按设备组合过滤：仅狗屋不显示运动指数与胸背明细，仅胸背不显示睡眠趋势、睡眠与作息及心率/呼吸/HRV。</li><li>从健康首页的「本周健康报告」进入；页底「查看趋势分析」进入同属每周健康报告的趋势页，含睡眠评分趋势、生命体征趋势、详细数据与历史周报。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>周报为演示数据，不构成医疗建议。</p></div>
+</section>
+
+<section class="doc-page" id="doc-trend-analysis" data-en="每周健康报告" data-page="trend-analysis" data-group="health" hidden>
+<h2>趋势分析与历史周报</h2>
+<p class="lead">趋势、明细、历史三种视角。</p>
+<h3>页面构成</h3><p>顶栏「每周健康报告」+ 分享；三个 Tab：趋势分析、详细数据、历史周报。趋势分析首图可切换「睡眠评分 / 睡眠时长」（评分 Y 轴 60–100，时长 Y 轴 470–550 分钟，右上显示本周平均 86 / 8小时36分）、生命体征趋势（静息心率 / 呼吸频率 / HRV / 血氧四个切换项，血氧 Y 轴 90–100）、建议与导出 PDF / 分享给兽医按钮。详细数据内分两张独立卡片：上方「睡眠数据」（日期 / 睡眠时长 / 睡眠评分 / 评级），下方「健康指标」（日期 / 心率 / 呼吸 / HRV / 血氧）。</p>
+<h3>可交互内容</h3><ul><li>仅胸背时隐藏睡眠评分趋势与睡眠数据表、生命体征只留血氧；仅狗屋时移除血氧切换项与血氧列。</li><li>首图切换睡眠评分与睡眠时长趋势；生命体征切换静息心率 / 呼吸频率 / HRV / 血氧趋势线；详细数据页展示睡眠数据与健康指标两张表。</li><li>导出 PDF 与分享给兽医为前端演示按钮。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>不生成真实 PDF，不发送任何数据。</p></div>
+</section>
+
+<!-- ===== 报告历史｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-report-history" data-en="报告历史" data-page="report-history" data-group="health" hidden>
+<h2>报告历史</h2>
+<p class="lead">按日 / 按周回看历史健康报告。</p>
+<h3>页面构成</h3><p>顶栏返回 + 标题「报告历史」；下方为每日报告 / 每周报告两个胶囊 Tab（选中为橙色渐变实心）；「近 7 天」分组卡片内每行依次为日期与星期、睡眠评分（分数 /100）、评级胶囊（优秀 / 良好 / 偏低）与箭头；末尾「更早」分组提供「查看全部历史报告」入口。</p>
+<h3>可交互内容</h3><ul><li>从健康首页宠物卡右上角的报告历史图标进入。</li><li>切换「每日报告 / 每周报告」Tab 查看不同列表；每周列表为近 4 周。</li><li>点击任意一行进入对应的今日健康报告或本周健康报告；「查看全部历史报告」为演示提示。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>历史列表为演示数据，与周报趋势图、今日睡眠评分保持同一口径。</p></div>
+</section>
+
 <!-- ===== Health data｜下方文字可修改 ===== -->
 <section class="doc-page" id="doc-health-data" data-en="Health Data" data-page="health-data" data-group="health" hidden>
 <h2>健康数据 · 基准与分析</h2>
 <p class="lead">同一界面两个 Tab：前 7 天只看原始值，再看分析结果。</p>
-<h3>页面构成</h3><p>顶部宠物切换条 + 两个 Tab（7-day baseline / Data &amp; analysis）。Tabs 上方为设备信息：显示设备类型与电量；Smart Harness 同时显示 Harness battery 与 Collar battery，Smart House 显示 Battery，无设备显示 No linked device。指标以卡片混排呈现：主指标用大数字、环形进度和强度条，其余指标用两列小卡（彩色插画 + 最新值 + 7 天均值），基准页不再使用折线图。按宠物实际绑定的硬件过滤：Smart Harness 提供 Daily steps、Active time；Smart Harness 或 Smart House 提供 Sleep duration、Heart rate、Breathing rate、Body temperature、HRV；Smart House 另提供 In-bed time、Resting time。本期无摄像头，不展示 Toileting / 消化状态。</p>
+<h3>页面构成</h3><p>顶部宠物切换条 + 两个 Tab（7-day baseline / Data &amp; analysis）。Tabs 上方为设备信息：显示设备类型与电量；Smart Harness 同时显示 Harness battery 与 Collar battery，Smart House 显示 Battery，无设备显示 No linked device。指标以卡片混排呈现：主指标用大数字、环形进度和强度条，其余指标用两列小卡（彩色插画 + 最新值 + 7 天均值），基准页不再使用折线图。按宠物实际绑定的硬件过滤：Smart Harness 提供 Daily steps、Active time；Smart House 提供 Sleep duration、Heart rate、Breathing rate、Body temperature、HRV；Smart House 另提供 In-bed time、Resting time。本期无摄像头，不展示 Toileting / 消化状态。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>Baseline Tab：Tabs 上方先看设备信息，再以主指标大卡 + 两列小卡展示 10/23–10/29 的最新值和 7 天均值；不显示 Normal / High 徽标、趋势解读或健康总结；底部 Source 显示当前数据来源设备。</li>

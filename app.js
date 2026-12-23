@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
  star:'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
- home:'M3 10 12 3l9 7v10h-6v-7H9v7H3z',health:'M3 12h4l3-7 4 14 3-7h4',ai:'M5 9 4 3l6 3h4l6-3-1 6a8 8 0 1 1-14 0M8 12h1m6 0h1m-6 4q2 2 4 0',discover:'M20 12a8 8 0 1 1-8-8m0 4a4 4 0 1 0 4 4m-4 0 9-9m-5 0h5v5',profile:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-3a8 6 0 0 1 16 0v3',back:'m14 5-7 7 7 7',arrow:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',bell:'M5 17h14l-2-4V9a5 5 0 0 0-10 0v4l-2 4m5 3h4',camera:'M3 7h12v13H3zM15 11l6-4v13l-6-4M6 4h6',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V6m-3 5v1a6 6 0 0 0 12 0v-1m-6 7v4m-3 0h6',paw:'M9 12q3-4 6 0l3 5q0 4-6 2-6 2-6-2zM5 7a1.5 2 0 1 0 0 .1M10 4a1.5 2 0 1 0 0 .1M15 4a1.5 2 0 1 0 0 .1M20 7a1.5 2 0 1 0 0 .1',settings:'m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 3 3-3 3 1 2-3-1-3 2-2-2-3-3-1-1-3zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',heart:'M12 21 3 12C-3 3 9 0 12 7c3-7 15-4 9 5z',comment:'M21 11a9 8 0 0 1-13 7l-6 3 2-6a9 8 0 1 1 17-4',bookmark:'M6 3h12v18l-6-4-6 4z',send:'M3 3l18 8-8 3-3 8-7-19m0 0 10 11',moon:'M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10',chart:'M4 20V10h4v10m2 0V6h4v14m2 0V2h4v18M2 20h20',device:'M7 3h10v18H7zM10 17h4',fence:'m12 3 8 6-3 11H7L4 9zM12 3v4M4 9l4 2m9 0 3-2',geofence:'M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16M12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8',food:'M5 8h14l-2 12H7zM3 8h18M9 4h6',check:'m5 12 4 4L20 5',logout:'M9 4H4v16h5m4-13 5 5-5 5m-5-5h13',crown:'m3 6 5 5 4-7 4 7 5-5-3 14H6z',volume:'M3 9h5l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',play:'m8 4 12 8-12 8z',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',edit:'m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14m5 12 6 6',share:'M12 16V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2',refresh:'M20 7a9 9 0 1 0 1 9M20 2v6h-6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 7v7m0-11v1',help:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M9.7 9.5a2.4 2.4 0 1 1 3.3 2.3c-.7.3-1 .8-1 1.6v.3M12 16.7v.1',power:'M12 3.5v8M7.6 6.4a7 7 0 1 0 8.8 0',mail:'M3 5h18v14H3zM3 5l9 7 9-7',phone:'M6.6 3h3l1.6 4-2 1.4a13 13 0 0 0 6.4 6.4l1.4-2 4 1.6v3a2.6 2.6 0 0 1-2.9 2.6A19.5 19.5 0 0 1 4 5.9 2.6 2.6 0 0 1 6.6 3',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 4v6l4 2',close:'m5 5 14 14M19 5 5 19',alert:'M12 2 1 21h22zM12 8v6M12 16v1',dna:'M4 3c0 6 16 6 16 12S4 21 4 21M20 3C20 9 4 9 4 15s16 6 16 6M7 6h10M7 12h10M7 18h10',syringe:'M18 2l4 4M19.5 3.5l-1 1M17 5L5 17l-2 4 4-2 12-12M13 5l4 4M10 8l4 4M7 11l4 4M3 21l2-2',truck:'M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',vial:'M9 3h6M10 3v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8',calcheck:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5m-6 9 2 2 4-4',file:'M6 3h7l5 5v13H6zM13 3v5h5M9 13h6M9 17h4',image:'M3 5h18v14H3zM3 16l4.5-4.5L12 16l3-3 6 6',vibrate:'M8 3h8v18H8zM4.5 8v8M19.5 8v8M2 10v4M22 10v4',zap:'M13 2 4 14h6l-1 8 9-12h-6z',battery:'M2 8h16v8H2zM18 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2M4 10h9v4H4z'
+ home:'M3 10 12 3l9 7v10h-6v-7H9v7H3z',health:'M3 12h4l3-7 4 14 3-7h4',ai:'M5 9 4 3l6 3h4l6-3-1 6a8 8 0 1 1-14 0M8 12h1m6 0h1m-6 4q2 2 4 0',discover:'M20 12a8 8 0 1 1-8-8m0 4a4 4 0 1 0 4 4m-4 0 9-9m-5 0h5v5',profile:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-3a8 6 0 0 1 16 0v3',back:'m14 5-7 7 7 7',arrow:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',bell:'M5 17h14l-2-4V9a5 5 0 0 0-10 0v4l-2 4m5 3h4',camera:'M3 7h12v13H3zM15 11l6-4v13l-6-4M6 4h6',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V6m-3 5v1a6 6 0 0 0 12 0v-1m-6 7v4m-3 0h6',paw:'M9 12q3-4 6 0l3 5q0 4-6 2-6 2-6-2zM5 7a1.5 2 0 1 0 0 .1M10 4a1.5 2 0 1 0 0 .1M15 4a1.5 2 0 1 0 0 .1M20 7a1.5 2 0 1 0 0 .1',settings:'m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 3 3-3 3 1 2-3-1-3 2-2-2-3-3-1-1-3zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',heart:'M12 21 3 12C-3 3 9 0 12 7c3-7 15-4 9 5z',comment:'M21 11a9 8 0 0 1-13 7l-6 3 2-6a9 8 0 1 1 17-4',bookmark:'M6 3h12v18l-6-4-6 4z',send:'M3 3l18 8-8 3-3 8-7-19m0 0 10 11',moon:'M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10',chart:'M4 20V10h4v10m2 0V6h4v14m2 0V2h4v18M2 20h20',device:'M7 3h10v18H7zM10 17h4',fence:'m12 3 8 6-3 11H7L4 9zM12 3v4M4 9l4 2m9 0 3-2',geofence:'M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16M12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8',food:'M5 8h14l-2 12H7zM3 8h18M9 4h6',check:'m5 12 4 4L20 5',logout:'M9 4H4v16h5m4-13 5 5-5 5m-5-5h13',crown:'m3 6 5 5 4-7 4 7 5-5-3 14H6z',volume:'M3 9h5l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',play:'m8 4 12 8-12 8z',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',edit:'m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14m5 12 6 6',share:'M12 16V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2',refresh:'M20 7a9 9 0 1 0 1 9M20 2v6h-6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 7v7m0-11v1',help:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M9.7 9.5a2.4 2.4 0 1 1 3.3 2.3c-.7.3-1 .8-1 1.6v.3M12 16.7v.1',power:'M12 3.5v8M7.6 6.4a7 7 0 1 0 8.8 0',mail:'M3 5h18v14H3zM3 5l9 7 9-7',phone:'M6.6 3h3l1.6 4-2 1.4a13 13 0 0 0 6.4 6.4l1.4-2 4 1.6v3a2.6 2.6 0 0 1-2.9 2.6A19.5 19.5 0 0 1 4 5.9 2.6 2.6 0 0 1 6.6 3',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 4v6l4 2',close:'m5 5 14 14M19 5 5 19',alert:'M12 2 1 21h22zM12 8v6M12 16v1',pill:'M6 8h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8zM12 8v8',dna:'M4 3c0 6 16 6 16 12S4 21 4 21M20 3C20 9 4 9 4 15s16 6 16 6M7 6h10M7 12h10M7 18h10',syringe:'M18 2l4 4M19.5 3.5l-1 1M17 5L5 17l-2 4 4-2 12-12M13 5l4 4M10 8l4 4M7 11l4 4M3 21l2-2',truck:'M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',vial:'M9 3h6M10 3v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8',calcheck:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5m-6 9 2 2 4-4',file:'M6 3h7l5 5v13H6zM13 3v5h5M9 13h6M9 17h4',image:'M3 5h18v14H3zM3 16l4.5-4.5L12 16l3-3 6 6',vibrate:'M8 3h8v18H8zM4.5 8v8M19.5 8v8M2 10v4M22 10v4',zap:'M13 2 4 14h6l-1 8 9-12h-6z',battery:'M2 8h16v8H2zM18 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2M4 10h9v4H4z',pause:'M7 5h3v14H7zM14 5h3v14h-3z',copy:'M8 8h11v12H8zM5 16V4h11'
 };
 const BRANDS={
  facebook:{vb:'0 0 320 512',d:'M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z'},
@@ -88,8 +88,39 @@ const seed = () => ({version:1,selected:'lucky',profile:{name:'Kevin',avatar:'pr
  {id:'op4',author:'oliver',body:'Waiting by the window for the mailman again.',photos:['ins_p4.jpg','real_lucky_rest.jpg'],tags:['Funny'],likes:74,liked:false,saved:false,comments:[],time:'5 days ago'},
  {id:'op5',author:'oliver',body:'Nap time is serious business.',photos:['coco_b2.jpg','milo_b.jpg'],tags:['PetLife','Cute'],likes:302,liked:false,saved:false,comments:[{name:'luna.daily',text:'Wish I could sleep like that.'}],time:'1 week ago'}
 ])),following:['sophie','luna'],friends:['sophie'],requests:[{author:'oliver',status:'pending'}],sentRequests:[],messagesRead:false,
- conversations:{},chats:{},consultations:[],records:[{id:'rec1',pet:'lucky',name:'Rabies vaccine',date:'2026-06-03',next:'2027-06-03',note:'Annual vaccination (sample)'}],geneticTests:[{id:'gt1',pet:'lucky',kitId:'MB-DNA-240618',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'ready',carrier:'FedEx',tracking:'9400 1102 3344 5566',submittedAt:'2026-10-12',shippingAt:'2026-10-14',testingAt:'2026-10-15',reportAt:'2026-10-29'},{id:'gt2',pet:'lucky',kitId:'MB-DNA-251102',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'submitted',carrier:'',tracking:'',submittedAt:'2026-11-14',shippingAt:'',testingAt:'',reportAt:''},{id:'gt3',pet:'bobo',kitId:'MB-DNA-251020',petInfo:{name:'Bobo',type:'Dog',breed:'Samoyed',sex:'Male',birth:'2025-01-18',weight:14},status:'testing',carrier:'UPS',tracking:'9400 1102 8899 0011',submittedAt:'2026-11-02',shippingAt:'2026-11-04',testingAt:'2026-11-06',reportAt:''}],vaccinations:[{id:'vac1',pet:'lucky',name:'Rabies',date:'2026-06-03',next:'2027-06-03',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual vaccination'},{id:'vac2',pet:'lucky',name:'DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza)',date:'2026-04-18',next:'2027-04-18',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual booster'},{id:'vac3',pet:'lucky',name:'Bordetella (Kennel Cough)',date:'2026-08-21',next:'2026-12-21',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Every 6-12 months'},{id:'vac4',pet:'milo',name:'Rabies',date:'2026-02-11',next:'2027-02-11',dose:'1 mL',vet:'Bay Pet Care',note:'Annual vaccination'}],
- foods:[{id:'food1',name:'Daily Balance',brand:'MoonBack',type:'Dog'},{id:'food2',name:'Indoor Cat',brand:'Nature Care',type:'Cat'}],feeding:[{id:'feed1',pet:'lucky',name:'Breakfast',time:'08:00',grams:90,food:'food1',enabled:true},{id:'feed2',pet:'milo',name:'Dinner',time:'18:30',grams:45,food:'food2',enabled:true}],fences:{},shockEnabled:false,deviceOps:[],voiceClips:[],savedSounds:[],fencePrefs:{},warningPresets:[],geofences:[{id:'gf1',pet:'lucky',name:'Home zone',shape:'circle',center:{x:46,y:54},radius:150,points:[],enabled:true,sync:'active',updatedAt:'Nov 18 · 09:12'},{id:'gf2',pet:'lucky',name:'Grandma’s yard',shape:'quad',center:{x:70,y:38},radius:180,points:[{x:60,y:24},{x:84,y:30},{x:80,y:52},{x:56,y:44}],enabled:false,sync:'failed',updatedAt:'Nov 19 · 17:40'},{id:'gf3',pet:'milo',name:'Dog park',shape:'circle',center:{x:40,y:44},radius:220,points:[],enabled:true,sync:'active',updatedAt:'Nov 20 · 08:10'},{id:'gf4',pet:'lucky',name:'Back porch',shape:'circle',center:{x:28,y:70},radius:120,points:[],enabled:false,sync:'failed',updatedAt:'Nov 21 · 07:45'},{id:'gf6',pet:'lucky',name:'Cabin gate',shape:'circle',center:{x:78,y:66},radius:110,points:[],enabled:false,sync:'draft',updatedAt:'Nov 23 · 10:05'},{id:'gf5',pet:'lucky',name:'North trail',shape:'quad',center:{x:38,y:22},radius:160,points:[{x:24,y:12},{x:52,y:14},{x:50,y:36},{x:22,y:32}],enabled:false,sync:'draft',updatedAt:'Nov 22 · 16:20'},{id:'gf7',pet:'lucky',name:'Vet route',shape:'quad',center:{x:62,y:58},radius:140,points:[{x:54,y:48},{x:72,y:50},{x:70,y:68},{x:52,y:66}],enabled:false,sync:'draft',updatedAt:'Nov 24 · 08:40'},{id:'gf8',pet:'lucky',name:'Backyard training',kind:'training',plans:[{id:'pl1',start:'2026-11-30',end:'2026-12-31',from:'08:00',to:'08:30',repeat:'weekly',days:[1,3,5],every:2}],shape:'quad',center:{x:52,y:70},radius:120,points:[{x:42,y:62},{x:62,y:62},{x:62,y:78},{x:42,y:78}],enabled:false,sync:'draft',updatedAt:'Nov 29 · 18:20'},{id:'gf9',pet:'milo',name:'Puppy recall drill',kind:'training',plans:[{id:'pl2',start:'2026-10-06',end:'2026-11-10',from:'17:00',to:'17:30',repeat:'weekly',days:[2,4],every:2}],shape:'circle',center:{x:40,y:44},radius:110,points:[],enabled:false,sync:'draft',updatedAt:'Nov 10 · 17:40'}],checkins:[],translations:[],feedback:[],member:false,memberTier:'plus',memberPlan:null,dataServices:{},cart:0,notifications:true,notif:{device:{offline:true,battery:true,error:true},data:{collect:true,sync:true},service:{account:true,updates:true},community:{likes:true,comments:true,follows:true}},language:'Follow demo',firmware:{},healthChecks:{},emptyMode:false,quickOrder:['pets','translation','devices','fence','genetic'],quickOn:['pets','translation','devices','fence']
+ conversations:{},chats:{},consultations:[],records:[{id:'rec1',pet:'lucky',name:'Rabies vaccine',date:'2026-06-03',next:'2027-06-03',note:'Annual vaccination (sample)'}],events:[
+ {id:'se1',pet:'lucky',type:'vaccine',title:'Rabies',date:'2026-06-03',nextDues:['2027-06-03'],dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual vaccination',done:true,result:'done',doneAt:'2026-06-03',reminder:'none',auto:false,source:'manual'},
+ {id:'se2',pet:'lucky',type:'vaccine',title:'DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza)',date:'2026-04-18',nextDues:['2027-04-18'],dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual booster',done:true,result:'done',doneAt:'2026-04-18',reminder:'none',auto:false,source:'manual'},
+ {id:'se3',pet:'lucky',type:'vaccine',title:'Bordetella (Kennel Cough)',date:'2026-08-21',nextDues:[{date:'2026-12-21',time:'09:00'},'2027-06-21'],dose:'1 mL',vet:'Sunset Animal Clinic',note:'Every 6-12 months',done:true,result:'done',doneAt:'2026-08-21',reminder:'none',auto:false,source:'manual'},
+ {id:'se4',pet:'lucky',type:'medication',title:'Heartworm pill',note:'Give with breakfast.',repeat:{freq:'daily',interval:1,weekdays:[],times:['08:00'],start:'2026-12-12',end:{type:'never'}},reminder:'on',auto:false,source:'manual'},
+ {id:'se5',pet:'lucky',type:'health',title:'Mild limping',date:'2026-12-15',time:'',note:'Slight favouring of the left hind leg after the park. Rest and monitor for 3 days.',symptom:'Limps on left hind leg',done:true,result:'done',doneAt:'2026-12-15 18:40',reminder:'none',auto:false,source:'manual'},
+ {id:'se6',pet:'lucky',type:'lifestyle',title:'Moved to a new home',date:'2026-12-10',time:'',note:'New address saved. Fence and device locations updated.',done:true,result:'done',doneAt:'2026-12-10',reminder:'none',auto:false,source:'manual'},
+ {id:'se7',pet:'lucky',type:'abnormal',title:'Out of zone',date:'2026-12-17',time:'14:32',note:'Left Home zone at 14:32. A voice cue was sent and Lucky came back 3 minutes later.',done:true,result:'done',doneAt:'2026-12-17 14:35',reminder:'none',auto:true,source:'fence'},
+ {id:'se8',pet:'lucky',type:'health',title:'Sleep slightly longer than usual',date:'2026-12-17',time:'09:41',note:'Last night’s sleep was 24 minutes above the 7-day baseline. No action needed.',done:true,result:'done',doneAt:'2026-12-17 09:41',reminder:'none',auto:true,source:'health'},
+ {id:'se9',pet:'lucky',type:'lifestyle',title:'Recall Basics completed',date:'2026-12-16',time:'18:20',note:'18-minute recall session finished with a 76 score and 71% response rate.',done:true,result:'done',doneAt:'2026-12-16 18:38',reminder:'none',auto:true,source:'training'},
+ {id:'se10',pet:'lucky',type:'health',title:'Vet follow-up visit',date:'2026-12-20',time:'10:30',note:'Check the limp and review the booster plan.',reminder:'1d',done:false,result:'',auto:false,source:'manual'},
+ {id:'se11',pet:'milo',type:'vaccine',title:'Rabies',date:'2026-02-11',nextDues:['2027-02-11'],dose:'1 mL',vet:'Bay Pet Care',note:'Annual vaccination',done:true,result:'done',doneAt:'2026-02-11',reminder:'none',auto:false,source:'manual'},
+ {id:'se12',pet:'milo',type:'medication',title:'Eye drops',note:'One drop in each eye.',repeat:{freq:'daily',interval:1,weekdays:[],times:['08:00','13:00','20:00'],start:'2026-12-17',end:{type:'days',days:7}},reminder:'on',auto:false,source:'manual'},
+ {id:'se13',pet:'milo',type:'lifestyle',title:'Annual checkup',note:'Yearly wellness exam at Bay Pet Care.',repeat:{freq:'yearly',interval:1,weekdays:[],times:['09:00'],start:'2026-03-01',end:{type:'never'}},reminder:'3d',auto:false,source:'manual'},
+ {id:'se14',pet:'milo',type:'abnormal',title:'Harness battery low',date:'2026-12-17',time:'13:10',note:'Milo’s Smart Harness dropped to 18%. Charge it tonight to keep overnight data complete.',done:true,result:'done',doneAt:'2026-12-17 13:10',reminder:'none',auto:true,source:'harness'},
+ {id:'se15',pet:'milo',type:'abnormal',title:'Resting heart rate above baseline',date:'2026-12-16',time:'20:02',note:'Resting heart rate stayed above Milo’s personal baseline during the evening rest. This is a trend hint, not a diagnosis.',done:true,result:'done',doneAt:'2026-12-16 20:02',reminder:'none',auto:true,source:'health'},
+ {id:'se16',pet:'coco',type:'lifestyle',title:'Grooming',note:'Coat trim at the groomer.',repeat:{freq:'weekly',interval:6,weekdays:[4],times:['10:00'],start:'2026-11-05',end:{type:'never'}},reminder:'none',auto:false,source:'manual'},
+ {id:'se17',pet:'coco',type:'other',title:'Weight check',note:'Log Coco’s weight once a month.',repeat:{freq:'monthly',interval:1,weekdays:[],times:['09:00'],start:'2026-12-01',end:{type:'never'}},reminder:'none',auto:false,source:'manual'}
+],
+eventLogs:[
+ {id:'sl1',eventId:'se4',pet:'lucky',dueAt:'2026-12-12 08:00',doneAt:'2026-12-12 08:05',status:'done'},
+ {id:'sl2',eventId:'se4',pet:'lucky',dueAt:'2026-12-13 08:00',doneAt:'2026-12-13 08:12',status:'done'},
+ {id:'sl3',eventId:'se4',pet:'lucky',dueAt:'2026-12-14 08:00',doneAt:'2026-12-14 08:02',status:'done'},
+ {id:'sl4',eventId:'se4',pet:'lucky',dueAt:'2026-12-15 08:00',doneAt:'2026-12-15 08:09',status:'done'},
+ {id:'sl5',eventId:'se4',pet:'lucky',dueAt:'2026-12-16 08:00',doneAt:'2026-12-16 08:04',status:'done'},
+ {id:'sl6',eventId:'se4',pet:'lucky',dueAt:'2026-12-17 08:00',doneAt:'2026-12-17 08:03',status:'done'},
+ {id:'sl7',eventId:'se12',pet:'milo',dueAt:'2026-12-17 08:00',doneAt:'2026-12-17 08:10',status:'done'},
+ {id:'sl8',eventId:'se12',pet:'milo',dueAt:'2026-12-17 13:00',doneAt:'2026-12-17 13:06',status:'done'},
+ {id:'sl9',eventId:'se13',pet:'milo',dueAt:'2026-03-01 09:00',doneAt:'2026-03-01 09:30',status:'done'},
+ {id:'sl10',eventId:'se16',pet:'coco',dueAt:'2026-11-05 10:00',doneAt:'2026-11-05 10:25',status:'done'},
+ {id:'sl11',eventId:'se17',pet:'coco',dueAt:'2026-12-01 09:00',doneAt:'2026-12-01 09:15',status:'done'}
+],geneticTests:[{id:'gt1',pet:'lucky',kitId:'MB-DNA-240618',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'ready',carrier:'FedEx',tracking:'9400 1102 3344 5566',submittedAt:'2026-10-12',shippingAt:'2026-10-14',testingAt:'2026-10-15',reportAt:'2026-10-29'},{id:'gt2',pet:'lucky',kitId:'MB-DNA-251102',petInfo:{name:'Lucky',type:'Dog',breed:'Golden Retriever',sex:'Male',birth:'2023-06-03',weight:28},status:'submitted',carrier:'',tracking:'',submittedAt:'2026-11-14',shippingAt:'',testingAt:'',reportAt:''},{id:'gt3',pet:'bobo',kitId:'MB-DNA-251020',petInfo:{name:'Bobo',type:'Dog',breed:'Samoyed',sex:'Male',birth:'2025-01-18',weight:14},status:'testing',carrier:'UPS',tracking:'9400 1102 8899 0011',submittedAt:'2026-11-02',shippingAt:'2026-11-04',testingAt:'2026-11-06',reportAt:''}],vaccinations:[{id:'vac1',pet:'lucky',name:'Rabies',date:'2026-06-03',next:'2027-06-03',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual vaccination'},{id:'vac2',pet:'lucky',name:'DHPP (Distemper, Hepatitis, Parvovirus, Parainfluenza)',date:'2026-04-18',next:'2027-04-18',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Annual booster'},{id:'vac3',pet:'lucky',name:'Bordetella (Kennel Cough)',date:'2026-08-21',next:'2026-12-21',dose:'1 mL',vet:'Sunset Animal Clinic',note:'Every 6-12 months'},{id:'vac4',pet:'milo',name:'Rabies',date:'2026-02-11',next:'2027-02-11',dose:'1 mL',vet:'Bay Pet Care',note:'Annual vaccination'}],
+ foods:[{id:'food1',name:'Daily Balance',brand:'MoonBack',type:'Dog'},{id:'food2',name:'Indoor Cat',brand:'Nature Care',type:'Cat'}],feeding:[{id:'feed1',pet:'lucky',name:'Breakfast',time:'08:00',grams:90,food:'food1',enabled:true},{id:'feed2',pet:'milo',name:'Dinner',time:'18:30',grams:45,food:'food2',enabled:true}],fences:{},shockEnabled:false,deviceOps:[],voiceClips:[],savedSounds:[],fencePrefs:{},warningPresets:[],geofences:[{id:'gf1',pet:'lucky',name:'Home zone',shape:'circle',center:{x:46,y:54},radius:150,points:[],enabled:true,sync:'active',updatedAt:'Nov 18 · 09:12'},{id:'gf2',pet:'lucky',name:'Grandma’s yard',shape:'quad',center:{x:70,y:38},radius:180,points:[{x:60,y:24},{x:84,y:30},{x:80,y:52},{x:56,y:44}],enabled:false,sync:'failed',updatedAt:'Nov 19 · 17:40'},{id:'gf3',pet:'milo',name:'Dog park',shape:'circle',center:{x:40,y:44},radius:220,points:[],enabled:true,sync:'active',updatedAt:'Nov 20 · 08:10'},{id:'gf4',pet:'lucky',name:'Back porch',shape:'circle',center:{x:28,y:70},radius:120,points:[],enabled:false,sync:'failed',updatedAt:'Nov 21 · 07:45'},{id:'gf6',pet:'lucky',name:'Cabin gate',shape:'circle',center:{x:78,y:66},radius:110,points:[],enabled:false,sync:'draft',updatedAt:'Nov 23 · 10:05'},{id:'gf5',pet:'lucky',name:'North trail',shape:'quad',center:{x:38,y:22},radius:160,points:[{x:24,y:12},{x:52,y:14},{x:50,y:36},{x:22,y:32}],enabled:false,sync:'draft',updatedAt:'Nov 22 · 16:20'},{id:'gf7',pet:'lucky',name:'Vet route',shape:'quad',center:{x:62,y:58},radius:140,points:[{x:54,y:48},{x:72,y:50},{x:70,y:68},{x:52,y:66}],enabled:false,sync:'draft',updatedAt:'Nov 24 · 08:40'}],trainingPlans:[{id:'pl1',pet:'lucky',name:'Backyard training',start:'2026-11-30',end:'2026-12-31',from:'08:00',to:'08:30',repeat:'weekly',days:[1,3,5],every:2,doneCount:3,totalCount:12,rects:[[{x:34,y:36},{x:68,y:36},{x:68,y:70},{x:34,y:70}]],warn:{on:true},levels:null},{id:'pl2',pet:'milo',name:'Puppy recall drill',start:'2026-10-06',end:'2026-11-10',from:'17:00',to:'17:30',repeat:'weekly',days:[2,4],every:2,doneCount:12,totalCount:12,rects:[[{x:30,y:40},{x:58,y:40},{x:58,y:66},{x:30,y:66}]],warn:{on:true},levels:null}],trPlanSeed:2,checkins:[],translations:[],feedback:[],member:false,memberTier:'plus',memberPlan:null,dataServices:{},cart:0,notifications:true,notif:{device:{offline:true,battery:true,error:true},data:{collect:true,sync:true},service:{account:true,updates:true},community:{likes:true,comments:true,follows:true}},language:'Follow demo',firmware:{},healthChecks:{},emptyMode:false,quickOrder:['pets','translation','devices','fence','training','genetic','events'],quickOn:['pets','translation','devices','fence','training','genetic','events'],quickV2:1
 });
 const STORE='moonback-interactive-offline-v1';
 let storageAvailable=true,state;
@@ -125,7 +156,33 @@ function normalizeState(s){
  if(s.profile&&typeof s.profile==='object'&&!s.profile.avatar)s.profile.avatar='profile_avatar.jpg';
  ['conversations','chats','fences','firmware','healthChecks','fencePrefs'].forEach(k=>{if(!s[k]||typeof s[k]!=='object'||Array.isArray(s[k]))s[k]=base[k]||{};});
  {const dn=base.notif;s.notif=(s.notif&&typeof s.notif==='object')?s.notif:{};Object.keys(dn).forEach(k=>{s.notif[k]=Object.assign({},dn[k],(s.notif[k]&&typeof s.notif[k]==='object')?s.notif[k]:{});});if(typeof s.notifications!=='boolean')s.notifications=true;}
- const qk=['pets','translation','devices','fence','genetic'];s.quickOrder=Array.isArray(s.quickOrder)?s.quickOrder.filter(k=>qk.includes(k)):[];qk.forEach(k=>{if(!s.quickOrder.includes(k))s.quickOrder.push(k);});s.quickOn=Array.isArray(s.quickOn)?s.quickOn.filter(k=>qk.includes(k)):[];if(!s.quickOn.length)s.quickOn=['pets','translation','devices','fence'];
+ const qk=['pets','translation','devices','fence','training','genetic','events'];s.quickOrder=Array.isArray(s.quickOrder)?s.quickOrder.filter(k=>qk.includes(k)):[];qk.forEach(k=>{if(!s.quickOrder.includes(k))s.quickOrder.push(k);});s.quickOn=Array.isArray(s.quickOn)?s.quickOn.filter(k=>qk.includes(k)):[];if(!s.quickOn.length)s.quickOn=qk.slice();if(!s.quickV2){s.quickOn=qk.slice();s.quickV2=1;}
+ // 事件（Events）种子 + 旧 records / vaccinations 迁移（只做一次）
+ if(s.evSeed!==1){
+  const se=(base.events||[]).map(e=>JSON.parse(JSON.stringify(e))),sl=(base.eventLogs||[]).map(l=>Object.assign({},l));
+  s.events=Array.isArray(s.events)&&s.events.length?s.events:se;
+  s.eventLogs=Array.isArray(s.eventLogs)&&s.eventLogs.length?s.eventLogs:sl;
+  const seenEv=new Set(s.events.map(e=>e.pet+'|'+e.type+'|'+e.date+'|'+String(e.title||'').toLowerCase().split(' ')[0]));
+  const legacy=[];
+  (s.vaccinations||[]).forEach(v=>{const f=String(v.name||'').toLowerCase().split(' ')[0],key=v.pet+'|vaccine|'+v.date+'|'+f;if(seenEv.has(key))return;seenEv.add(key);legacy.push({id:'ev-'+v.id,pet:v.pet,type:'vaccine',title:v.name,date:v.date,nextDues:v.next?[v.next]:[],dose:v.dose||'',vet:v.vet||'',note:v.note||'',done:true,result:'done',doneAt:v.date||'',reminder:'none',auto:false,source:'manual'});});
+  (s.records||[]).forEach(r=>{const isVac=/vaccin|rabies|dhpp|bordetella|distemper|parvo/i.test(r.name||''),type=isVac?'vaccine':'health',f=String(r.name||'').toLowerCase().split(' ')[0],key=r.pet+'|'+type+'|'+r.date+'|'+f;if(seenEv.has(key))return;seenEv.add(key);legacy.push({id:'ev-'+r.id,pet:r.pet,type,title:r.name,date:r.date,nextDues:isVac&&r.next?[r.next]:[],note:r.note||'',done:true,result:'done',doneAt:r.date||'',reminder:'none',auto:false,source:'manual'});});
+  s.events=s.events.concat(legacy);
+  s.records=[];s.vaccinations=[];
+  s.evSeed=1;
+ }
+ // Events：Next due / On date 改为多日期列表（只做一次）
+ if(s.evDues!==1){
+  (s.events||[]).forEach(ev=>{
+   if(ev.nextDue){if(!Array.isArray(ev.nextDues))ev.nextDues=[];if(ev.nextDues.indexOf(ev.nextDue)<0)ev.nextDues.push(ev.nextDue);}
+   if('nextDue' in ev)delete ev.nextDue;
+   const r=ev.repeat;
+   if(r&&r.end&&r.end.type==='date'){
+    if(!Array.isArray(r.end.dates))r.end.dates=r.end.date?[r.end.date]:[];
+    if('date' in r.end)delete r.end.date;
+   }
+  });
+  s.evDues=1;
+ }
  // 演示围栏：旧缓存补齐 gf4~gf7 并按演示顺序排列（只做一次）
  if(s.gfSeed!==1){(base.geofences||[]).filter(g=>['gf4','gf5','gf6','gf7'].indexOf(g.id)>=0).forEach(g=>{if(!s.geofences.some(x=>x.id===g.id))s.geofences.push(Object.assign({},g,{center:Object.assign({},g.center),points:(g.points||[]).map(q=>Object.assign({},q))}));});s.gfSeed=1;}
  {const ord=['gf1','gf2','gf4','gf6','gf5','gf7'],rank=id=>{const i=ord.indexOf(id);return i<0?99:i;};
@@ -136,14 +193,17 @@ function normalizeState(s){
   if(cur){cur.enabled=g.enabled;cur.sync=g.sync;cur.updatedAt=g.updatedAt;}});
  // 围栏依附设备：没有关联设备的宠物不保留孤儿围栏
  {const hasDev=new Set((s.devices||[]).map(d=>d.pet));s.geofences=(s.geofences||[]).filter(g=>hasDev.has(g.pet));}
- (s.geofences||[]).forEach(g=>{g.kind=g.kind==='training'?'training':'regular';if(!Array.isArray(g.plans))g.plans=[];});
+ if(s.trPlanSeed!==2){const tp=[];(s.geofences||[]).forEach(g=>{if(g.kind==='training'&&Array.isArray(g.plans))g.plans.forEach(pl=>tp.push({id:pl.id||uid(),pet:g.pet,name:g.name,start:pl.start,end:pl.end,from:pl.from,to:pl.to,repeat:pl.repeat,days:(pl.days||[]).slice(),every:pl.every}));});s.trainingPlans=(Array.isArray(s.trainingPlans)&&s.trainingPlans.length)?s.trainingPlans:tp;s.geofences=(s.geofences||[]).filter(g=>g.kind!=='training');s.trPlanSeed=2;}
+ (s.geofences||[]).forEach(g=>{delete g.kind;delete g.plans;});
+ if(!Array.isArray(s.trainingPlans))s.trainingPlans=[];
+ (s.trainingPlans||[]).forEach(tp=>{if(!Array.isArray(tp.rects)||!tp.rects.length)tp.rects=[[{x:32,y:34},{x:68,y:34},{x:68,y:70},{x:32,y:70}]];if(!tp.warn||typeof tp.warn!=='object')tp.warn={on:true};if(!Array.isArray(tp.levels)||tp.levels.length!==4)tp.levels=null;if(typeof tp.doneCount!=='number')tp.doneCount=0;if(typeof tp.totalCount!=='number')tp.totalCount=12;});
  (s.geneticTests||[]).forEach(g=>{if(g.unseen===undefined)g.unseen=true;if(g.carrier===undefined)g.carrier='';if(g.shippingAt===undefined)g.shippingAt=(g.status==='testing'||g.status==='ready')?(g.testingAt||g.submittedAt||''):(g.status==='shipping'?(g.submittedAt||''):'');});
  return s;
 }
 
 const uploadedPhotos={}; let pendingPhotos=[],uploadGeneration=0,uploadReading=false,publishDraft={body:'',tags:''};
 let current={page:'home',params:new URLSearchParams()},previousHash='',toastTimer,operationTimer,bindDoneTimer,transLiveTimer,modalCallback,modalFocus;
-let view={topicPanelOpen:false,discoverTopic:'',appUpdateState:'',lgStep:'buttons',lgMode:'email',lgAgreed:false,lgCooldownUntil:0,devPick:'harness',feed:'for-you',profileTab:'posts',deviceFilter:'all',range:'today',hdTab:'baseline',date:'2026-10-29',loginMode:'phone',translationDirection:'human-pet',translationType:'Dog',transDir:{Dog:'human-pet',Cat:'human-pet'},transTypeOpen:false,transText:'',recording:false,translationResult:'',listen:false,talk:false,overlay:false,camera:'cam',firmwareStage:'ready',firmwareProgress:0,healthProgress:0,postImage:0,storyIndex:0,friendSearch:'',fenceRadius:150,fenceDraft:null,fePet:'',fenceAll:false,fenceFind:null,fenceListen:null,fenceShockStep:0,fenceShockLevel:1,fenceShockMs:400,fenceShockUntil:0,gtStep:'scan',gtKit:'',gtVet:'',gtPet:'',gtExpanded:{},fePlace:'park',feVoiceUrls:{},fenceSuggest:null,fenceSuggestSeen:{},fenceTrend:{},feAutoMatch:true,fePlanMode:'choose',feRepeatOpen:false,fenceAway:{},fenceAwayDemo:false,memberTab:'plan',memberTier:'plus',memberCycle:'month',memberUpTier:'',memberUpCycle:'year',memberDownTier:'',memberDownCycle:'month',memberDataDevices:[],memberDataCycles:{},memberAgree:true};
+let view={topicPanelOpen:false,discoverTopic:'',appUpdateState:'',lgStep:'buttons',lgMode:'email',lgAgreed:false,lgCooldownUntil:0,devPick:'harness',feed:'for-you',profileTab:'posts',deviceFilter:'all',range:'today',hdTab:'baseline',hbTrendTab:'trend',hbVitalTab:'hr',date:'2026-10-29',loginMode:'phone',translationDirection:'human-pet',translationType:'Dog',transDir:{Dog:'human-pet',Cat:'human-pet'},transTypeOpen:false,transText:'',recording:false,translationResult:'',listen:false,talk:false,overlay:false,camera:'cam',firmwareStage:'ready',firmwareProgress:0,healthProgress:0,postImage:0,storyIndex:0,friendSearch:'',fenceRadius:150,fenceDraft:null,fePet:'',fenceAll:false,fenceFind:null,fenceListen:null,fenceShockStep:0,fenceShockLevel:1,fenceShockMs:400,fenceShockUntil:0,gtStep:'scan',gtKit:'',gtVet:'',gtPet:'',gtExpanded:{},fePlace:'park',feVoiceUrls:{},fenceSuggest:null,fenceSuggestSeen:{},fenceTrend:{},feAutoMatch:true,fePlanMode:'choose',feRepeatOpen:false,fenceAway:{},fenceAwayDemo:false,memberTab:'plan',memberTier:'plus',memberCycle:'month',memberUpTier:'',memberUpCycle:'year',memberDownTier:'',memberDownCycle:'month',memberDataDevices:[],memberDataCycles:{},memberAgree:true};
 let discoverSlidesTimer=null;
 function startDiscoverSlides(){
  clearInterval(discoverSlidesTimer);discoverSlidesTimer=null;
@@ -166,8 +226,8 @@ const docs=[...document.querySelectorAll('.doc-page')];
 const docMap=Object.fromEntries(docs.map(e=>[e.dataset.page,e]));
 const modules=[['login','账户','lock'],['home','首页','home'],['monitor','实时看护','camera'],['health','健康','health'],['ai','AI 管家','ai'],['discover','发现','discover'],['profile','我的','profile']];
 const moduleName=g=>(modules.find(x=>x[0]===g)||['','Home'])[1];
-const titles={home:'',health:'Health Analysis',ai:'AI Butler',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details','health-data':'Health Data',report:'Professional report',records:'Health records','record-edit':'Health record',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus','membership-upgrade':'Upgrade plan','membership-downgrade':'Downgrade plan',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report',vaccines:'Vaccination Records','vaccine-add':'Add vaccination record','device-bind':'Bind a device',training:'Training records','training-report':'Training Report'};
-Object.assign(titles,{privacy:'Privacy Policy',terms:'Terms of Service'});
+const titles={home:'',health:'Health Analysis',ai:'AI Butler','daily-sleep':'今日健康报告','weekly-report':'每周健康报告','trend-analysis':'每周健康报告','report-history':'报告历史',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details','health-data':'Health Data',report:'Professional report',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus','membership-upgrade':'Upgrade plan','membership-downgrade':'Downgrade plan',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report','device-bind':'Bind a device',training:'Training','training-plan':'Training plan','training-history':'Training history','training-report':'Training Report','training-plan-report':'Training plan report'};
+Object.assign(titles,{events:'Events','event-detail':'Event details','event-edit':'Event',privacy:'Privacy Policy',terms:'Terms of Service'});
 const pet=()=>state.pets.find(p=>p.id===state.selected)||state.pets[0]||null;
 const petName=id=>(state.pets.find(p=>p.id===id)||{}).name||'Unlinked';
 const author=id=>id==='me'?{id:'me',name:state.profile.name,location:state.profile.location,avatar:state.profile.avatar||'profile_avatar.jpg',bio:state.profile.bio}:authors.find(a=>a.id===id)||authors[0];
@@ -175,7 +235,7 @@ const param=(name,def='')=>current.params.get(name)||def;
 const query=(page,params={})=>page+(Object.keys(params).length?'?'+new URLSearchParams(params).toString():'');
 function go(route){closeModal();if(!route)return;if(location.hash.slice(1)===route){readRoute();return;}try{history.pushState({mb:true},'','#'+route);}catch(e){try{location.hash=route;}catch(e2){}}readRoute();}
 function back(){if(history.state&&history.state.mb){history.back();}else go(docMap[current.page].dataset.group);}
-function selectPet(id){if(view.aiAttach&&view.aiAttach.url)URL.revokeObjectURL(view.aiAttach.url);view.aiAttach=null;view.aiMenu=false;view.aiPetMenu=false;if(id==='all'||state.pets.some(p=>p.id===id)){state.selected=id;save();}}
+function selectPet(id){if(view.aiAttach&&view.aiAttach.url)URL.revokeObjectURL(view.aiAttach.url);view.aiAttach=null;view.aiMenu=false;view.aiPetMenu=false;if(id==='all'||state.pets.some(p=>p.id===id)){state.selected=id;view.hbCombo='';save();}}
 function needPet(){return pet()?null:empty('No pets yet','Add a pet first, then try this feature.','pet-edit','Add pet');}
 function relatedDevices(){return state.devices.filter(d=>state.selected==='all'||!d.pet||d.pet===pet()?.id);}
 function metrics(){const n=pet()?.id==='milo'?1:pet()?.id==='coco'?2:0,week=view.range==='week',dateFactor=view.range==='date'?(Number(view.date.replace(/-/g,''))%7):0;return {steps:[5462,3210,4820][n]+(week?980:dateFactor*97),sleep:[8.5,12.2,9.1][n]+(week?.4:dateFactor/10),heart:[98,125,105][n]+(week?-4:dateFactor),temp:[38.5,38.3,38.6][n],breath:[22,25,24][n],hrv:[42,38,45][n],bowel:[2,1,2][n],activity:[2.5,1.8,2.2][n]};}
@@ -226,16 +286,18 @@ function showHarnessSpec(){
   save();toast('Smart Harness added · report interval '+interval+'s');render(true);
  },harnessSpecHtml());tidyDeviceModal();
 }
-const FA_QUICK={"dog": {"vb": "0 0 576 512", "d": "M298.06,224,448,277.55V496a16,16,0,0,1-16,16H368a16,16,0,0,1-16-16V384H192V496a16,16,0,0,1-16,16H112a16,16,0,0,1-16-16V282.09C58.84,268.84,32,233.66,32,192a32,32,0,0,1,64,0,32.06,32.06,0,0,0,32,32ZM544,112v32a64,64,0,0,1-64,64H448v35.58L320,197.87V48c0-14.25,17.22-21.39,27.31-11.31L374.59,64h53.63c10.91,0,23.75,7.92,28.62,17.69L464,96h64A16,16,0,0,1,544,112Zm-112,0a16,16,0,1,0-16,16A16,16,0,0,0,432,112Z"}, "video": {"vb": "0 0 576 512", "d": "M336.2 64H47.8C21.4 64 0 85.4 0 111.8v288.4C0 426.6 21.4 448 47.8 448h288.4c26.4 0 47.8-21.4 47.8-47.8V111.8c0-26.4-21.4-47.8-47.8-47.8zm189.4 37.7L416 177.3v157.4l109.6 75.5c21.2 14.6 50.4-.3 50.4-25.8V127.5c0-25.4-29.1-40.4-50.4-25.8z"}, "microphone": {"vb": "0 0 352 512", "d": "M176 352c53.02 0 96-42.98 96-96V96c0-53.02-42.98-96-96-96S80 42.98 80 96v160c0 53.02 42.98 96 96 96zm160-160h-16c-8.84 0-16 7.16-16 16v48c0 74.8-64.49 134.82-140.79 127.38C96.71 376.89 48 317.11 48 250.3V208c0-8.84-7.16-16-16-16H16c-8.84 0-16 7.16-16 16v40.16c0 89.64 63.97 169.55 152 181.69V464H96c-8.84 0-16 7.16-16 16v16c0 8.84 7.16 16 16 16h160c8.84 0 16-7.16 16-16v-16c0-8.84-7.16-16-16-16h-56v-33.77C285.71 418.47 352 344.9 352 256v-48c0-8.84-7.16-16-16-16z"}, "heartbeat": {"vb": "0 0 512 512", "d": "M320.2 243.8l-49.7 99.4c-6 12.1-23.4 11.7-28.9-.6l-56.9-126.3-30 71.7H60.6l182.5 186.5c7.1 7.3 18.6 7.3 25.7 0L451.4 288H342.3l-22.1-44.2zM473.7 73.9l-2.4-2.5c-51.5-52.6-135.8-52.6-187.4 0L256 100l-27.9-28.5c-51.5-52.7-135.9-52.7-187.4 0l-2.4 2.4C-10.4 123.7-12.5 203 31 256h102.4l35.9-86.2c5.4-12.9 23.6-13.2 29.4-.4l58.2 129.3 49-97.9c5.9-11.8 22.7-11.8 28.6 0l27.6 55.2H481c43.5-53 41.4-132.3-7.3-182.1z"},"device": {"vb": "0 0 24 24", "d": "M7 3h10v18H7zM10 17h4"},"dna": {"vb": "0 0 24 24", "d": "M4 3c0 6 16 6 16 12S4 21 4 21M20 3C20 9 4 9 4 15s16 6 16 6M7 6h10M7 12h10M7 18h10"}};
+const FA_QUICK={"dog": {"vb": "0 0 576 512", "d": "M298.06,224,448,277.55V496a16,16,0,0,1-16,16H368a16,16,0,0,1-16-16V384H192V496a16,16,0,0,1-16,16H112a16,16,0,0,1-16-16V282.09C58.84,268.84,32,233.66,32,192a32,32,0,0,1,64,0,32.06,32.06,0,0,0,32,32ZM544,112v32a64,64,0,0,1-64,64H448v35.58L320,197.87V48c0-14.25,17.22-21.39,27.31-11.31L374.59,64h53.63c10.91,0,23.75,7.92,28.62,17.69L464,96h64A16,16,0,0,1,544,112Zm-112,0a16,16,0,1,0-16,16A16,16,0,0,0,432,112Z"}, "video": {"vb": "0 0 576 512", "d": "M336.2 64H47.8C21.4 64 0 85.4 0 111.8v288.4C0 426.6 21.4 448 47.8 448h288.4c26.4 0 47.8-21.4 47.8-47.8V111.8c0-26.4-21.4-47.8-47.8-47.8zm189.4 37.7L416 177.3v157.4l109.6 75.5c21.2 14.6 50.4-.3 50.4-25.8V127.5c0-25.4-29.1-40.4-50.4-25.8z"}, "microphone": {"vb": "0 0 352 512", "d": "M176 352c53.02 0 96-42.98 96-96V96c0-53.02-42.98-96-96-96S80 42.98 80 96v160c0 53.02 42.98 96 96 96zm160-160h-16c-8.84 0-16 7.16-16 16v48c0 74.8-64.49 134.82-140.79 127.38C96.71 376.89 48 317.11 48 250.3V208c0-8.84-7.16-16-16-16H16c-8.84 0-16 7.16-16 16v40.16c0 89.64 63.97 169.55 152 181.69V464H96c-8.84 0-16 7.16-16 16v16c0 8.84 7.16 16 16 16h160c8.84 0 16-7.16 16-16v-16c0-8.84-7.16-16-16-16h-56v-33.77C285.71 418.47 352 344.9 352 256v-48c0-8.84-7.16-16-16-16z"}, "heartbeat": {"vb": "0 0 512 512", "d": "M320.2 243.8l-49.7 99.4c-6 12.1-23.4 11.7-28.9-.6l-56.9-126.3-30 71.7H60.6l182.5 186.5c7.1 7.3 18.6 7.3 25.7 0L451.4 288H342.3l-22.1-44.2zM473.7 73.9l-2.4-2.5c-51.5-52.6-135.8-52.6-187.4 0L256 100l-27.9-28.5c-51.5-52.7-135.9-52.7-187.4 0l-2.4 2.4C-10.4 123.7-12.5 203 31 256h102.4l35.9-86.2c5.4-12.9 23.6-13.2 29.4-.4l58.2 129.3 49-97.9c5.9-11.8 22.7-11.8 28.6 0l27.6 55.2H481c43.5-53 41.4-132.3-7.3-182.1z"},"device": {"vb": "0 0 24 24", "d": "M7 3h10v18H7zM10 17h4"},"training": {"vb": "0 0 24 24", "d": "M2 9h4v6H2zM6 10h3v4H6zM9 7h6v10H9zM15 10h3v4h-3zM18 9h4v6h-4z"},"dna": {"vb": "0 0 24 24", "d": "M4 3c0 6 16 6 16 12S4 21 4 21M20 3C20 9 4 9 4 15s16 6 16 6M7 6h10M7 12h10M7 18h10"}};
 const faIcon=k=>`<svg class="quick-fa" viewBox="${FA_QUICK[k].vb}" aria-hidden="true"><path d="${FA_QUICK[k].d}"/></svg>`;
 const QUICK_ITEMS=[
  {k:'pets',t:'My Pet',r:'pets',fi:'dog',si:'paw'},
  {k:'translation',t:'Voice Translation',r:'translation',fi:'microphone',si:'mic'},
  {k:'devices',t:'Device',r:'devices',fi:'device',si:'device'},
  {k:'fence',t:'Electronic Fence',r:'fence',fi:'',si:'geofence'},
- {k:'genetic',t:'Genetic Test',r:'genetic',fi:'dna',si:'dna'}
+ {k:'training',t:'Training',r:'training',fi:'training',si:'clock'},
+ {k:'genetic',t:'Genetic Test',r:'genetic',fi:'dna',si:'dna'},
+ {k:'events',t:'Events',r:'events',fi:'',si:'alert'}
 ];
-const QUICK_MAX=4;
+const QUICK_MAX=8;
 const quickItem=k=>QUICK_ITEMS.find(x=>x.k===k);
 const quickIcon=x=>x.fi?faIcon(x.fi):icon(x.si);
 function quickOrder(){const o=(state.quickOrder||[]).filter(quickItem);QUICK_ITEMS.forEach(x=>{if(!o.includes(x.k))o.push(x.k);});return o;}
@@ -264,6 +326,296 @@ function home(){const p=pet(),m=metrics();const sleepText=Math.floor(m.sleep)+'h
 ${heading('Focus on '+esc(p?p.name:'Lucky')).replace('class="section-heading"','class="section-heading home-section"')}<button class="focus-card" data-go="ai?prompt=sleep"><span class="focus-dot">!</span><span>Sleep was slightly longer than usual.</span>${icon('arrow')}</button>
 ${heading(state.selected==='all'?'All Devices':(p?esc(p.name)+'’s Devices':'My Devices'),'devices','All Devices').replace('class="section-heading"','class="section-heading home-section"')}${relatedDevices().map(deviceCard).join('')||empty('No devices yet','Add a device to start tracking.')}${action('add-device-menu',icon('plus')+' Add Device','secondary')}`;}
 
+/* ===== Events · pet event records (2026-12-17) ===== */
+const EV_TYPES=[
+ {k:'vaccine',t:'Vaccine',ic:'syringe'},
+ {k:'medication',t:'Medication',ic:'pill'},
+ {k:'health',t:'Health',ic:'health'},
+ {k:'lifestyle',t:'Lifestyle',ic:'home'},
+ {k:'abnormal',t:'Abnormal',ic:'alert'},
+ {k:'other',t:'Other',ic:'file'}
+];
+const EV_MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const EV_WEEKDAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
+const EV_SOURCES={fence:'Fence',harness:'Smart Harness',health:'Health data',training:'Training',manual:'Manual'};
+const EV_REMINDERS=[['none','No reminder'],['on','On due time'],['15m','15 minutes before'],['1h','1 hour before'],['1d','1 day before'],['3d','3 days before'],['custom','Custom…']];
+const REM_UNITS=[['m','minute(s)'],['h','hour(s)'],['d','day(s)']];
+const evType=k=>EV_TYPES.find(x=>x.k===k)||EV_TYPES[5];
+const evPad=n=>String(n).padStart(2,'0');
+const evDateStr=d=>`${d.getFullYear()}-${evPad(d.getMonth()+1)}-${evPad(d.getDate())}`;
+const evParse=s=>{const a=String(s||'').split('-').map(Number);return new Date(a[0]||2026,(a[1]||1)-1,a[2]||1);};
+const evAddDays=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;};
+const evAddMonths=(d,n)=>{const day=d.getDate();const x=new Date(d.getFullYear(),d.getMonth()+n,1);const dim=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(day,dim));return x;};
+const evKeyOf=(date,time)=>time?date+' '+time:date;
+const evKeyDT=key=>{const p=String(key||'').split(' '),dt=evParse(p[0]);if(p[1]){const hm=p[1].split(':').map(Number);dt.setHours(hm[0]||0,hm[1]||0,0,0);}return dt;};
+const evPrettyDate=s=>{if(!s)return '';const d=evParse(s);return EV_MONTHS[d.getMonth()]+' '+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'');};
+const evSourceLabel=s=>EV_SOURCES[s]||'Device';
+const evReminderLabel=(r,c)=>{if(r==='custom'){const n=Math.max(1,Number(c&&c.n)||1),u=(c&&c.u)||'m',lab=REM_UNITS.find(i=>i[0]===u);return `${n} ${lab?lab[1]:'minute(s)'} before`;}const x=EV_REMINDERS.find(i=>i[0]===r);return x?x[1]:'No reminder';};
+const evSeg=(items,active,act,key)=>`<div class="segments ev-seg">${items.map(([v,l])=>`<button type="button" class="${v===active?'active':''}" data-action="${act}"${key?` data-key="${key}"`:''} data-value="${v}" aria-pressed="${v===active}">${l}</button>`).join('')}</div>`;
+function evTimes(r){const t=((r&&r.times)||[]).filter(Boolean);return (t.length?t:['09:00']).slice().sort();}
+function evUntil(r){
+ if(!r)return '';
+ if(r.end&&r.end.type==='date'){const ds=evEndDates(r);return ds.length?ds[ds.length-1]:'';}
+ if(r.end&&r.end.type==='days')return evDateStr(evAddDays(evParse(r.start),Math.max(1,Number(r.end.days)||1)-1));
+ return '';
+}
+function evOccDates(r){
+ const out=[],start=evParse(r.start),until=evUntil(r),iv=Math.max(1,Number(r.interval)||1),cap=760;
+ if(!r.start)return out;
+ if(r.end&&r.end.type==='date')return evEndDates(r).filter(d=>d>=r.start);
+ if(r.freq==='weekly'){
+  const wds=(r.weekdays&&r.weekdays.length?r.weekdays:[start.getDay()]).map(Number);
+  let d=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+  while(out.length<cap){
+   const ds=evDateStr(d);if(until&&ds>until)break;
+   const diff=Math.round((evParse(ds)-start)/86400000);
+   const w=Math.floor(diff/7);
+   if(diff>=0&&w%iv===0&&wds.includes(d.getDay()))out.push(ds);
+   d=evAddDays(d,1);
+   if(diff>366*12)break;
+  }
+  return out;
+ }
+ if(r.freq==='monthly'||r.freq==='yearly'){
+  const step=(r.freq==='monthly'?iv:12*iv);
+  for(let i=0;i<300&&out.length<cap;i++){
+   const d=evAddMonths(start,i*step),ds=evDateStr(d);
+   if(until&&ds>until)break;
+   if(ds>=r.start)out.push(ds);
+  }
+  return out;
+ }
+ let d=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+ while(out.length<cap){
+  const ds=evDateStr(d);if(until&&ds>until)break;
+  out.push(ds);d=evAddDays(d,iv);
+ }
+ return out;
+}
+function evOccs(ev){
+ const r=ev.repeat;if(!r)return [];
+ const times=evTimes(r),out=[];
+ evOccDates(r).forEach(ds=>times.forEach(t=>out.push({key:ds+' '+t,date:ds,time:t,dt:evKeyDT(ds+' '+t)})));
+ return out;
+}
+function evLogsFor(evId){return (state.eventLogs||[]).filter(l=>l.eventId===evId);}
+function evDueObj(x){
+ if(x&&typeof x==='object')return {date:String(x.date||''),time:String(x.time||'')};
+ const s=String(x||'').trim(),p=s.split(/\s+/);return {date:p[0]||'',time:p[1]||''};
+}
+const evDueKey=o=>evKeyOf(o.date,o.time);
+const evDueLabel=o=>evPrettyDate(o.date)+(o.time?' '+o.time:'');
+function evDues(ev){
+ const arr=ev&&Array.isArray(ev.nextDues)?ev.nextDues:(ev&&ev.nextDue?[ev.nextDue]:[]);
+ return arr.map(evDueObj).filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.date))
+  .filter((o,i,a)=>a.findIndex(x=>evDueKey(x)===evDueKey(o))===i)
+  .sort((a,b)=>evDueKey(a).localeCompare(evDueKey(b)));
+}
+function evEndDates(r){
+ const e=r&&r.end,arr=e&&e.type==='date'?(Array.isArray(e.dates)?e.dates:(e.date?[e.date]:[])):[];
+ return arr.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))).slice().sort().filter((d,i,a)=>a.indexOf(d)===i);
+}
+function evNext(ev){
+ if(!ev||!ev.repeat)return null;
+ const handled=new Set(evLogsFor(ev.id).map(l=>l.dueAt)),sn=ev.snoozes||{};
+ for(const o of evOccs(ev)){
+  if(handled.has(o.key))continue;
+  let dt=o.dt;
+  if(sn[o.key])dt=evKeyDT(sn[o.key]);
+  return {key:o.key,date:evDateStr(dt),time:evPad(dt.getHours())+':'+evPad(dt.getMinutes()),dt,overdue:dt.getTime()<Date.now()};
+ }
+ return null;
+}
+function evOnceNext(ev){
+ const dt=evKeyDT(evKeyOf(ev.date,ev.time||''));
+ return {key:evKeyOf(ev.date,ev.time||''),date:ev.date,time:ev.time||'',dt,overdue:ev.date<today(),today:ev.date===today()};
+}
+function evRuleShort(r){
+ if(!r)return '';
+ const iv=Math.max(1,Number(r.interval)||1),times=evTimes(r).join(' / ');
+ if(r.end&&r.end.type==='date'){const ds=evEndDates(r);if(ds.length)return 'On '+ds.map(evPrettyDate).join(', ')+' · '+times;}
+ if(r.freq==='daily')return (iv>1?'Every '+iv+' days':'Daily')+' · '+times;
+ if(r.freq==='weekly'){const wds=(r.weekdays&&r.weekdays.length?r.weekdays:[evParse(r.start).getDay()]).slice().sort((x,y)=>((x+6)%7)-((y+6)%7));return (iv>1?'Every '+iv+' wks':'Weekly')+' · '+wds.map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', ')+' · '+times;}
+ if(r.freq==='monthly')return (iv>1?'Every '+iv+' mos':'Monthly')+' · day '+evParse(r.start).getDate()+' · '+times;
+ return (iv>1?'Every '+iv+' yrs':'Yearly')+' · '+evPrettyDate(r.start)+' · '+times;
+}
+function evRuleFull(r){
+ if(!r)return '';
+ const iv=Math.max(1,Number(r.interval)||1),times=evTimes(r).join(' / ');
+ let s='';
+ if(r.end&&r.end.type==='date'){const ds=evEndDates(r);if(ds.length)return 'On '+ds.map(evPrettyDate).join(', ')+' at '+times;}
+ if(r.freq==='daily')s=`Every ${iv} day${iv>1?'s':''} at ${times}`;
+ else if(r.freq==='weekly'){const wds=(r.weekdays&&r.weekdays.length?r.weekdays:[evParse(r.start).getDay()]);s=`Every ${iv} week${iv>1?'s':''} on ${wds.map(d=>['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]).join(', ')} at ${times}`;}
+ else if(r.freq==='monthly')s=`Every ${iv} month${iv>1?'s':''} on day ${evParse(r.start).getDate()} at ${times}`;
+ else s=`Every ${iv} year${iv>1?'s':''} on ${evPrettyDate(r.start)} at ${times}`;
+ if(r.end&&r.end.type==='days')s+=` · for ${r.end.days} day${Number(r.end.days)>1?'s':''}`;
+ return s;
+}
+function evWhenChip(next){
+ if(!next)return '';
+ if(next.overdue)return '<span class="ev-st overdue">Overdue</span>';
+ if(next.date===today())return `<span class="ev-st today">Today${next.time?' '+next.time:''}</span>`;
+ return `<span class="ev-st">${evPrettyDate(next.date)}${next.time?' '+next.time:''}</span>`;
+}
+function evUpcoming(p){
+ const out=[];
+ state.events.filter(e=>e.pet===p.id).forEach(ev=>{
+  if(ev.type==='vaccine'&&!ev.repeat){
+   const dues=evDues(ev);
+   if(dues.length){dues.forEach(o=>{const key=evDueKey(o),dt=evKeyDT(key);out.push({ev,next:{key,date:o.date,time:o.time,dt,overdue:dt.getTime()<Date.now(),today:o.date===today(),vaccineDue:true}});});return;}
+  }
+  if(ev.repeat){const n=evNext(ev);if(n)out.push({ev,next:n});return;}
+  if(!ev.done&&ev.result!=='skipped')out.push({ev,next:evOnceNext(ev)});
+ });
+ return out.sort((a,b)=>a.next.dt-b.next.dt);
+}
+function evHistory(p){
+ const out=[];
+ state.events.filter(e=>e.pet===p.id).forEach(ev=>{
+  if(ev.repeat){evLogsFor(ev.id).forEach(l=>out.push({ev,at:l.doneAt||l.dueAt,dueAt:l.dueAt,status:l.status||'done'}));}
+  else if(ev.done||ev.result){out.push({ev,at:ev.doneAt||ev.date,dueAt:evKeyOf(ev.date,ev.time||''),status:ev.result||'done'});}
+ });
+ return out.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+}
+function evHistSub(h){
+ const p=String(h.dueAt||'').split(' ');
+ return evPrettyDate(p[0])+(p[1]?' '+p[1]:'');
+}
+function evRow(ev,next,history){
+ const t=evType(ev.type);
+ const sub=history?`${ev.auto?'Auto · ':''}${evHistSub(next)}`:(ev.repeat?evRuleShort(ev.repeat):(next.vaccineDue?`Next due · ${evDueLabel({date:next.date,time:next.time})}`:((ev.note||'One-time event').slice(0,46))));
+ const right=history?`<span class="ev-st ${next.status==='skipped'?'skip':''}">${next.status==='skipped'?'Skipped':'Done'}</span>`:evWhenChip(next);
+ const dueAttr=!history&&next&&next.vaccineDue?` data-due="${esc(next.key)}"`:'';
+ const check=history?'':`<button type="button" class="ev-check" data-action="event-done" data-value="${esc(ev.id)}"${dueAttr} aria-label="Mark ${esc(ev.title)} done">${icon('check')}</button>`;
+ return `<div class="ev-item"><button type="button" class="ev-main" data-go="event-detail?id=${esc(ev.id)}"><span class="ev-ic ev-ic-${esc(ev.type)}">${icon(t.ic)}</span><span class="ev-txt"><b>${esc(ev.title)}</b><small>${esc(sub)}</small></span>${right}</button>${check}</div>`;
+}
+function eventsPage(){
+ if(needPet())return needPet();
+ const p=pet(),tab=view.evTab==='history'?'history':'upcoming',flt=view.evFilter||'';
+ const head=`${petStrip()}${evSeg([['upcoming','Upcoming'],['history','History']],tab,'ev-tab')}<div class="ev-pills">${[['','All']].concat(EV_TYPES.map(t=>[t.k,t.t])).map(([k,lab])=>`<button type="button" class="ev-pill${flt===k?' on':''}" data-action="ev-filter" data-value="${k}">${esc(lab)}</button>`).join('')}</div>`;
+ if(tab==='history'){
+  let list=evHistory(p);if(flt)list=list.filter(x=>x.ev.type===flt);
+  if(!list.length)return head+empty('No past events yet','Finished and skipped events will show up here.');
+  return head+`<div class="ev-list">${list.map(x=>evRow(x.ev,x,true)).join('')}</div>`;
+ }
+ let list=evUpcoming(p);if(flt)list=list.filter(x=>x.ev.type===flt);
+ if(!list.length)return head+empty('Nothing coming up','Add an event to plan vaccines, medication or anything else.','event-edit','Add event');
+ return head+`<div class="ev-list">${list.map(x=>evRow(x.ev,x.next,false)).join('')}</div>`;
+}
+function eventDetail(){
+ const ev=state.events.find(x=>x.id===param('id'));
+ if(!ev)return empty('Event not found','It may have been removed.','events','Back to Events');
+ const t=evType(ev.type),p=state.pets.find(x=>x.id===ev.pet);
+ const isDone=!!ev.done||!!ev.result;
+ const next=ev.repeat?evNext(ev):(!isDone?evOnceNext(ev):null);
+ const li=(k,v)=>v?`<div class="list-row ev-info-row"><span class="grow">${k}</span><span class="ev-iv">${v}</span></div>`:'';
+ const when=ev.repeat?evRuleFull(ev.repeat):`${evPrettyDate(ev.date)}${ev.time?' · '+ev.time:''}`;
+ const recent=ev.repeat?evLogsFor(ev.id).slice().sort((a,b)=>String(b.doneAt||b.dueAt).localeCompare(String(a.doneAt||a.dueAt))).slice(0,8):[];
+ let ops='';
+ if(ev.repeat)ops=`<button class="primary" data-action="event-done" data-value="${esc(ev.id)}">${icon('check')} Mark done</button><div class="ev-ops2"><button class="secondary" data-action="event-skip" data-value="${esc(ev.id)}">Skip</button><button class="secondary" data-action="event-snooze" data-value="${esc(ev.id)}">Snooze 1 day</button></div>`;
+ else if(!isDone)ops=`<button class="primary" data-action="event-done" data-value="${esc(ev.id)}">${icon('check')} ${ev.auto?'Mark resolved':'Mark done'}</button><button class="secondary" data-action="event-skip" data-value="${esc(ev.id)}">Skip</button>`;
+ else if(ev.type==='vaccine'&&evDues(ev).length)ops=`<button class="primary" data-action="ev-booster" data-value="${esc(ev.id)}">${icon('syringe')} Record booster</button>`;
+ const info=[
+  li('Pet',p?esc(p.name):''),
+  li(ev.repeat?'Repeat':'When',esc(when)),
+  ev.repeat&&ev.repeat.end&&ev.repeat.end.type==='days'?li('Duration',`${ev.repeat.end.days} day(s)`):'',
+  ev.repeat&&ev.repeat.end&&ev.repeat.end.type==='date'?li('Dates',esc(evEndDates(ev.repeat).map(evPrettyDate).join(' · '))):'',
+  next?li('Next',`<span class="ev-st ${next.overdue?'overdue':''}">${next.overdue?'Overdue · ':''}${esc(evPrettyDate(next.date)+(next.time?' '+next.time:''))}</span>`):'',
+  ev.type==='vaccine'?evDues(ev).map((o,i)=>li(i===0?'Next due':'',esc(evDueLabel(o)))).join(''):'',
+  ev.dose?li('Dose',esc(ev.dose)):'',
+  ev.vet?li('Vet / clinic',esc(ev.vet)):'',
+  ev.symptom?li('Symptoms',esc(ev.symptom)):'',
+  ev.reminder&&ev.reminder!=='none'?li('Reminder',esc(evReminderLabel(ev.reminder,ev.reminderCustom))):'',
+  ev.auto?li('Source','Auto · '+esc(evSourceLabel(ev.source))):''
+ ].join('');
+ return `<div class="ev-dhead"><span class="ev-ic ev-ic-${esc(ev.type)}">${icon(t.ic)}</span><div class="ev-dhead-txt"><h3>${esc(ev.title)}</h3><div class="ev-tags"><span class="ev-type-chip">${t.t}</span>${isDone?`<span class="ev-st ${ev.result==='skipped'?'skip':''}">${ev.result==='skipped'?'Skipped':'Done'}</span>`:''}${ev.auto?'<span class="ev-auto">Auto</span>':''}</div></div></div>
+ <div class="card ev-info">${info}</div>
+ ${ev.note?`<div class="card ev-note"><small>Notes</small><p>${esc(ev.note)}</p></div>`:''}
+ ${ev.repeat?`<div class="card ev-recent"><h4 class="ev-h4">Recent</h4>${recent.length?recent.map(l=>`<div class="ev-log"><span class="ev-log-dot${l.status==='skipped'?' skip':''}"></span><span class="grow"><b>${esc(l.dueAt)}</b><small>${l.status==='skipped'?'Skipped':'Done'}${l.doneAt?' · '+esc(l.doneAt):''}</small></span></div>`).join(''):'<p class="muted">No check-ins yet.</p>'}</div>`:''}
+ ${ops?`<div class="ev-actions">${ops}</div>`:''}
+ <div class="ev-ops2 ev-edit-row"><button class="secondary" data-go="event-edit?id=${esc(ev.id)}">${icon('edit')} Edit</button><button class="danger" data-action="event-delete" data-value="${esc(ev.id)}">${icon('trash')} Delete</button></div>`;
+}
+function evDraftInit(ev){
+ const r=ev&&ev.repeat;
+ return {
+  id:ev?ev.id:'',
+  pet:(ev&&ev.pet)||(pet()?.id||state.pets[0]?.id||''),
+  type:(ev&&ev.type)||'other',
+  title:ev?ev.title||'':'',
+  note:ev?ev.note||'':'',
+  mode:r?'repeat':'once',
+  date:ev?(r?r.start:(ev.date||today())):today(),
+  time:ev&&!r?ev.time||'':'',
+  freq:r?r.freq||'daily':'daily',
+  interval:r?(r.interval||1):1,
+  weekdays:r&&r.weekdays?(r.weekdays||[]).slice():[],
+  times:r?(r.times&&r.times.length?r.times.slice():['08:00']):['08:00'],
+  endType:r?(r.end&&r.end.type)||'never':'never',
+  endDays:r&&r.end&&r.end.days?r.end.days:7,
+  endDates:r&&r.end&&r.end.type==='date'?evEndDates(r):[],
+  reminder:(ev&&ev.reminder)||'none',
+  reminderCustom:ev&&ev.reminderCustom?{n:ev.reminderCustom.n,u:ev.reminderCustom.u}:{n:30,u:'m'},
+  dose:(ev&&ev.dose)||'',
+  vet:(ev&&ev.vet)||'',
+  symptom:(ev&&ev.symptom)||'',
+  nextDues:ev?evDues(ev).map(o=>({date:o.date,time:o.time})):((ev&&ev.type)||'vaccine')==='vaccine'?[{date:'',time:''}]:[]
+ };
+}
+function eventEdit(){
+ if(!view.evDraft)view.evDraft=evDraftInit(state.events.find(x=>x.id===param('id'))||null);
+ const d=view.evDraft,editing=!!d.id;
+ if(!state.pets.length)return empty('No pets yet','Add a pet first, then create events.','pet-edit','Add pet');
+ const petOpts=state.pets.map(p=>`<option value="${esc(p.id)}" ${p.id===d.pet?'selected':''}>${esc(p.name)}</option>`).join('');
+ const typeBtns=EV_TYPES.map(t=>`<button type="button" class="ev-type${d.type===t.k?' on':''}" data-action="ev-set" data-key="type" data-value="${t.k}"><span class="ev-ic ev-ic-${t.k}">${icon(t.ic)}</span><span>${t.t}</span></button>`).join('');
+ const unit=({daily:'day(s)',weekly:'week(s)',monthly:'month(s)',yearly:'year(s)'})[d.freq]||'day(s)';
+ if(d.endType==='date'&&(!Array.isArray(d.endDates)||!d.endDates.length))d.endDates=[''];
+ const endDateBlock=d.endType==='date'?`<div class="field ev-subfield">On dates<div class="ev-times">${d.endDates.map((dt,i)=>`<span class="ev-time"><input type="date" name="ev-enddate" value="${esc(dt)}" data-ev-field="endDates" data-ev-array="endDates" data-ev-index="${i}" required><button type="button" class="ev-time-x" data-action="ev-date-del" data-key="endDates" data-value="${i}" aria-label="Remove date">${icon('close')}</button></span>`).join('')}</div>${d.endDates.length<8?`<button type="button" class="ev-addtime" data-action="ev-date-add" data-key="endDates">${icon('plus')} Add date</button>`:''}</div>`:'';
+ const once=`${field('Date','date',d.date,'date','required data-ev-field="date"')}${field('Time (optional)','time',d.time,'time','data-ev-field="time"')}`;
+ const repeat=`<label class="field">Frequency<select data-ev-change="freq"><option value="daily" ${d.freq==='daily'?'selected':''}>Daily</option><option value="weekly" ${d.freq==='weekly'?'selected':''}>Weekly</option><option value="monthly" ${d.freq==='monthly'?'selected':''}>Monthly</option><option value="yearly" ${d.freq==='yearly'?'selected':''}>Yearly</option></select></label>`+
+  `<label class="field">Every<span class="ev-inline"><input name="interval" type="number" min="1" max="365" value="${esc(d.interval)}" data-ev-field="interval" required><span>${unit}</span></span></label>`+
+  (d.freq==='weekly'?`<div class="field">On days<div class="ev-days">${EV_WEEKDAYS.map(([n,l])=>`<button type="button" class="ev-day${(d.weekdays||[]).includes(n)?' on':''}" data-action="ev-weekday" data-value="${n}">${l}</button>`).join('')}</div></div>`:'')+
+  `<div class="field">Times<div class="ev-times">${d.times.map((t,i)=>`<span class="ev-time"><input type="time" name="ev-time" value="${esc(t)}" data-ev-field="time" data-ev-array="times" data-ev-index="${i}" required>${d.type==='medication'?`<button type="button" class="ev-time-x" data-action="ev-time-del" data-value="${i}" aria-label="Remove time">${icon('close')}</button>`:''}</span>`).join('')}</div>${d.type==='medication'&&d.times.length<8?`<button type="button" class="ev-addtime" data-action="ev-time-add">${icon('plus')} Add time</button>`:''}</div>`+
+  `<div class="field">Ends${evSeg([['never','Never'],['days','After X days'],['date','On date']],d.endType,'ev-set','endType')}${d.endType==='days'?`<label class="field ev-subfield">Repeat for<span class="ev-inline"><input name="endDays" type="number" min="1" max="365" value="${esc(d.endDays)}" data-ev-field="endDays" required><span>day(s)</span></span></label>`:''}${endDateBlock}</div>`+
+  field('Start date','startDate',d.date,'date','required data-ev-field="date"');
+ const nextDueBlock=`<div class="field">Next due date & time (optional)<div class="ev-times">${(d.nextDues||[]).map((q,i)=>{const o=evDueObj(q);return `<span class="ev-time ev-due"><input type="date" name="ev-nextdue" value="${esc(o.date)}" data-ev-field="nextDues" data-ev-due-index="${i}" data-ev-due-part="date" aria-label="Next due date"><input type="time" name="ev-nextduetime" value="${esc(o.time)}" data-ev-field="nextDues" data-ev-due-index="${i}" data-ev-due-part="time" aria-label="Next due time"><button type="button" class="ev-time-x" data-action="ev-date-del" data-key="nextDues" data-value="${i}" aria-label="Remove date">${icon('close')}</button></span>`;}).join('')}</div>${(d.nextDues||[]).length<8?`<button type="button" class="ev-addtime" data-action="ev-date-add" data-key="nextDues">${icon('plus')} Add date</button>`:''}</div>`;
+ const extra=d.type==='vaccine'?(d.mode==='repeat'?nextDueBlock:'')+field('Dose (optional)','dose',d.dose,'text','maxlength="30" data-ev-field="dose"')+field('Vet / clinic (optional)','vet',d.vet,'text','maxlength="80" data-ev-field="vet"'):d.type==='medication'?field('Dose (optional)','dose',d.dose,'text','maxlength="60" data-ev-field="dose"'):d.type==='health'?field('Symptoms (optional)','symptom',d.symptom,'text','maxlength="120" data-ev-field="symptom"'):'';
+ return form('event',
+  `<label class="field">Pet<select name="pet">${petOpts}</select></label>`+
+  `<div class="field">Type<div class="ev-types">${typeBtns}</div></div>`+
+  field('Title','title',d.title,'text','required maxlength="80" data-ev-field="title"')+
+  `<div class="field">Repeat${evSeg([['once','One-time'],['repeat','Repeat']],d.mode,'ev-set','mode')}</div>`+
+  (d.mode==='once'?once:repeat)+
+  extra+
+  selectField('Reminder','reminder',EV_REMINDERS,d.reminder,'data-ev-change="reminder"')+
+  (d.reminder==='custom'?`<div class="field ev-subfield">Remind me before<span class="ev-inline"><input type="number" name="reminderN" min="1" max="999" value="${esc(d.reminderCustom&&d.reminderCustom.n||30)}" data-ev-field="reminderN" required><select name="reminderU" data-ev-field="reminderU">${REM_UNITS.map(([v,l])=>`<option value="${v}" ${((d.reminderCustom&&d.reminderCustom.u)||'m')===v?'selected':''}>${l}</option>`).join('')}</select></span></div>`:'')+
+  `<label class="field">Notes<textarea name="note" maxlength="500" data-ev-field="note">${esc(d.note)}</textarea></label>`,
+  editing?'Save changes':'Save event');
+}
+function evBooster(ev,due){
+ const t=today();
+ const dues=evDues(ev),target=due&&dues.some(o=>evDueKey(o)===due)?due:evDueKey(dues[0]||{date:'',time:''});
+ const src=evDueObj(target||dues[0]||''),nm=evAddMonths(evParse(src.date||t),12);
+ const nv=Object.assign({},ev,{id:uid(),date:t,nextDues:[{date:evDateStr(nm),time:src.time}],done:true,result:'done',doneAt:t,repeat:null,auto:false,source:'manual'});
+ delete nv.nextDue;delete nv.snoozes;
+ state.events.push(nv);
+ ev.nextDues=dues.filter(o=>evDueKey(o)!==target);delete ev.nextDue;
+ save();
+}
+function evFieldSync(el){
+ if(!view.evDraft)return;
+ const k=el.dataset.evField;
+ if(el.dataset.evDueIndex!==undefined){const i=Number(el.dataset.evDueIndex),part=el.dataset.evDuePart,arr=view.evDraft.nextDues=view.evDraft.nextDues||[];const o=evDueObj(arr[i]||'');o[part]=el.value;arr[i]=o;return;}
+ if(el.name==='reminderN'||el.name==='reminderU'){view.evDraft.reminderCustom=view.evDraft.reminderCustom||{n:30,u:'m'};view.evDraft.reminderCustom[el.name==='reminderN'?'n':'u']=el.name==='reminderN'?Math.max(1,Number(el.value)||1):el.value;return;}
+ if(el.dataset.evIndex!==undefined){const arr=el.dataset.evArray||'times';view.evDraft[arr]=view.evDraft[arr]||[];view.evDraft[arr][Number(el.dataset.evIndex)]=el.value;}
+ else view.evDraft[k]=el.value;
+}
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('[data-ev-field]');if(el)evFieldSync(el);});
+document.addEventListener('change',e=>{
+ const ch=e.target.closest&&e.target.closest('[data-ev-change]');
+ if(ch&&view.evDraft){view.evDraft[ch.dataset.evChange]=ch.value;render(true);return;}
+ const el=e.target.closest&&e.target.closest('[data-ev-field]');if(el)evFieldSync(el);
+});
+
 /* ===== Health data · 7-day baseline & analysis (2026-12-03) ===== */
 const HD_DAYS=['10/23','10/24','10/25','10/26','10/27','10/28','10/29'];
 const HD_METRICS=[
@@ -279,7 +631,7 @@ const HD_METRICS=[
 ];
 const HD_BASE={steps:[5462,3210,4820],active:[2.5,1.8,2.2],sleep:[8.5,12.2,9.1],bed:[9.2,10.6,10.1],rest:[11.4,13.2,12.3],heart:[98,125,105],breath:[22,25,24],temp:[38.5,38.3,38.6],hrv:[42,38,45]};
 function hdCaps(p){const ds=(state.devices||[]).filter(d=>d.pet===p?.id);return{harness:ds.some(d=>d.type==='harness'),house:ds.some(d=>d.type==='house'),genetic:(state.geneticTests||[]).some(g=>g.pet===p?.id)};}
-function hdRows(p){const c=hdCaps(p);return HD_METRICS.filter(m=>m.u==='harness'?c.harness:m.u==='house'?c.house:(c.harness||c.house));}
+function hdRows(p){const c=hdCaps(p);return HD_METRICS.filter(m=>m.u==='harness'?c.harness:c.house);}
 function hdIdx(p){return p?.id==='milo'?1:p?.id==='coco'?2:0;}
 function hdValue(p,k,i){const b=HD_BASE[k][hdIdx(p)],pat=[-5,-2,3,0,4,-1,2][i];
  if(k==='steps')return Math.round(b*(1+pat/100)).toLocaleString();
@@ -326,18 +678,589 @@ function healthData(){if(needPet())return needPet();const p=pet(),tab=view.hdTab
  const analysis=tab!=='analysis'?'':(!rows.length?`<p class="muted hd-note">Not enough health data to generate a summary.</p>`:`<div class="hd-card"><h4>Health summary</h4><p class="muted">${esc(a.summary)}</p></div><div class="hd-card"><h4>Important changes</h4><p class="muted">${esc(a.changes)}</p></div>${a.attention?`<div class="hd-card warn"><h4>Needs attention</h4><p class="muted">${esc(a.attention)}</p></div>`:''}<p class="muted hd-note">Rule-based demo analysis only. Not a medical diagnosis.</p>`);
  return `${petStrip(false,false)}${tabs}${lead}${content}${analysis}${healthGenetic(p)}`;}
 
+/* ===== Health top pet card (2026-12-14) ===== */
+const HB_BREED_CN={'Golden Retriever':'金毛犬','Labrador Retriever':'拉布拉多犬','Dachshund':'腊肠犬','Samoyed':'萨摩耶','Siberian Husky':'哈士奇'};
+function hbAgeCN(p){if(!p||!p.birth)return '';const b=new Date(p.birth),n=new Date();let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;if(m<0){y--;m+=12;}return `${y}岁${Math.max(0,m)}个月`;}
+function hbPetCard(p){
+ const breed=HB_BREED_CN[p.breed]||p.breed||'';
+ const devs=(state.devices||[]).filter(d=>d&&d.pet===p.id).sort((a,b)=>(a.type==='house'?0:1)-(b.type==='house'?0:1));
+ const sel=`<select aria-label="切换宠物" data-change="select-pet">${petOptions().map(([v,tx])=>`<option value="${esc(v)}" ${v===p.id?'selected':''}>${esc(tx)}</option>`).join('')}</select>${icon('back')}`;
+ const reportIcons=`<span class="hb-pet-reports"><button type="button" class="hb-pet-report-ic" data-go="report-history" aria-label="报告历史" title="报告历史">${icon('file')}</button></span>`;
+ const devHtml=devs.length?devs.map(d=>{
+  const name=d.type==='house'?'狗窝':'背带';
+  return `<span class="hb-pet-dev"><span class="hb-pet-dev-ic">${icon(d.type==='house'?'home':'device')}</span><span class="hb-pet-dev-copy"><b>${esc(name)}</b></span></span>`;
+ }).join(''):`<span class="hb-pet-dev empty"><span class="hb-pet-dev-ic">${icon('device')}</span><span class="hb-pet-dev-copy"><b>未绑定设备</b></span></span>`;
+ return `<div class="hb-pet-card">${img(p.photo,'hb-pet-ava',p.name)}<div class="grow"><div class="hb-pet-name">${sel}</div><small>${esc(breed)} · ${esc(hbAgeCN(p))}</small></div>${reportIcons}<div class="hb-pet-devs">${devHtml}</div></div>`;
+}
+/* ===== Sleep-first health pages (2026-12-14) ===== */
+const HB_SLEEP_VALUES=[88,87,85,79,85,88,88],HB_DAYS=['1/14','1/15','1/16','1/17','1/18','1/19','1/20'];
+function hbPetAge(p){if(!p||!p.birth)return '';const b=new Date(p.birth),now=new Date();let y=now.getFullYear()-b.getFullYear(),mo=now.getMonth()-b.getMonth();if(now.getDate()<b.getDate())mo--;if(mo<0){y--;mo+=12;}return `${y} yr ${Math.max(0,mo)} mo`;}
+function hbSleep(p){return p?.id==='milo'?7:p?.id==='coco'?9:8;}
+function hbRest(p){return p?.id==='milo'?4:p?.id==='coco'?6:5;}
+function hbDailyList(p){return [['Sleep duration',`${hbSleep(p)} h 42 min`,'moon'],['Resting heart rate',`${p?.abnormal?125:62} bpm`,'heart'],['Breathing rate',`${p?.id==='milo'?22:18} breaths/min`,'breath']];}
+function hbTinyTrend(v,color='#e08a35',fill='#fdf0e2'){
+ const w=64,h=24,min=Math.min(...v)-3,max=Math.max(...v)+3;
+ const pts=v.map((n,i)=>`${2+i*(w-4)/(v.length-1)},${h-2-((n-min)/(max-min||1))*(h-6)}`).join(' ');
+ return `<svg class="hb-tiny" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polygon points="2,${h} ${pts} ${w-2},${h}" fill="${fill}"/><polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;}
+const HB_SLEEP_PREV=[82,84,81,80,83,84,85];
+function hbWeekTrendCard(){
+ const cur=HB_SLEEP_VALUES,prev=HB_SLEEP_PREV,labels=HB_DAYS,w=320,h=148,x0=26,x1=w-8,y0=16,y1=h-22,lo=60,hi=100;
+ const px=i=>x0+i*(x1-x0)/(cur.length-1),py=v=>y1-(v-lo)/(hi-lo)*(y1-y0);
+ const grid=[60,70,80,90,100].map(v=>{const y=py(v);return `<path d="M${x0} ${y.toFixed(1)}H${x1}" stroke="#eef1f4" stroke-width="1"/><text x="${x0-6}" y="${(y+2.5).toFixed(1)}" text-anchor="end" font-size="8" fill="#9aa4b0">${v}</text>`;}).join('');
+ const line=(arr,color,dash,width)=>`<polyline points="${arr.map((v,i)=>`${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="${width}"${dash?` stroke-dasharray="${dash}"`:''} stroke-linecap="round" stroke-linejoin="round"/>`;
+ const dots=(arr,color)=>arr.map((v,i)=>i===arr.length-1?'':`<circle cx="${px(i).toFixed(1)}" cy="${py(v).toFixed(1)}" r="2.2" fill="#fff" stroke="${color}" stroke-width="1.4"/>`).join('');
+ const lx=px(cur.length-1),ly=py(cur[cur.length-1]);
+ const bubble=`<rect x="${(lx-13).toFixed(1)}" y="${(ly-23).toFixed(1)}" width="26" height="15" rx="7.5" fill="#e69035"/><text x="${lx.toFixed(1)}" y="${(ly-12.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${cur[cur.length-1]}</text>`;
+ const xs=labels.map((l,i)=>`<text x="${px(i).toFixed(1)}" y="${h-6}" text-anchor="middle" font-size="7.5" fill="#9aa4b0">${l}</text>`).join('');
+ return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>睡眠评分趋势</b><span class="hb-week-legend"><i class="cur"></i>本周<i class="prev"></i>上周</span></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="近7天睡眠评分趋势，本周与上周对比">${grid}${line(prev,'#c3cad3','4 3',1.4)}${dots(prev,'#c3cad3')}${line(cur,'#e69035','',2)}${dots(cur,'#e69035')}${bubble}${xs}</svg></div>`;
+}
+function hbScoreRing(score,size=88){
+ const c=2*Math.PI*38,on=Math.round(c*Math.min(100,Math.max(0,score))/100);
+ return `<svg class="hb-score-ring" viewBox="0 0 100 100" role="img" aria-label="Sleep score ${score} out of 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#f3e7d8" stroke-width="6"/><circle cx="50" cy="50" r="38" fill="none" stroke="#f29d3e" stroke-width="6" stroke-linecap="round" stroke-dasharray="${on} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="49" text-anchor="middle" font-size="27" font-weight="600" fill="#253447">${score}</text><text x="50" y="63" text-anchor="middle" font-size="9" fill="#8490a0">/ 100</text></svg>`;}
+function hbMiniLine(label,value,unit,tone='moon',note=''){
+ return `<div class="hb-mini"><span class="hb-mini-ic ${tone}">${icon(tone==='heart'?'heart':tone==='breath'?'breath':'moon')}</span><span class="grow"><small>${esc(label)}</small><b>${esc(value)} <em>${esc(unit)}</em></b></span>${note?`<span class="hb-mini-note">${esc(note)}</span>`:''}</div>`;}
+function hbMiniRow(items){return `<div class="hb-mini-row">${items.map(x=>hbMiniRowItem(x)).join('')}</div>`;}
+function hbMiniRowItem(x){const tone=x[2]||'moon',label=x[0],value=x[1];return `<button class="hb-mini-cell" ${x[3]?`data-go="${esc(x[3])}"`:''}><span class="hb-mini-ic ${tone}">${icon(tone==='heart'?'heart':tone==='breath'?'breath':tone==='bed'?'home':tone==='paw'?'paw':'moon')}</span><small>${esc(label)}</small><b>${esc(value)}</b></button>`;}
+function hbSection(title,body,extra=''){return `<section class="hb-section${extra?' '+extra:''}"><h3>${esc(title)}</h3>${body}</section>`;}
+function hbNav(title,sub,route,ico='arrow',tone=''){
+ return `<button class="hb-nav ${tone}" data-go="${esc(route)}">${icon(ico)}<span class="grow"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${icon('arrow')}</button>`;}
+function hbDateNav(){
+ return `<div class="hb-date-nav"><button data-action="hb-day" data-value="-1" aria-label="Previous day">${icon('back')}</button><b>1月20日（周一）<small> ▾</small></b><button data-action="hb-day" data-value="1" aria-label="Next day">${icon('arrow')}</button></div>`;}
+function hbBars(){
+ return `<div class="hb-bars">${Array.from({length:24},(_,i)=>`<i class="${i>=22||i<7?'sleep':i>=7&&i<9?'wake':''}" style="--i:${i}"></i>`).join('')}</div><div class="hb-bars-axis"><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span><span>06:00</span><span>07:00</span></div>`;}
+/* ===== 硬件组合健康映射（2026-12-16） ===== */
+const HB_COMBOS=[
+ {k:'house',        n:'仅狗屋',            dev:'house',           dims:['inHome','sleep','heart','breath','hrv','stress'], out:['在窝时长','独处时长','睡眠与中断','静息心率','呼吸率','HRV','压力指数'], no:['活动量','热量','血氧','位置','语音','训练'], form:'居家健康为主的轻报告'},
+ {k:'harness',      n:'仅胸背',            dev:'harness',         dims:['steps','active','spo2'], out:['步数','活动时长','估算热量','静息血氧','双向对讲'], no:['心率','呼吸率','HRV','睡眠分期','边界判定'], form:'活动与体重管理为主的轻报告'},
+ {k:'house+harness',n:'狗屋 + 胸背',        dev:'house+harness',   dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2'], out:['居家与活动全部指标','活动耐受','心肺恢复','血氧联合评估'], no:['位置','围栏','区域训练','刺激干预'], form:'完整健康报告（缺安全与训练）'},
+ {k:'house+harness+gps',n:'狗屋 + 胸背 + GPS',dev:'house+harness+gps',dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2','fence','area'], out:['除刺激干预外的健康六维','围栏告警','语音提醒'], no:['震动升级','电击升级'], form:'完整健康报告，训练仅语音级'},
+ {k:'all',          n:'四设备全配',         dev:'all',             dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2','fence','area'], out:['完整六维：活力 / 睡眠 / 心肺 / 情绪 / 安全 / 区域训练'], no:['体重','体脂','体温','环境数据'], form:'完整日报告与周报'},
+ {k:'none',         n:'无兼容设备',         dev:'none',            dims:[], out:[], no:['全部健康指标'], form:'空状态并引导绑定设备'}
+];
+const HB_DIMENSIONS=[
+ {k:'inHome',n:'在窝',   w:10,v:88,unit:'h', ft:'在窝 11.0 小时'},
+ {k:'sleep', n:'睡眠',   w:20,v:88,unit:'h', ft:'12 小时 40 分'},
+ {k:'heart', n:'心肺',   w:25,v:80,unit:'',  ft:'静息 78 次/分'},
+ {k:'breath',n:'呼吸',   w:0, v:86,unit:'',  ft:'18–22 次/分'},
+ {k:'hrv',   n:'HRV',    w:0, v:76,unit:'ms',ft:'46 ms'},
+ {k:'stress',n:'情绪',   w:15,v:76,unit:'',  ft:'压力指数 34'},
+ {k:'steps', n:'活力',   w:25,v:84,unit:'',  ft:'9,240 步'},
+ {k:'active',n:'活动',   w:0, v:82,unit:'',  ft:'96 分钟'},
+ {k:'spo2',  n:'血氧',   w:0, v:94,unit:'',  ft:'97%'},
+ {k:'fence', n:'安全',   w:10,v:92,unit:'',  ft:'越界 2 次'},
+ {k:'area',  n:'区域训练',w:5, v:94,unit:'',  ft:'停留率 94%'}
+];
+function hbComboOf(p){
+ const override=view.hbCombo;
+ if(override)return override;
+ const ds=(state.devices||[]).filter(d=>d&&d.pet===p?.id);
+ const has=t=>ds.some(d=>d.type===t);
+ const house=has('house'),harness=has('harness');
+ if(house&&harness)return 'house+harness';
+ if(house)return 'house';
+ if(harness)return 'harness';
+ return 'none';
+}
+function hbComboMeta(k){return HB_COMBOS.find(c=>c.k===k)||HB_COMBOS[HB_COMBOS.length-1];}
+/* 设备能力（2026-12-18）：狗屋侧 = 居家/睡眠/心肺；胸背侧 = 活动/血氧/围栏/训练 */
+function hbCap(p,combo){
+ combo=combo||hbComboOf(p);
+ const meta=hbComboMeta(combo),dims=meta.dims,has=k=>dims.includes(k);
+ const house=has('inHome')||has('sleep')||has('heart')||has('breath')||has('hrv')||has('stress');
+ const harness=has('steps')||has('active')||has('spo2')||has('fence')||has('area');
+ return {combo,meta,has,house,harness,
+  sleep:has('sleep'),heart:has('heart'),breath:has('breath'),hrv:has('hrv'),stress:has('stress'),inHome:has('inHome'),
+  steps:has('steps'),active:has('active'),spo2:has('spo2'),fence:harness,train:harness};
+}
+function hbScoreFor(k){
+ const meta=hbComboMeta(k);
+ let sum=0,wsum=0;
+ HB_DIMENSIONS.forEach(d=>{if(meta.dims.includes(d.k)&&d.w){sum+=d.v*d.w;wsum+=d.w;}});
+ return wsum?Math.round(sum/wsum):0;
+}
+function hbComboPicker(){
+ const opts=[['auto','跟随设备'],['house','狗屋'],['harness','胸背'],['house+harness','狗屋+胸背'],['house+harness+gps','+ GPS'],['all','四设备全配'],['none','无设备']];
+ const active=view.hbCombo||'auto';
+ return `<div class="hb-combo"><div class="hb-combo-title">${icon('device')} 硬件组合 <span>组合演示</span></div><div class="hb-combo-sw">${opts.map(([v,l])=>`<button class="${v===active?'active':''}" data-action="hb-combo" data-value="${v}" aria-pressed="${v===active}">${l}</button>`).join('')}</div><p class="hb-combo-note">默认取当前宠物实际绑定的设备；切换可预览不同硬件下的健康数据降级。</p></div>`;
+}
+function hbSyncDocCombo(){
+ const active=view.hbCombo||'auto';
+ document.querySelectorAll('[data-doc-combo]').forEach(b=>{
+   const on=b.dataset.docCombo===active;
+   b.classList.toggle('active',on);
+   b.setAttribute('aria-pressed',on?'true':'false');
+ });
+}
+function hbCoverageCard(k){
+ const meta=hbComboMeta(k),score=hbScoreFor(k);
+ const dims=HB_DIMENSIONS.map(d=>{
+   const on=meta.dims.includes(d.k);
+   return `<div class="hb-cdim${on?'':' off'}"><span>${esc(d.n)}</span><b>${on?d.v:'--'}</b><i><em style="width:${on?d.v+'%':'0%'}"></em></i><small>${on?esc(d.ft):'未评估'}</small></div>`;
+ }).join('');
+ return `<section class="hb-section hb-cov"><h3>按硬件的健康覆盖</h3>
+  <div class="hb-cov-head"><div><span class="hb-cov-score num">${score}</span><small>/100 · 综合</small></div><div class="hb-cov-meta"><b>${esc(meta.n)}</b><small>${esc(meta.form)}</small></div></div>
+  <div class="hb-cov-dims">${dims}</div>
+  <div class="hb-cov-lists"><div><b>可输出</b><p>${meta.out.map(esc).join(' · ')}</p></div><div><b>无法输出</b><p>${meta.no.map(esc).join(' · ')}</p></div></div>
+  <p class="hb-cov-note">缺失维度标记为未评估，并按剩余维度重新计算权重；置信度 C 的数据不进入心肺评分。</p>
+ </section>`;
+}
+const HB_TODAY={
+ lucky:{steps:9240,active:96,kcal:1180,sleep:'12小时40分',deep:38,cut:2,hr:78,hrMin:62,resp:'18–22',hrv:46,spo2:97,alone:'8小时20分',stress:34},
+ milo:{steps:3210,active:58,kcal:760,sleep:'12小时12分',deep:34,cut:3,hr:125,hrMin:98,resp:'22–26',hrv:38,spo2:96,alone:'5小时10分',stress:52},
+ coco:{steps:4820,active:72,kcal:520,sleep:'9小时06分',deep:41,cut:1,hr:105,hrMin:84,resp:'20–24',hrv:45,spo2:98,alone:'4小时30分',stress:28},
+ bobo:{steps:3860,active:64,kcal:680,sleep:'10小时18分',deep:36,cut:2,hr:88,hrMin:68,resp:'19–23',hrv:44,spo2:97,alone:'6小时05分',stress:31},
+ hamm:{steps:5120,active:81,kcal:920,sleep:'11小时30分',deep:35,cut:2,hr:92,hrMin:71,resp:'20–24',hrv:43,spo2:97,alone:'7小时20分',stress:38}
+};
+const HB_PREV={
+ lucky:{alone:'7小时45分',sleep:'13小时10分'},
+ milo:{alone:'5小时40分',sleep:'11小时48分'},
+ coco:{alone:'4小时05分',sleep:'9小时30分'},
+ bobo:{alone:'6小时20分',sleep:'10小时00分'},
+ hamm:{alone:'7小时00分',sleep:'11小时54分'}
+};
+function hbHeroInsightCards(p,combo){
+ const d=HB_TODAY[p.id]||HB_TODAY.lucky,meta=hbComboMeta(combo),has=k=>meta.dims.includes(k);
+ const canSleep=has('sleep'),canStress=has('stress'),canHeart=has('heart');
+ const pips=canSleep?Array.from({length:4},(_,i)=>`<i class="${i<d.cut?'on':''}"></i>`).join(''):'';
+ const item=(cls,ic,label,val,unit,visual)=>`<div class="hb-hx-item ${cls}"><span class="hb-hx-ic">${icon(ic)}</span><span class="hb-hx-copy"><small>${label}</small><b>${esc(val)}${unit?`<em>${unit}</em>`:''}</b></span>${visual}</div>`;
+ return `<section class="hb-section hb-hx hb-hero-insights"><div class="hb-hx-grid">
+  ${item('hx-deep','moon','深睡占比',canSleep?d.deep+'%':'未评估','',canSleep?`<span class="hx-ring" style="--p:${d.deep}%"></span>`:'')}
+  ${item('hx-cut','clock','夜间中断',canSleep?d.cut+' 次':'未评估','',canSleep?`<span class="hx-pips">${pips}</span>`:'')}
+  ${item('hx-stress','health','压力指数',canStress?d.stress:'--',canStress?'/100':'',canStress?`<span class="hx-gauge" style="--p:${d.stress}%"></span>`:'')}
+  ${item('hx-lowhr','heart','夜间最低心率',canHeart?d.hrMin+' bpm':'未评估','',canHeart?`<span class="hx-trend">${icon('chart')}</span>`:'')}
+ </div></section>`;
+}
+function hbHarnessCard(p,combo,mode='today'){
+ const d=HB_TODAY[p.id]||HB_TODAY.lucky,on=hbComboMeta(combo).dims.includes('steps'),wk=mode==='weekly';
+ const steps=wk?'8,600 → '+d.steps.toLocaleString('en-US'):d.steps.toLocaleString('en-US');
+ const active=wk?'82 → '+d.active:String(d.active);
+ const kcal=wk?'1,060 → '+d.kcal.toLocaleString('en-US'):d.kcal.toLocaleString('en-US');
+ const spo2=wk?'96 → '+d.spo2:String(d.spo2);
+ const pct=Math.min(100,Math.round(d.steps/10000*100));
+ const bars=[62,76,54,88,70,94,80].map((v,i)=>`<i style="height:${Math.round(v*d.active/96)}%"></i>`).join('');
+ const body=on?`<div class="hb-hx-grid">
+  <div class="hb-hx-item hx-steps"><span class="hb-hx-ic">${icon('paw')}</span><div class="hb-hx-copy"><small>${wk?'日均步数':'当日步数'}</small><b>${esc(steps)}<em>步</em></b></div><span class="hx-ring" style="--p:${pct}%"></span></div>
+  <div class="hb-hx-item hx-active"><span class="hb-hx-ic">${icon('clock')}</span><div class="hb-hx-copy"><small>${wk?'日均活动':'活动时长'}</small><b>${esc(active)}<em>分钟</em></b></div><span class="hx-bars">${bars}</span></div>
+  <div class="hb-hx-item hx-kcal"><span class="hb-hx-ic">${icon('zap')}</span><div class="hb-hx-copy"><small>${wk?'日均估算热量':'估算热量'}</small><b>${esc(kcal)}<em>kcal</em></b></div><span class="hx-chip">估算</span></div>
+  <div class="hb-hx-item hx-spo2"><span class="hb-hx-ic">${icon('heart')}</span><div class="hb-hx-copy"><small>静息血氧</small><b>${esc(spo2)}<em>%</em></b></div><span class="hx-gauge" style="--p:${d.spo2}%"></span></div>
+ </div>`:`<div class="hb-hx-empty">未评估 · 暂无活动与血氧数据</div>`;
+ return `<section class="hb-section hb-hx">${body}</section>`;
+}
+function hbStatusSummary(p,cap){
+ const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky,score=88,act=Math.min(99,Math.round(d.steps/10000*100));
+ const m=(ic,label,val,pct)=>`<div class="hb-status-metric"><span class="hb-status-ic">${icon(ic)}</span><small>${label}</small><b>${val}<em>/100</em></b><i><em style="width:${pct}%"></em></i></div>`;
+ const mc=(ic,label,val,pct)=>`<div class="hb-status-metric compact"><span class="hb-status-ic">${icon(ic)}</span><div class="hb-status-mc-copy"><small>${label}</small><b>${val}<em>/100</em></b></div><i><em style="width:${pct}%"></em></i></div>`;
+ const harnessOnly=!c.house&&c.harness,both=c.house&&c.harness;
+ const recVal=both?Math.round(score*0.5+act*0.5):(c.house?score:act);
+ const rec=`<div class="hb-status-rec"><div class="hb-status-rec-ring" style="--p:${recVal}%"><span><b>${recVal}<em>/100</em></b></span></div><b class="hb-status-rec-name">Recovery</b><small>当日总分值</small></div>`;
+ const stack=`<div class="hb-status-stack">${c.house?mc('moon','睡眠评分',score,score):''}${c.harness?mc('paw','运动指数',act,act):''}</div>`;
+ const line=act<50?'今日活动量低于个人基线，建议适当增加日常活动。':act>=85?'今日活动达标，血氧与围栏表现正常。':'今日活动量平稳，整体状态良好。';
+ const metrics=both?rec+stack:(harnessOnly?`<div class="hb-status-line"><span class="hb-status-line-ic">${icon('ai')}</span><b>${esc(line)}</b></div>${m('paw','运动指数',act,act)}`:(c.house?m('moon','睡眠评分',score,score):'')+(c.harness?m('paw','运动指数',act,act):''));
+ const bad=c.house&&p.abnormal,warn=bad?'心率持续偏高 · 建议观察':'今日无预警 · 状态平稳';
+ const cls=both?' recovery':(harnessOnly?' summary':(c.house&&c.harness?'':' one'));
+ return `<section class="hb-status">
+  <div class="hb-status-top"><span>${icon('health')} 今日状态总结</span></div>
+  <div class="hb-status-metrics${cls}">${metrics}</div>
+  <div class="hb-status-alert ${bad?'warn':'ok'}"><span class="hb-status-alert-ic">${icon(bad?'alert':'check')}</span><div><small>预警提示</small><b>${esc(warn)}</b></div>${icon('arrow')}</div>
+ </section>`;
+}
+function hbSenseStats(p){
+ const d=HB_TODAY[p.id]||HB_TODAY.lucky,prev=HB_PREV[p.id]||HB_PREV.lucky;
+ const hhmm=s=>String(s||'').replace('小时','h').replace('分','');
+ const mins=s=>{const m=String(s||'').match(/(\d+)小时(\d+)分/);return m?+m[1]*60+(+m[2]):0;};
+ const pct=v=>Math.min(100,Math.round(v/24*100));
+ const delta=(now,before)=>{const v=mins(now)-mins(before);return `<span class="hb-sense-delta ${v>=0?'up':'down'}"><i>${v>=0?'↑':'↓'}</i> 较前天 ${v>=0?'+':'−'}${Math.abs(v)} 分</span>`;};
+ return `<section class="hb-sense">
+  <div class="hb-sense-live">
+   <div class="hb-sense-live-card s-in"><span class="hb-sense-ic">${icon('home')}</span><b>11.0<em>h</em></b><small>在窝时长</small><span class="hb-sense-viz s-track"><i style="width:${pct(11)}%"></i></span><span class="hb-sense-cap">全天占比 ${pct(11)}%</span></div>
+   <div class="hb-sense-live-card s-away"><span class="hb-sense-ic">${icon('paw')}</span><b>${esc(hhmm(d.alone))}</b><small>离窝 / 独处时长</small>${delta(d.alone,prev.alone)}</div>
+   <div class="hb-sense-live-card s-sleep"><span class="hb-sense-ic">${icon('moon')}</span><b>${esc(hhmm(d.sleep))}</b><small>睡眠时长统计</small>${delta(d.sleep,prev.sleep)}</div>
+  </div>
+ </section>`;
+}
+const HB_FENCE_DAY={
+ lucky:{opens:3,dur:'6h20',rate:96,summary:'昨日围栏整体平稳，越界 2 次均及时召回，在栏率高于近 7 日均值。'},
+ milo:{opens:2,dur:'4h50',rate:93,summary:'昨日开启 2 次、无越界预警，在栏率略低于近 7 日均值，建议缩短单次离栏时间。'},
+ coco:{opens:1,dur:'3h10',rate:97,summary:'昨日仅开启 1 次，在栏率稳定，无越界预警。'},
+ bobo:{opens:0,dur:'--',rate:0,summary:'未绑定定位设备，暂无围栏使用记录。'},
+ hamm:{opens:0,dur:'--',rate:0,summary:'未绑定定位设备，暂无围栏使用记录。'}
+};
+const HB_TRAIN_CN={
+ ts1:{summary:'首次语音提示响应 8/12，召回全部完成；边界靠近集中在前 10 分钟，之后明显减少。',tip:'接下来 3 次保持 20 分钟时长，每次召回后立即奖励。'},
+ ts2:{summary:'多数召回需要第二次提示，且后半段靠近边界更频繁，按时结束。',tip:'把时长缩短到 15 分钟，每次成功返回后加一步奖励。'},
+ ts3:{summary:'主人离开训练区后提前暂停，对震动有反应但对首次语音提示不稳定。',tip:'主人全程在场，先从 12 分钟的短时段恢复训练。'}
+};
+function hbFenceCard(p){
+ const list=gfFor(p.id),alerts=GF_ALERTS.filter(a=>list.some(g=>g.name===a.fence));
+ const d=HB_FENCE_DAY[p.id]||HB_FENCE_DAY.lucky;
+ const cell=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
+ return `<section class="hb-card hb-sum-card">
+  <div class="hb-card-head">${icon('geofence')} <b>电子围栏使用情况</b><small>昨日</small></div>
+  <div class="hb-sum-stats four">${cell(d.opens+' 次','昨日开启次数')}${cell(esc(d.dur),'昨日时长')}${cell(d.rate+'%','在栏率')}${cell(alerts.length+' 次','被预警次数')}</div>
+  <div class="hb-sum-note"><span>${icon('ai')}</span><div><b>总结</b><p>${esc(d.summary)}</p></div></div>
+ </section>`;
+}
+function hbTrainCard(p){
+ const ss=TRAINING_SESSIONS.filter(s=>s.pet===p.name),s=ss[0]||null,cn=s?(HB_TRAIN_CN[s.id]||null):null;
+ const cell=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
+ return `<section class="hb-card hb-sum-card">
+  <div class="hb-card-head">${icon('paw')} <b>训练事项总结</b><small>最近一次</small></div>
+  <div class="hb-sum-stats two">${cell(s?esc(s.duration):'--','训练时长')}${cell(s?s.score:'--','训练评分')}</div>
+  <div class="hb-sum-note"><span>${icon('ai')}</span><div><b>总结</b><p>${cn?esc(cn.summary):'完成一次训练后自动生成总结。'}</p></div></div>
+  <div class="hb-sum-note"><span>${icon('check')}</span><div><b>下一步建议</b><p>${cn?esc(cn.tip):'先完成一次训练，系统会给出下一步建议。'}</p></div></div>
+ </section>`;
+}
+/* ===== 仅狗屋 · 睡眠优先版式（2026-12-18） ===== */
+function hbSleepDog(){
+ return `<svg class="hb-hs-dog" viewBox="0 0 120 86" aria-hidden="true">
+  <g fill="#fff6ea" stroke="#e3a55f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M43 66c-2-14 8-24 24-24 13 0 22 7 25 18 2 7 1 11-3 13H48c-3 0-5-3-5-7z"/>
+   <path d="M90 58c7-9 14-8 15-2 1 4-3 7-7 6"/>
+   <path d="M40 62c-9 0-16-5-16-13 0-9 8-16 18-16 9 0 16 6 17 14 0 8-8 15-19 15z"/>
+   <path d="M25 44c-4 4-5 11-2 15 2 3 5 3 7 0"/>
+   <path d="M53 45c4 3 6 9 4 13-1 3-4 4-6 1"/>
+   <path d="M34 69c-3 3-3 6 0 7h16c3-1 3-4 0-7"/>
+   <path d="M30 53q4 3 8 0" fill="none"/>
+   <circle cx="22" cy="56" r="2.2" fill="#e3a55f" stroke="none"/>
+  </g>
+  <g fill="#e3a55f" font-family="Georgia,serif" font-weight="700"><text x="93" y="30" font-size="10">z</text><text x="104" y="18" font-size="12">Z</text><text x="113" y="6" font-size="14">Z</text></g>
+ </svg>`;
+}
+const HB_HOUSE_NOTE='Coco 昨晚睡眠整体稳定，睡眠评分较近 7 天平均值提升了 4 分，心率与呼吸均处于个人正常范围。';
+function hbHouseHome(p){
+ const ico=(k)=>icon(k==='bed'?'bed':k==='moon'?'moon':'health');
+ const trio=[['bed','睡眠时长','8小时42分钟'],['moon','夜间醒来','3 次'],['health','夜间躁动','低']]
+  .map(x=>`<div><span class="hb-hs-ic">${ico(x[0])}</span><small>${x[1]}</small><b>${x[2]}</b></div>`).join('');
+ const vit=[['heart','心率','62 次/分'],['breath','呼吸频率','18 次/分'],['chart','HRV','72 ms']]
+  .map(x=>`<div class="hb-hs-v"><span class="hb-hs-vic">${icon(x[0])}</span><small>${x[1]}</small><b>${x[2]}</b></div>`).join('');
+ const links=[['今日健康报告','查看睡眠评分、睡眠表现与生命体征','daily-sleep','file'],
+  ['本周健康报告','查看七天睡眠趋势与关键指标','weekly-report','calcheck']];
+ return `<div class="hb-home">${hbPetCard(p)}
+  <section class="hb-hs-hero"><div class="hb-hs-hero-txt"><div class="hb-hs-hero-title">昨晚睡眠评分 <span class="hb-i">ⓘ</span></div><div class="hb-hs-hero-score">88<small>/100</small></div><span class="hb-pill ok">优秀</span></div>${hbSleepDog()}</section>
+  <div class="hb-hs-trio">${trio}</div>
+  <section class="hb-card hb-hs-vitals"><div class="hb-card-head"><b>生命体征</b><small>（静息/睡眠期均值）</small>${icon('arrow')}</div><div class="hb-hs-vgrid">${vit}</div></section>
+  <button class="hb-card hb-hs-ai" data-go="daily-sleep"><b>${icon('ai')} AI 健康洞察</b><p>${esc(HB_HOUSE_NOTE.replace('Coco',p.name))}</p>${icon('arrow')}</button>
+  ${hbSection('',links.map(x=>hbNav(x[0],x[1],x[2],x[3])).join(''),'hb-links')}
+ </div>`;
+}
+function hbHouseDaily(p){
+ const ring=hbScoreRing(88);
+ const perf=[['bed','睡眠时长','8小时42分钟','高于个人平均 +24 分钟',88],
+  ['check','睡眠连续性','良好','夜间醒来 3 次 / 近 7 天平均 5 次',78],
+  ['health','夜间躁动','低','体温偏离 7 天 ↓ 26%',32],
+  ['clock','睡眠规律性','良好','入睡 23:17 · 离床 7:12',82]]
+  .map(x=>`<div class="hb-hd-row"><span class="hb-mini-ic ${x[0]==='bed'?'moon':x[0]}">${icon(x[0])}</span><span class="hb-hd-name">${x[1]}</span><span class="hb-hd-bar"><i style="width:${x[4]}%"></i></span><span class="hb-hd-val"><b>${x[2]}</b><small>${x[3]}</small></span></div>`).join('');
+ const vit=[['heart','心率','62 次/分','参考范围 54–66'],['breath','呼吸频率','18 次/分','参考范围 16–20'],['chart','HRV','72 ms','近 7 天 +6']]
+  .map(x=>`<div class="hb-hs-v"><span class="hb-hs-vic">${icon(x[0])}</span><small>${x[1]}</small><b>${x[2]}</b><em>${x[3]}</em></div>`).join('');
+ const good=['睡眠时长充足且连续性提升','夜间躁动较少，休息更安稳','心率与呼吸稳定在个人区间'].map(t=>`<li>${icon('check')}${t}</li>`).join('');
+ const tips=['继续保持舒适的休息环境','如近期有活动量变化，建议持续观察睡眠状态'].map(t=>`<li>${icon('info')}${t}</li>`).join('');
+ return hbHeader('今日健康报告')+`<div class="hb-page">${hbDateNav()}
+  <div class="hb-card hb-hd-hero"><div class="hb-hd-hero-txt"><div class="hb-ai-chip">${icon('ai')} AI 睡眠报告</div><h2>一夜安稳的好睡眠</h2><p class="hb-muted">较近 7 天，睡眠质量提升 4 分，夜间更连贯、躁动更少。</p></div>${hbSleepDog()}</div>
+  <div class="hb-card hb-hd-score">${ring}<div class="hb-hd-score-txt"><div>睡眠评分 <span class="hb-i">ⓘ</span></div><span class="hb-pill ok">优秀</span><b>较近 7 天 ↑ +4</b></div></div>
+  <section class="hb-card"><div class="hb-card-head"><b>睡眠表现</b></div>${perf}</section>
+  <section class="hb-card"><div class="hb-card-head"><b>生命体征</b><span class="hb-i">ⓘ</span></div><div class="hb-hs-vgrid">${vit}</div></section>
+  <div class="hb-card hb-ai-card hb-hd-ai"><div><b>${icon('ai')} AI 分析与建议</b><div class="hb-hd-sub">表现良好</div><ul class="hb-hd-list">${good}</ul><div class="hb-hd-sub">今日建议</div><ul class="hb-hd-list">${tips}</ul></div></div>
+ </div>`;
+}
+function hbHealthHome(){
+ if(needPet())return needPet();
+ const p=pet(),c=hbCap(p),combo=c.combo,meta=c.meta;
+ if(c.house&&!c.harness)return hbHouseHome(p);
+ const links=[['今日健康报告',c.house&&c.harness?'查看今日睡眠、活动与心肺数据':c.house?'查看今日睡眠与心肺数据':'查看今日活动与血氧数据','daily-sleep','file'],
+  ['本周健康报告',c.house&&c.harness?'查看七天平均值、关键指标与本周洞察':c.house?'查看七天睡眠与心肺趋势':'查看七天活动与血氧趋势','weekly-report','calcheck']];
+ const parts=[hbPetCard(p)];
+ if(combo==='none')parts.push(empty('No compatible device linked',meta.form+'. Link a Smart Harness or Smart House to start collecting health data.','devices','Add device'));
+ else{
+  parts.push(hbStatusSummary(p,c));
+  if(c.house)parts.push(hbSenseStats(p));
+  if(c.harness)parts.push(hbHarnessCard(p,combo));
+ }
+ if(c.fence)parts.push(hbFenceCard(p));
+ if(c.train)parts.push(hbTrainCard(p));
+ if(combo!=='none')parts.push(hbSection('',links.map(x=>hbNav(x[0],x[1],x[2],x[3])).join(''),'hb-links'));
+ return `<div class="hb-home">${parts.join('')}</div>`;
+}
+function hbHeader(title,share=true){return `<div class="hb-page-head"><span class="hb-back" data-action="back">${icon('back')}</span><b>${esc(title)}</b>${share?`<span class="hb-share" data-go="vets" role="button" aria-label="分享给兽医">${icon('send')}</span>`:'<span class="hb-share" aria-hidden="true"></span>'}</div>`;}
+function hbScoreCard(cap){
+ const p=pet(),score=88,c=cap||hbCap(p);
+ const d=HB_TODAY[p.id]||HB_TODAY.lucky;
+ const actIdx=c.steps?Math.min(99,Math.round(d.steps/10000*100)):0;
+ const idx=(name,val,unit,tag,tagCls,desc,pct,cls)=>`<div class="hb-idx"><div class="hb-idx-top"><b>${name}</b><span class="hb-pill ${tagCls}">${tag}</span><em>${val}<small>${unit}</small></em></div><i class="hb-idx-bar ${cls}"><em style="width:${Math.min(100,pct)}%"></em></i><small>${desc}</small></div>`;
+ const list=[
+  c.house?idx('睡眠评分',score,'/100','优秀','ok',`较近 7 日平均 ↑ 4 · 总睡眠 ${d.sleep} · 深睡 ${d.deep}%`,score,'moon'):'',
+  c.harness?idx('运动指数',actIdx,'/100',actIdx>=85?'达标':'待提升',actIdx>=85?'ok':'warn',`步数达成 ${actIdx}% · 活动 ${d.active} 分钟 · 血氧 ${c.spo2?d.spo2+'%':'未评估'}`,actIdx,'paw'):''
+ ].filter(Boolean).join('');
+ const title=c.house?(p.abnormal?'今日心率偏高':'今日状态平稳'):'今日活动平稳';
+ const summary=c.house?(p.abnormal?'睡眠与活动基本稳定，但心率偏高，建议减少剧烈活动并持续观察。':(c.harness?'睡眠充足，活动达标，血氧与围栏平稳，训练表现正常，整体状态良好。':'睡眠充足，心率与呼吸平稳，居家状态稳定，整体状态良好。')):'活动达标，血氧平稳，围栏与训练表现正常，整体状态良好。';
+ const ring=c.house?`<div class="hb-score-ring-col">${hbScoreRing(score)}<b class="hb-score-ring-label">Recovery</b></div>`:'';
+ return `<div class="hb-card hb-report-hero"><div class="hb-ai-chip">${icon('ai')} AI 健康总结</div><h2>${title}</h2><p class="hb-muted">${summary}</p><div class="hb-score-row">${ring}<div class="hb-idx-list">${list}</div></div></div>`;
+}
+function hbDeepRow(name,val,status='ok',dir='',delta=''){
+ const text=status==='bad'?'异常':status==='na'?'未评估':'正常';
+ const trend=dir?`<span class="hb-deep-trend ${dir}"><i>${dir==='up'?'↑':dir==='down'?'↓':'→'}</i>${esc(delta)}</span>`:'';
+ return `<div class="hb-deep-row${status==='bad'?' bad':''}"><b>${esc(name)}</b><em class="hb-status-pill ${status}">${text}</em>${trend}<strong>${esc(val)}</strong></div>`;
+}
+function hbDeepHarness(p,cap){
+ const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky;
+ const pct=Math.min(100,Math.round(d.steps/10000*100)),na=(ok,v)=>ok?esc(v):'未评估';
+ const sleepHr=p.abnormal?125:62,sleepResp=p?.id==='milo'?22:18,sleepHrv=p?.id==='milo'?76:72;
+ const aStat=c.steps?'ok':'na',hrStat=!c.heart?'na':(p.abnormal?'bad':'ok'),hrvStat=c.heart?'ok':'na',sStat=!c.spo2?'na':(d.spo2<92?'bad':'ok');
+ const demoBad=p.id==='lucky'?['估算热量','夜间最低心率']:[];
+ const st=(base,name)=>demoBad.includes(name)?'bad':base;
+ const act=[
+  hbDeepRow('当日步数',na(c.steps,d.steps.toLocaleString('en-US')+' 步 · 达成 '+pct+'%'),st(aStat,'当日步数'),'up','8%'),
+  hbDeepRow('活动时长',na(c.steps,d.active+' 分钟 · 中高强度 31 分钟'),st(aStat,'活动时长'),'up','12%'),
+  hbDeepRow('GPS 里程',na(c.steps,'1.6 km'),st(aStat,'GPS 里程'),'flat','持平'),
+  hbDeepRow('估算热量',na(c.steps,d.kcal.toLocaleString('en-US')+' kcal'),st(aStat,'估算热量'),'up','15%')
+ ].join('');
+ const carHouse=[
+  hbDeepRow('静息心率',na(c.heart,sleepHr+' 次/分'),st(hrStat,'静息心率'),'down','2'),
+  hbDeepRow('夜间最低心率',na(c.heart,d.hrMin+' bpm'),st(hrStat,'夜间最低心率'),'down','8'),
+  hbDeepRow('呼吸频率',na(c.heart,sleepResp+' 次/分'),st(hrStat,'呼吸频率'),'flat','持平'),
+  hbDeepRow('HRV',na(c.heart,sleepHrv+' ms'),st(hrvStat,'HRV'),'up','6 ms')
+ ].join('');
+ const carSpo2=[
+  hbDeepRow('静息血氧',na(c.spo2,d.spo2+'%'),st(sStat,'静息血氧'),'flat','持平'),
+  hbDeepRow('血氧恢复时长',na(c.spo2,'6 分钟'),st(sStat,'血氧恢复时长'),'down','1 分')
+ ].join('');
+ const cards=[];
+ if(c.harness)cards.push(`<section class="hb-card hb-deep"><div class="hb-card-head">${icon('paw')} <b>活力卡</b><small>今日</small></div>${act}</section>`);
+ const carRows=(c.heart?carHouse:'')+(c.spo2?carSpo2:'');
+ if(carRows)cards.push(`<section class="hb-card hb-deep"><div class="hb-card-head">${icon('heart')} <b>${c.heart?'心肺卡':'血氧卡'}</b><small>${c.heart?'睡眠期平均':'今日'}</small></div>${carRows}</section>`);
+ return cards.join('');
+}
+function hbDeepFenceTrain(p){
+ const list=gfFor(p.id),alerts=GF_ALERTS.filter(a=>list.some(g=>g.name===a.fence));
+ const fd=HB_FENCE_DAY[p.id]||HB_FENCE_DAY.lucky;
+ const ss=TRAINING_SESSIONS.filter(x=>x.pet===p.name),s=ss[0]||null,cn=s?(HB_TRAIN_CN[s.id]||null):null;
+ const kpi=(v,l)=>`<span><b>${esc(v)}</b><small>${esc(l)}</small></span>`;
+ const tags=[['一级语音','5 次'],['二级震动','2 次'],['电击','未使用'],['平均返回','38 秒']].map(t=>`<span class="hb-deep-tag"><b>${t[0]}</b>${t[1]}</span>`).join('');
+ const stages=s?s.stages.map(([n,v,w])=>`<div class="hb-deep-stage"><span>${esc(n)}</span><i><em style="width:${w}%"></em></i><b>${v}</b></div>`).join(''):'';
+ return `<section class="hb-card hb-deep">
+  <div class="hb-card-head">${icon('geofence')} <b>电子围栏记录</b><small>PRD 6.1 安全卡</small></div>
+  <div class="hb-dist-kpis">${kpi(fd.opens+' 次','昨日开启次数')}${kpi(fd.dur,'昨日时长')}${kpi(fd.rate+'%','在栏率')}</div>
+  <div class="hb-dist-kpis">${kpi(alerts.length+' 次','被预警次数')}${kpi('320 m','最远离家')}${kpi('3 小时','在外时长')}</div>
+  <p class="hb-deep-note">${esc(fd.summary)}越界事件按防抖规则确认，事件本身即告警（W10）；最远 320 米与在外 3 小时来自 GPS 轨迹，提醒执行分布为一级语音 5 次、二级震动 2 次、未使用电击。</p>
+  <div class="hb-deep-tags">${tags}</div>
+ </section>
+ <section class="hb-card hb-deep">
+  <div class="hb-card-head">${icon('paw')} <b>训练记录</b><small>PRD 5.5</small></div>
+  <div class="hb-dist-kpis">${kpi(s?s.duration:'--','训练时长')}${kpi(s?s.score:'--','训练评分')}${kpi('94%','区域停留率')}</div>
+  <p class="hb-deep-note">区域停留率按 PRD 6.2 户外口径计算（区域内时长 ÷ 户外总时长），与首页整体在栏率区分；平均返回 38 秒，低于 90 秒异常阈值。${s?`最近一次「${esc(s.plan)}」：${esc(s.date)}，边界事件 ${esc(s.metrics[1])} 次、召回 ${esc(s.metrics[2])} 次、响应率 ${esc(s.metrics[3])}。`:'暂无训练记录。'}</p>
+  ${stages?`<div class="hb-deep-stages">${stages}</div>`:''}
+  ${cn?`<p class="hb-deep-note"><b>下一步建议</b> · ${esc(cn.tip)}</p>`:''}
+ </section>`;
+}
+function hbDeepInsight(p,cap){
+ const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky,fd=HB_FENCE_DAY[p.id]||HB_FENCE_DAY.lucky;
+ const score=hbScoreFor(c.combo),act=Math.min(99,Math.round(d.steps/10000*100));
+ const alerts=GF_ALERTS.filter(a=>gfFor(p.id).some(g=>g.name===a.fence)).length;
+ const cause=c.house&&c.harness
+  ? `首页状态总结的睡眠评分 88 与运动指数 ${act} 相互印证：总睡眠 ${d.sleep}、深睡 ${d.deep}%、中断 ${d.cut} 次，步数达成 ${act}%、活动 ${d.active} 分钟，活力与睡眠两维均无下滑。静息心率 ${d.hr} bpm、呼吸率 ${d.resp} 次/分、HRV ${d.hrv} ms 同处个人基线，未见「心率与呼吸同步升高 + 血氧下降」的多指标联动，因此本次不升级为高优先级预警。安全维度因越界 ${alerts} 次按扣分制计入，与生理指标无关；在栏率 ${fd.rate}% 属正常区间。`
+  : c.house
+   ? `首页状态总结的睡眠评分 88 与心肺卡相互印证：总睡眠 ${d.sleep}、深睡 ${d.deep}%、中断 ${d.cut} 次，静息心率 ${d.hr} bpm、呼吸率 ${d.resp} 次/分、HRV ${d.hrv} ms 同处个人基线，未见「心率与呼吸同步升高」的多指标联动，因此本次不升级为高优先级预警。居家维度按在窝与独处时长计入。`
+   : `运动指数 ${act} 与活力卡相互印证：当日步数 ${d.steps.toLocaleString('en-US')} 步、活动 ${d.active} 分钟、估算热量 ${d.kcal.toLocaleString('en-US')} kcal，静息血氧 ${d.spo2}% 处于个人基线，未见「活动骤降 + 血氧下降」的多指标联动。安全维度因越界 ${alerts} 次按扣分制计入，在栏率 ${fd.rate}% 属正常区间，训练响应正常。`;
+ const advice=c.house&&c.harness?[
+  `保持日步数 ${d.steps.toLocaleString('en-US')} 步，下周目标提升到 10,000 步（当前达成 ${act}%）`,
+  `把独处时长从 ${d.alone} 压到 7 小时以内，重点观察下午时段`,
+  '区域越界由 2 次降到 ≤1 次，可把预警线外移 20 米'
+ ]:c.house?[
+  `把独处时长从 ${d.alone} 压到 7 小时以内，重点观察下午时段`,
+  `保持总睡眠 ${d.sleep} 与深睡占比 ${d.deep}%，夜间中断控制在 ≤1 次`,
+  '静息心率与呼吸率维持个人基线，出现连续两天同步升高时再观察'
+ ]:[
+  `保持日步数 ${d.steps.toLocaleString('en-US')} 步，下周目标提升到 10,000 步（当前达成 ${act}%）`,
+  '区域越界由 2 次降到 ≤1 次，可把预警线外移 20 米',
+  `维持静息血氧 ${d.spo2}% 与活动时长 ${d.active} 分钟，训练响应率稳定在 85% 以上`
+ ];
+ const scope=c.house&&c.harness?'PRD 6.3 六维聚合':c.house?'居家与心肺聚合':'活动与安全聚合';
+ return `<section class="hb-card hb-deep hb-deep-insight">
+  <div class="hb-card-head">${icon('ai')} <b>深度分析与总结</b><small>${scope}</small></div>
+  <div class="hb-deep-score"><b>${score}</b><span>/100</span><em>综合评分 · 较昨天 +5（7 日平滑）</em></div>
+  <div class="hb-deep-sub">归因判断</div>
+  <p class="hb-deep-note">${cause}</p>
+  <div class="hb-deep-sub">可执行建议（≤3 条，含目标值）</div>
+  <ul class="hb-deep-advice">${advice.map((t,i)=>`<li><i>${i+1}</i>${esc(t)}</li>`).join('')}</ul>
+  <p class="hb-deep-disc">这是趋势提示，不是诊断。数据为示例，不代表真实检测或医疗判断。</p>
+ </section>`;
+}
+function hbDailySleep(){
+ if(needPet())return needPet();
+ const p=pet(),sleep=hbSleep(p),rest=hbRest(p),c=hbCap(p);
+ if(c.house&&!c.harness)return hbHouseDaily(p);
+ const d=HB_TODAY[p.id]||HB_TODAY.lucky;
+ const fd=HB_FENCE_DAY[p.id]||HB_FENCE_DAY.lucky,fenceOn=gfFor(p.id).length>0;
+ const alerts=GF_ALERTS.filter(a=>gfFor(p.id).some(g=>g.name===a.fence));
+ const trs=TRAINING_SESSIONS.filter(x=>x.pet===p.name),tr=trs[0]||null;
+ const ovRow=(ic,cls,label,val,sub)=>`<div class="hb-ov-row"><span class="hb-ov-ic ${cls}">${icon(ic)}</span><span class="grow"><b>${esc(label)}</b><small>${esc(sub)}</small></span><strong>${esc(val)}</strong></div>`;
+ const ovList=[
+  c.harness?ovRow('paw','q-move','运动',d.steps.toLocaleString('en-US')+' 步',`活动 ${d.active} 分钟 · ${d.kcal.toLocaleString('en-US')} kcal`):'',
+  c.harness?ovRow('heart','q-oxygen','血氧',d.spo2+'%','静息 B 级读数 · 恢复 6 分钟'):'',
+  c.fence?ovRow('geofence','q-fence','电子围栏',fenceOn?fd.rate+'%':'未评估',fenceOn?`昨日开启 ${fd.opens} 次 · 越界 ${alerts.length} 次`:'未接入 GPS，围栏数据未评估'):'',
+  c.train?ovRow('calcheck','q-train','训练记录',tr?tr.score+' 分':'未评估',tr?`${tr.duration} · 响应率 ${tr.metrics[3]}`:'暂无训练记录'):''
+ ].filter(Boolean).join('');
+ const sleepKpis=c.house?`<div class="hb-kpis"><span><b>${sleep}小时42分</b><small>总睡眠时长</small></span><span><b>22:18 – 07:00</b><small>主要休息时段</small></span></div><button class="hb-sub-row" data-go="weekly-report">白天小睡 ${rest}小时28分（2次）${icon('arrow')}</button>`:'';
+ const ovBlock=ovList?`<div class="hb-ov-list"${c.house?'':' style="margin-top:0;padding-top:0;border-top:0"'}>${ovList}</div>`:'';
+ const overview=(sleepKpis||ovList)?`<div class="hb-card"><div class="hb-card-head">${icon(c.house?'bed':'health')} <b>今日健康概览</b></div>${sleepKpis}${ovBlock}</div>`:'';
+ const perfRows=[
+  ['睡眠连续性','优秀','check'],['夜间躁动','较低','zap'],['睡眠规律性','稳定','info']
+ ].map(x=>`<div class="hb-perf"><span class="hb-mini-ic ${x[2]}">${icon(x[2])}</span><span class="grow">${x[0]}</span><b class="hb-pill ok">${x[1]}</b></div>`).join('');
+ const deltaStrip=`<div class="hb-delta-strip">
+  <span><b>+28 分</b><small>睡眠时长</small></span>
+  <span><b>-1 次</b><small>中断次数</small></span>
+  <span><b>-18% ↓</b><small>夜间躁动</small></span>
+ </div>`;
+ const sleepPerf=c.house?hbSection('睡眠表现',`${hbHeroInsightCards(p,c.combo)}${perfRows}
+  <div class="hb-perf-sub">睡眠分布与中断</div>
+  ${deltaStrip}
+  <div class="hb-dist">${hbBars()}</div>
+  <div class="hb-dist-kpis"><span><b>2次</b><small>夜间中断</small></span><span><b>16分</b><small>清醒总时长</small></span><span><b>4时12分</b><small>最长连续睡眠</small></span></div>`):'';
+ const ai=c.house
+  ?`<div class="hb-card hb-ai-card">${icon('ai')}<div><b>AI 分析与建议</b><p>昨晚的睡眠时长较近7日平均增加了28分，夜间躁动更少，睡眠更连续。心率和呼吸也保持在个人正常范围内。</p></div></div>`
+  :`<div class="hb-card hb-ai-card">${icon('ai')}<div><b>AI 分析与建议</b><p>今日步数与活动时长较近7日平均有所提升，静息血氧保持在个人正常范围，围栏与训练响应稳定。</p></div></div>`;
+ return hbHeader('今日健康报告')+`<div class="hb-page">${hbDateNav()}${hbScoreCard(c)}${overview}${sleepPerf}${hbDeepHarness(p,c)}${c.fence?hbDeepFenceTrain(p):''}${hbDeepInsight(p,c)}${ai}</div>`;
+}
+function hbWeekRow(o){
+ const dir=o.dir||'flat';
+ const tone=o.bad?'bad':(o.good?'good':'flat');
+ const delta=o.delta?`<small>较上周 <i class="${tone}">${dir==='up'?'↑ ':(dir==='down'?'↓ ':'')}${esc(o.delta)}</i></small>`:'<small>较上周 <i class="flat">—</i></small>';
+ return `<div class="hb-wrow${o.bad?' bad':''}"><span class="hb-mini-ic ${o.tone}">${icon(o.ic)}</span><span class="hb-wrow-name">${esc(o.name)}</span><span class="hb-wrow-val"><b>${esc(o.val)}${o.unit?`<em>${esc(o.unit)}</em>`:''}</b>${delta}</span>${icon('arrow')}</div>`;
+}
+function hbWeeklyHarness(p,cap){
+ const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky,na=(ok,v)=>ok?esc(v):'未评估';
+ const on=c.steps,heart=c.heart,spo2=c.spo2,bad=p.abnormal;
+ const act=[
+  hbWeekRow({ic:'paw',tone:'paw',name:'日均步数',val:na(on,d.steps.toLocaleString('en-US')+' 步'),dir:'up',delta:on?'+8%':'',good:on}),
+  hbWeekRow({ic:'clock',tone:'moon',name:'日均活动',val:na(on,d.active+' 分钟'),dir:'up',delta:on?'+12%':'',good:on}),
+  hbWeekRow({ic:'pin',tone:'info',name:'GPS 里程',val:na(on,'1.6 km/天'),dir:'flat',delta:on?'持平':'',good:false}),
+  hbWeekRow({ic:'zap',tone:'zap',name:'日均估算热量',val:na(on,d.kcal.toLocaleString('en-US')+' kcal'),dir:'up',delta:on?'+15%':'',good:on})
+ ].join('');
+ const carHouse=[
+  hbWeekRow({ic:'heart',tone:'heart',name:'静息心率',val:na(heart,(bad?'125':'62')+' 次/分'),dir:'down',delta:heart?'-1 次/分':'',good:heart&&!bad,bad:heart&&bad}),
+  hbWeekRow({ic:'heart',tone:'heart',name:'夜间最低心率',val:na(heart,d.hrMin+' bpm'),dir:'down',delta:heart?'-8':'',good:heart&&!bad,bad:heart&&bad}),
+  hbWeekRow({ic:'health',tone:'breath',name:'呼吸频率',val:na(heart,'18 次/分'),dir:'flat',delta:heart?'持平':'',good:false}),
+  hbWeekRow({ic:'health',tone:'breath',name:'HRV',val:na(heart,'70 ms'),dir:'up',delta:heart?'+5 ms':'',good:heart})
+ ].join('');
+ const carSpo2=[
+  hbWeekRow({ic:'health',tone:'info',name:'静息血氧',val:na(spo2,d.spo2+'%'),dir:'flat',delta:spo2?'持平':'',good:false}),
+  hbWeekRow({ic:'clock',tone:'bed',name:'血氧恢复时长',val:na(spo2,'6 分钟'),dir:'down',delta:spo2?'-1 分':'',good:spo2})
+ ].join('');
+ const cards=[];
+ if(c.harness)cards.push(`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('paw')} <b>活力卡</b><small>本周日均</small></div>${act}</section>`);
+ const carRows=(heart?carHouse:'')+(spo2?carSpo2:'');
+ if(carRows)cards.push(`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('heart')} <b>${heart?'心肺卡':'血氧卡'}</b><small>本周平均</small></div>${carRows}</section>`);
+ return cards.join('');
+}
+function hbWeekActCard(actIdx,on){
+ if(!on)return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>运动指数趋势</b><small>未评估</small></div><p class="hb-deep-note">未接入胸背，运动指数未评估。</p></div>`;
+ const labels=HB_DAYS,w=320,h=118,x0=12,x1=w-10,y0=12,y1=h-20,lo=60,hi=100;
+ const vals=[-4,-2,0,3,-2,2,0].map(o=>Math.max(0,Math.min(99,actIdx+o)));
+ const slot=(x1-x0)/vals.length,bw=18;
+ const bars=vals.map((n,i)=>{const bh=Math.max(4,(n-lo)/(hi-lo)*(y1-y0)),x=x0+i*slot+(slot-bw)/2,y=y1-bh;
+  return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="4" fill="${i===vals.length-1?'#3f86ad':'#93c2d7'}"/>`;}).join('');
+ const lx=x0+(vals.length-1)*slot+slot/2,ly=y1-Math.max(4,(vals[vals.length-1]-lo)/(hi-lo)*(y1-y0));
+ const bubble=`<rect x="${(lx-13).toFixed(1)}" y="${(ly-20).toFixed(1)}" width="26" height="14" rx="7" fill="#3f86ad"/><text x="${lx.toFixed(1)}" y="${(ly-10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${vals[vals.length-1]}</text>`;
+ const xs=labels.map((l,i)=>`<text x="${(x0+i*slot+slot/2).toFixed(1)}" y="${h-5}" text-anchor="middle" font-size="7.5" fill="#9aa4b0">${l}</text>`).join('');
+ const avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+ return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>运动指数趋势</b><small>近 7 天 · 平均 ${avg}</small></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="近7天运动指数柱状图">${bars}${bubble}${xs}</svg></div>`;
+}
+function hbKeyRow(o){
+ const tone=o.bad?'bad':(o.good?'good':'flat');
+ const dTxt=!o.delta?'—':(o.dir==='flat'?'持平':(o.dir==='up'?'↑ ':'↓ ')+o.delta);
+ return `<div class="hb-krow${o.bad?' bad':''}"><span class="hb-mini-ic ${o.tone}">${icon(o.ic)}</span><span class="hb-krow-main"><small>${esc(o.name)}</small><b>${esc(o.val)}</b></span><span class="hb-krow-side"><small>较上周</small><em class="${tone}">${esc(dTxt)}</em></span></div>`;
+}
+function hbWeeklyReport(){
+ if(needPet())return needPet();
+ const p=pet(),c=hbCap(p),harness=hbWeeklyHarness(p,c);
+ const d=HB_TODAY[p.id]||HB_TODAY.lucky,on=c.steps,spo2=c.spo2,heart=c.heart,bad=p.abnormal;
+ const actIdx=on?Math.min(99,Math.round(d.steps/10000*100)):0;
+ const keyRows=[
+  c.house?{ic:'moon',tone:'moon',name:'平均睡眠时长',val:'8小时36分钟',delta:'+18分钟',dir:'up',good:true}:null,
+  heart?{ic:'heart',tone:'heart',name:'平均静息心率',val:(bad?'125':'62')+' 次/分',delta:'-1 次/分',dir:'down',good:!bad,bad:bad}:null,
+  heart?{ic:'health',tone:'breath',name:'平均呼吸频率',val:'18 次/分',delta:'持平',dir:'flat'}:null,
+  heart?{ic:'health',tone:'heart',name:'平均 HRV',val:'70 ms',delta:'+5 ms',dir:'up',good:true}:null,
+  c.harness?{ic:'zap',tone:'zap',name:'日均运动量（卡路里）',val:d.kcal.toLocaleString('en-US')+' kcal',delta:'+15%',dir:'up',good:true}:null,
+  spo2?{ic:'health',tone:'info',name:'平均血氧',val:d.spo2+'%',delta:'持平',dir:'flat'}:null
+ ].filter(Boolean).map(hbKeyRow).join('');
+ const keyCard=keyRows?`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('chart')} <b>本周关键指标</b></div>${keyRows}</section>`:'';
+ const heroNote=c.house
+  ?(p.abnormal?`${esc(p.name)} 本周静息心率持续偏高，已列入异常事项；睡眠与活动整体稳定，建议持续观察。`:`${esc(p.name)} 睡眠质量稳定，生命体征均处于个人正常范围，整体健康状态平稳。`)
+  :`${esc(p.name)} 本周活动达标，血氧与围栏表现平稳，训练响应正常。`;
+ const hero=`<div class="hb-card hb-report-hero hb-week-hero">${img(p.photo,'hb-week-pet',p.name)}<div class="hb-week-hero-txt"><div class="hb-ai-chip">${icon('ai')} AI 周报摘要</div><h2>本周整体状态良好</h2><p class="hb-muted">${heroNote}</p></div></div>`;
+ const tileSleep=`<div class="hb-wsum-card"><small>睡觉综合评分</small><b>86<em>/100</em></b><span class="good">较上周 ↑ +3</span></div>`;
+ const tileMove=`<div class="hb-wsum-card"><small>运动综合评分</small><b>${actIdx}<em>/100</em></b><span class="good">较上周 ↑ +4</span></div>`;
+ const tileSleepDur=`<div class="hb-wsum-card"><small>本周平均睡眠时长</small><b class="hb-wsum-dur">8小时36分钟</b><span class="good">较上周 ↑ +18分钟</span></div>`;
+ const houseOnly=c.house&&!c.harness;
+ const tiles=(c.house||c.harness)?`<div class="hb-wsum${c.house?'':' one'}">${c.house?tileSleep:''}${houseOnly?tileSleepDur:''}${c.harness?tileMove:''}</div>`:'';
+ const sleepRows=[
+  hbWeekRow({ic:'moon',tone:'moon',name:'睡眠时长',val:'8小时36分钟',unit:'/天',dir:'up',delta:'+18分钟',good:true}),
+  hbWeekRow({ic:'clock',tone:'bed',name:'睡眠连续性',val:'夜间醒来 3.6 次',unit:'/天',dir:'down',delta:'-1.4 次',good:true}),
+  hbWeekRow({ic:'vibrate',tone:'paw',name:'夜间躁动',val:'低',dir:'down',delta:'-26%',good:true})
+ ].join('');
+ const sleepCard=c.house?`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('moon')} <b>睡眠与作息</b><small>本周平均</small></div>${sleepRows}</section>`:'';
+ const alerts=c.house
+  ?`<div class="hb-card hb-obs"><b>${icon('alert')} 异常事项</b><p><span class="hb-pill warn">轻微</span> 1/17（周五）睡眠评分 79 分，低于周均 7 分；与当日活动量增加相关，1/18 已恢复。</p>${p.abnormal?`<p><span class="hb-pill warn">关注</span> 本周静息心率持续高于犬类常见范围，建议减少剧烈活动并持续观察。</p>`:''}</div>`
+  :`<div class="hb-card hb-obs"><b>${icon('alert')} 异常事项</b><p><span class="hb-pill warn">轻微</span> 1/17（周五）运动指数低于周均，与当日活动量减少相关，1/18 已恢复。</p></div>`;
+ const insight=c.house
+  ?`<div class="hb-card hb-obs hb-winsight"><b>${icon('ai')} AI 健康洞察</b><p><span class="hb-pill ok">${icon('check')}</span> 本周睡眠评分整体上升，睡眠更安稳。</p><p><span class="hb-pill ${p.abnormal?'warn':'ok'}">${icon(p.abnormal?'alert':'check')}</span> ${p.abnormal?'静息心率持续偏高，已列入异常事项，建议减少剧烈活动。':'心率、呼吸与 HRV 均在个人基线范围内。'}</p><p><span class="hb-pill ok">${icon('check')}</span> ${p.abnormal?'建议持续观察，必要时咨询兽医。':'暂无持续性异常变化。'}</p><div class="hb-wadvice"><b>${icon('info')} 本周建议</b><ul><li>继续保持稳定的作息和适量的日间活动。</li><li>有助于维持良好的睡眠质量与整体健康。</li></ul></div></div>`
+  :`<div class="hb-card hb-obs hb-winsight"><b>${icon('ai')} AI 健康洞察</b><p><span class="hb-pill ok">${icon('check')}</span> 本周运动指数整体上升，活动更稳定。</p><p><span class="hb-pill ok">${icon('check')}</span> 血氧、在栏率与训练响应均在个人基线范围内。</p><p><span class="hb-pill ok">${icon('check')}</span> 暂无持续性异常变化。</p><div class="hb-wadvice"><b>${icon('info')} 本周建议</b><ul><li>继续保持稳定的日间活动与训练节奏。</li><li>有助于维持良好的活动量与血氧水平。</li></ul></div></div>`;
+ const nav=hbNav('查看趋势分析',c.house?'睡眠评分趋势 · 生命体征趋势 · 详细数据':'血氧趋势 · 详细数据','trend-analysis','chart');
+ return hbHeader('每周健康报告')+`<div class="hb-page"><div class="hb-week-range">1月14日 – 1月20日 ${icon('arrow')}</div>${hero}${tiles}${c.harness?hbWeekActCard(actIdx,on):''}${c.house?hbWeekTrendCard():''}${keyCard}${sleepCard}${harness}${alerts}${insight}${nav}</div>`;
+}
+function hbReportHistory(){
+ if(needPet())return needPet();
+ const tab=view.hbReportTab||'daily';
+ const seg=`<div class="hb-rh-tabs"><button type="button" class="${tab==='daily'?'active':''}" data-action="hb-report-tab" data-value="daily">每日报告</button><button type="button" class="${tab==='weekly'?'active':''}" data-action="hb-report-tab" data-value="weekly">每周报告</button></div>`;
+ const lvl=n=>n>=86?['优秀','top']:n>=80?['良好','mid']:['偏低','low'];
+ const daily=[['1月20日','周一',HB_SLEEP_VALUES[6],'daily-sleep'],['1月19日','周日',HB_SLEEP_VALUES[5],'daily-sleep'],['1月18日','周六',HB_SLEEP_VALUES[4],'daily-sleep'],['1月17日','周五',HB_SLEEP_VALUES[3],'daily-sleep'],['1月16日','周四',HB_SLEEP_VALUES[2],'daily-sleep'],['1月15日','周三',HB_SLEEP_VALUES[1],'daily-sleep'],['1月14日','周二',HB_SLEEP_VALUES[0],'daily-sleep']];
+ const weekly=[['1月14日 – 1月20日','本周',86,'weekly-report'],['1月7日 – 1月13日','上周',83,'weekly-report'],['12月31日 – 1月6日','更早',81,'weekly-report'],['12月24日 – 12月30日','更早',84,'weekly-report']];
+ const list=tab==='daily'?daily:weekly;
+ const rows=list.map(r=>{const l=lvl(r[2]);return `<button type="button" class="hb-rh-row" data-go="${r[3]}"><span class="hb-rh-date"><b>${r[0]}</b><small>${r[1]}</small></span><span class="hb-rh-score"><b>${r[2]}</b><em>/100</em></span><em class="hb-rh-pill ${l[1]}">${l[0]}</em>${icon('arrow')}</button>`;}).join('');
+ return hbHeader('报告历史',false)+`<div class="hb-page">${seg}<div class="hb-rh-label">${tab==='daily'?'近 7 天':'近 4 周'}</div><div class="hb-card hb-rh-list">${rows}</div><div class="hb-rh-label">更早</div><button type="button" class="hb-card hb-rh-all" data-action="hb-report-all">${icon('calcheck')}<span class="grow">查看全部历史报告</span>${icon('arrow')}</button></div>`;
+}
+function hbLineChart(values,labels,yMin,yMax,title){
+ const w=300,h=140,x0=30,x1=w-8,y0=10,y1=h-24;
+ const px=i=>(x0+i*(x1-x0)/(values.length-1)).toFixed(1);
+ const py=v=>(y1-(v-yMin)/(yMax-yMin)*(y1-y0)).toFixed(1);
+ const pts=values.map((v,i)=>`${px(i)},${py(v)}`).join(' ');
+ const ticks=[0,1,2,3,4].map(i=>{const y=y0+i*(y1-y0)/4,v=yMax-i*(yMax-yMin)/4;return `<path d="M${x0} ${y.toFixed(1)}H${x1}" stroke="#eef1f4"/><text x="${x0-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="8" fill="#98a1ac">${Number.isInteger(v)?v:v.toFixed(1)}</text>`;}).join('');
+ const xlabels=labels.map((l,i)=>`<text x="${px(i)}" y="${h-5}" text-anchor="middle" font-size="7" fill="#98a1ac">${l}</text>`).join('');
+ return `<div class="hb-card hb-chart-card"><div class="hb-card-head"><b>${esc(title)}</b></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">${ticks}<polygon points="${x0},${y1} ${pts} ${x1},${y1}" fill="#fff1e3"/><polyline points="${pts}" fill="none" stroke="#e69035" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${values.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="2.4" fill="#fff" stroke="#e69035" stroke-width="1.5"/>`).join('')}${xlabels}</svg></div>`;
+}
+function hbTrend(){
+ if(needPet())return needPet();
+ const c=hbCap(pet());
+ const vitals=[63,62,61,60,61,62,62],breath=[18,18,17,18,18,19,18],hrv=[70,72,71,68,72,74,72],spo2=[97,97,96,97,98,97,97];
+ const sleepMin=[528,522,516,486,504,528,528];
+ const segs=segments([['trend','趋势分析'],['detail','详细数据'],['history','历史周报']],view.hbTrendTab||'trend','hb-trend-tab');
+ const sleepTable=`<div class="hb-card hb-table"><div class="hb-card-head">${icon('moon')} <b>睡眠数据</b><small>近 7 天</small></div><div class="hb-tr"><span>日期</span><span>睡眠时长</span><span>睡眠评分</span><span>评级</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr"><span>${d}</span><span>${Math.floor(sleepMin[i]/60)}小时${sleepMin[i]%60}分</span><span>${HB_SLEEP_VALUES[i]}</span><span>${HB_SLEEP_VALUES[i]>=86?'优秀':HB_SLEEP_VALUES[i]>=80?'良好':'偏低'}</span></div>`).join('')}</div>`;
+ const otherTable=c.house&&c.spo2
+  ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>健康指标</b><small>睡眠期平均</small></div><div class="hb-tr hb-tr-5"><span>日期</span><span>心率</span><span>呼吸</span><span>HRV</span><span>血氧</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr hb-tr-5"><span>${d}</span><span>${vitals[i]}</span><span>${breath[i]}</span><span>${hrv[i]}</span><span>${spo2[i]}%</span></div>`).join('')}</div>`
+  :c.house
+   ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>健康指标</b><small>睡眠期平均</small></div><div class="hb-tr"><span>日期</span><span>心率</span><span>呼吸</span><span>HRV</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr"><span>${d}</span><span>${vitals[i]}</span><span>${breath[i]}</span><span>${hrv[i]}</span></div>`).join('')}</div>`
+   :c.spo2
+    ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>健康指标</b><small>近 7 天</small></div><div class="hb-tr" style="grid-template-columns:repeat(2,1fr)"><span>日期</span><span>血氧</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr" style="grid-template-columns:repeat(2,1fr)"><span>${d}</span><span>${spo2[i]}%</span></div>`).join('')}</div>`
+    :'';
+ const detail=(c.house?sleepTable:'')+otherTable;
+ const history=`<div class="hb-card"><b>历史周报</b>${['1/7 – 1/13','12/31 – 1/6','12/24 – 12/30'].map(x=>`<div class="hb-list-row">${x}${icon('arrow')}</div>`).join('')}</div>`;
+ const vitalOpts=[c.house?['hr','静息心率']:null,c.house?['br','呼吸频率']:null,c.house?['hrv','HRV']:null,c.spo2?['spo2','血氧']:null].filter(Boolean);
+ let vtab=view.hbVitalTab||'hr';
+ if(!vitalOpts.some(o=>o[0]===vtab))vtab=vitalOpts.length?vitalOpts[0][0]:'hr';
+ const vvals=vtab==='br'?breath:vtab==='hrv'?hrv:vtab==='spo2'?spo2:vitals;
+ const vmin=vtab==='br'?15:vtab==='hrv'?60:vtab==='spo2'?90:50;
+ const vmax=vtab==='br'?22:vtab==='hrv'?80:vtab==='spo2'?100:70;
+ const stab=view.hbSleepTab||'score';
+ const sleepTrend=c.house?`<div class="hb-trend-tabs"><span>${stab==='sleep'?'睡眠时长趋势':'睡眠评分趋势'}</span><b>本周平均：${stab==='sleep'?'8小时36分':'86'}</b></div><div class="hb-trend-pills">${segments([['score','睡眠评分'],['sleep','睡眠时长']],stab,'hb-sleep-tab')}</div>${stab==='sleep'?hbLineChart(sleepMin,HB_DAYS,470,550,''):hbLineChart(HB_SLEEP_VALUES,HB_DAYS,60,100,'')}`:'';
+ const vitalTrend=vitalOpts.length?`<div class="hb-trend-tabs"><span>${c.house?'生命体征趋势（睡眠期平均）':'血氧趋势（近 7 天）'}</span></div><div class="hb-trend-pills">${segments(vitalOpts,vtab,'hb-vital-tab')}</div>${hbLineChart(vvals,HB_DAYS,vmin,vmax,'')}`:'';
+ const advice=c.house
+  ?`<p>${icon('check')} 继续保持规律的作息与适度活动。</p><p>${icon('check')} 周中活动量增加后睡眠略受影响，可尝试在高强度活动后安排更充足的休息。</p>`
+  :`<p>${icon('check')} 继续保持规律的日间活动与训练节奏。</p><p>${icon('check')} 周中活动量增加后血氧略有波动，可安排更平缓的活动节奏。</p>`;
+ const body=(view.hbTrendTab||'trend')==='detail'?detail:(view.hbTrendTab==='history'?history:`${sleepTrend}${vitalTrend}<div class="hb-card hb-advice"><b>${icon('info')} 建议</b>${advice}</div><div class="hb-export">${action('download-report','导出 PDF','secondary')}${navButton('vets','分享给兽医','secondary')}</div>`);
+ return hbHeader('每周健康报告')+`<div class="hb-page">${segs}${body}</div>`;
+}
 function health(){
  if(needPet())return needPet();
- const p=pet(),m=metrics(),keys=hdRows(p).map(x=>x.k),has=k=>keys.includes(k),cap=hdCaps(p),gene=healthGenetic(p);
- const head=`<div class="health-pet">${img(p.photo,'',p.name)}<div class="grow"><select aria-label="Current pet on Health" data-change="select-pet">${petOptions().map(([v,t])=>`<option value="${esc(v)}" ${v===p.id?'selected':''}>${esc(t)}</option>`).join('')}</select><small class="muted">${esc(p.breed)} · ${esc(p.weight)} kg</small></div>${ib('clock','Health records','data-go="records"')}</div>`;
- const links=`${navButton('report','View Professional Health Report','primary')}${navButton('health-data',icon('chart')+' View 7-day health data','secondary')}`;
- const tail=`${navButton('records','Health & vaccine records','secondary')}${navButton('vets','Consult a vet','secondary')}`;
- if(!keys.length)return head+links+rangeSelect()+gene+empty('No device health data yet',cap.genetic?'Genetic test results are shown above. Link a Smart Harness or Smart House to start collecting activity, sleep and vital signs.':'Add a Smart Harness or Smart House to start collecting health data.','devices','Add device')+tail;
- const grid=['steps','activity','heart','sleep'].filter(has).map(k=>{const w=k==='heart'&&p.abnormal;return navButton('metric?kind='+k,`<span class="label">${metricInfo[k][0]}</span><b>${typeof m[k]==='number'&&!Number.isInteger(m[k])?m[k].toFixed(1):m[k].toLocaleString()} <small>${metricInfo[k][1]}</small></b><span class="badge${w?' warn':''}">${w?'High':'Normal'}</span>`,'metric'+(w?' warn':''));}).join('');
- const vital=has('temp')||has('breath')||has('hrv')?heading('Vital signs')+`<div class="card">${['temp','breath','hrv'].filter(has).map(k=>`<button class="list-row" data-go="metric?kind=${k}"><span class="grow">${metricInfo[k][0]}</span><b>${m[k]} <small>${metricInfo[k][1]}</small></b>${icon('arrow')}</button>`).join('')}</div>`:'';
- const stepsCard=has('steps')?`<div class="card"><div class="row between"><h4>Daily steps</h4>${navButton('metric?kind=steps','View details')}</div>${chart('steps')}</div>`:'';
- const sleepCard=has('sleep')?`<div class="card"><div class="row between"><h4>Sleep</h4><span class="badge">Good</span></div>${chart('sleep')}</div>`:'';
- return head+links+rangeSelect()+`<div class="row between"><h3 class="serif">${view.range==='week'?'This week’s overview':'Today’s situation'}</h3><span class="muted">${view.range==='date'?esc(view.date):'Today'}</span></div><div class="metric-grid">${grid}</div>`+vital+stepsCard+sleepCard+gene+`${action('health-check',icon('health')+' Start health check','primary')}${view.healthProgress?`<div class="progress"><span style="width:${view.healthProgress}%"></span></div><p class="muted">${view.healthProgress===100?'Check complete · all metrics updated':'Checking… '+view.healthProgress+'%'}</p>`:''}${state.healthChecks[p.id]?`<p class="muted">Last check: ${esc(state.healthChecks[p.id])}</p>`:''}`+tail;
+ return hbHealthHome();
 }
 function ai(){
  if(needPet())return needPet();
@@ -536,7 +1459,7 @@ function deviceBind(){
  const next=w.step<3?action('bind-next',w.step===1?'Next: Pet profile':'Next: Photos','primary'):action('bind-next','Finish setup','primary');
  return `${bindStepTabs()}${body}<p class="form-error" id="pet-wiz-error" role="alert" ${w.error?'':'hidden'}>${esc(w.error||'')}</p><div class="pw-actions">${back}${next}</div>`;
 }
-function petDetail(){const p=state.pets.find(p=>p.id===param('id'))||pet();if(!p)return needPet();return `<div class="center">${img(p.photo,'avatar lg',p.name)}<h2 class="serif">${esc(p.name)}</h2><p class="muted">${esc(p.type)} · ${esc(p.breed)} · ${esc(p.sex)}</p></div>${p.abnormal?anomalyBanner(p):''}<div class="card"><div class="list-row"><span class="grow">Date of birth</span>${esc(p.birth)}</div><div class="list-row"><span class="grow">Weight</span>${p.weight} kg</div></div>${navButton('pet-edit?id='+p.id,'Edit pet profile','secondary')}${row('Health analysis','health','health')}${row('Health & vaccine records','records','clock')}${row('Genetic Test','genetic','dna')}${row('Vaccination records','vaccines','syringe')}${row('Feeding plan','feeding','food')}${heading('Linked devices','device-add','Add device')}${state.devices.filter(d=>d.pet===p.id||(!d.pet&&d.type==='camera')).map(deviceCard).join('')||'<p class="muted">No devices linked yet.</p>'}${action('delete-pet',icon('trash')+' Delete pet','danger',`data-id="${p.id}"`)}`;}
+function petDetail(){const p=state.pets.find(p=>p.id===param('id'))||pet();if(!p)return needPet();return `<div class="center">${img(p.photo,'avatar lg',p.name)}<h2 class="serif">${esc(p.name)}</h2><p class="muted">${esc(p.type)} · ${esc(p.breed)} · ${esc(p.sex)}</p></div>${p.abnormal?anomalyBanner(p):''}<div class="card"><div class="list-row"><span class="grow">Date of birth</span>${esc(p.birth)}</div><div class="list-row"><span class="grow">Weight</span>${p.weight} kg</div></div>${navButton('pet-edit?id='+p.id,'Edit pet profile','secondary')}${row('Health analysis','health','health')}${row('Events','events','clock')}${row('Genetic Test','genetic','dna')}${row('Feeding plan','feeding','food')}${heading('Linked devices','device-add','Add device')}${state.devices.filter(d=>d.pet===p.id||(!d.pet&&d.type==='camera')).map(deviceCard).join('')||'<p class="muted">No devices linked yet.</p>'}${action('delete-pet',icon('trash')+' Delete pet','danger',`data-id="${p.id}"`)}`;}
 function devices(){const ds=state.devices.filter(d=>view.deviceFilter==='all'||d.type===view.deviceFilter);return `${segments([['all','All Devices'],['harness','Harness'],['house','House']],view.deviceFilter,'device-filter')}${ds.map(deviceCard).join('')||empty('No devices yet','Add a device to try the pairing flow.')}${navButton('device-add',icon('plus')+' Add device','primary')}`;}
 function deviceAdd(){return `${form('device',selectField('Device type','type',Object.entries(types).map(([k,v])=>[k,v[0]]),'harness')+field('Device name','name','','text','required maxlength="40" placeholder="e.g. Smart Harness"')+field('Device serial','serial','MB-'+String(Date.now()).slice(-6),'text','required maxlength="50"')+selectField('Linked pet','pet',petOptions(true),pet()?.id||''),'Finish pairing')}`;}
 function deviceDetail(){const d=state.devices.find(d=>d.id===param('id'));if(!d)return empty('Device not found','It may have been unpaired.','devices','Back to devices');return `<div class="center">${img(devImg(d.type),'avatar lg',d.name)}<h3 class="serif">${esc(d.name)}</h3><span class="badge ${d.online?'':'offline'}">${d.online?'● Online':'● Offline'}</span></div><div class="card"><div class="list-row"><span class="grow">Device serial</span><small>${esc(d.serial)}</small></div><div class="list-row"><span class="grow">Battery</span>${d.battery}%</div>${d.type==='harness'?`<div class="list-row"><span class="grow">Shock module</span>${d.shockEnabled?'Enabled':'Not enabled'}</div>`:''}<label class="list-row"><span class="grow">Online status</span><input class="toggle" type="checkbox" data-change="device-online" data-id="${d.id}" ${d.online?'checked':''} aria-label="Device online status"></label></div>${selectField('Linked pet','pet',petOptions(true),d.pet,`data-change="device-pet" data-id="${d.id}"`)}${d.type==='harness'?row('Geofence','fence','fence')+row('Location history','trajectory','pin'):''}${row('View health data','health','health')}${row('Firmware update','firmware?id='+d.id,'refresh')}${action('unbind-device','Unpair','danger',`data-id="${d.id}"`)}`;}
@@ -723,25 +1646,46 @@ function gfOpen(id){
  // 编辑页按最多 4 个矩形编辑；旧圆形/四点围栏载入时换算成单个矩形
  const firstFencePet=()=>{const cur=pet();if(cur&&hasFenceDev(cur.id))return cur.id;const ok=(state.pets||[]).find(x=>hasFenceDev(x.id));return ok?ok.id:(cur?cur.id:(state.pets[0]||{}).id);};
  view.fePet=g?g.pet:firstFencePet();
- view.fePlanMode='choose';
- const rawWarn=(g&&g.warn)||{on:true};
- const rawKind=(g&&g.kind==='training')?'training':'regular';
- const rawPlans=(g&&Array.isArray(g.plans))?JSON.parse(JSON.stringify(g.plans)):[];
+  const rawWarn=(g&&g.warn)||{on:true};
  const rects=gfRects(g||{}),p1=q=>Object.assign({x:Number(q.x.toFixed(1)),y:Number(q.y.toFixed(1))});
  view.feRectSel=0;
- view.fenceDraft=g?{id:g.id,name:g.name,kind:rawKind,plans:rawPlans,shape:'quad',center:Object.assign({x:50,y:52},g.center||{}),rects:rects.map(r=>r.map(p1)),points:gfRectsToPoints(rects).map(p1),radius:Number(g.radius)||150,enabled:!!g.enabled,warn:gfWarn(rawWarn),levels:gfLevels(g.levels,rawWarn)}
-  :{id:'',name:'',kind:'regular',plans:[],shape:'quad',center:{x:50,y:52},radius:150,rects:[gfNormRect([{x:30,y:32},{x:70,y:32},{x:70,y:72},{x:30,y:72}])],points:[{x:30,y:32},{x:70,y:32},{x:70,y:72},{x:30,y:72}],enabled:true,warn:gfWarn(rawWarn),levels:gfLevels(null,rawWarn)};
+ view.fenceDraft=g?{id:g.id,name:g.name,shape:'quad',center:Object.assign({x:50,y:52},g.center||{}),rects:rects.map(r=>r.map(p1)),points:gfRectsToPoints(rects).map(p1),radius:Number(g.radius)||150,enabled:!!g.enabled,warn:gfWarn(rawWarn),levels:gfLevels(g.levels,rawWarn)}
+   :{id:'',name:'',shape:'quad',center:{x:50,y:52},radius:150,rects:[gfNormRect([{x:30,y:32},{x:70,y:32},{x:70,y:72},{x:30,y:72}])],points:[{x:30,y:32},{x:70,y:32},{x:70,y:72},{x:30,y:72}],enabled:true,warn:gfWarn(rawWarn),levels:gfLevels(null,rawWarn)};
+}
+function tpOpen(id){
+ const pl=id?(state.trainingPlans||[]).find(x=>x.id===id):null;
+ const firstFencePet=()=>{const cur=pet();if(cur&&hasFenceDev(cur.id))return cur.id;const ok=(state.pets||[]).find(x=>hasFenceDev(x.id));return ok?ok.id:(cur?cur.id:(state.pets[0]||{}).id);};
+ view.fePet=pl?pl.pet:firstFencePet();
+ const rawWarn=(pl&&pl.warn)||{on:true};
+ const rects=pl&&Array.isArray(pl.rects)&&pl.rects.length?pl.rects:[gfNormRect([{x:30,y:32},{x:70,y:32},{x:70,y:72},{x:30,y:72}])];
+ const p1=q=>Object.assign({x:Number(q.x.toFixed(1)),y:Number(q.y.toFixed(1))});
+ view.feRectSel=0;
+ view.fenceDraft={id:'',tpId:pl?pl.id:'',name:pl?(pl.areaName||pl.name||''):'',shape:'quad',center:pl&&pl.center?Object.assign({},pl.center):{x:50,y:52},rects:rects.map(r=>r.map(p1)),points:gfRectsToPoints(rects).map(p1),radius:150,enabled:true,warn:gfWarn(rawWarn),levels:gfLevels(pl?pl.levels:null,rawWarn)};
+ view.tpRepeat=pl?(pl.repeat||'weekly'):'weekly';
+ view.tpCustomDates=pl&&Array.isArray(pl.customDates)?pl.customDates.slice():[];
+}
+function tpCustomDatesHtml(){
+ const ds=view.tpCustomDates||[];
+ return ds.length?ds.map(d=>`<button type="button" class="tp-cdate-chip" data-action="tp-date-del" data-value="${esc(d)}">${esc(feDateShort(d))}${icon('close')}</button>`).join(''):'<span class="tp-cdate-empty">No dates picked</span>';
+}
+function tpCustomRender(f){
+ if(!f)return;
+ const sd=(f.querySelector('[name="start"]')||{}).value||'',ed=(f.querySelector('[name="end"]')||{}).value||'';
+ const inp=f.querySelector('[name="tpDate"]');if(inp){inp.min=sd;inp.max=ed;}
+ const box=f.querySelector('.tp-cdate-list');if(box)box.innerHTML=tpCustomDatesHtml();
+}
+function tpCustomBlock(start,end){
+ return `<div class="field tp-cdates"><span>Training dates</span>
+  <div class="tp-cdate-add"><input type="date" name="tpDate" min="${esc(start)}" max="${esc(end)}" aria-label="Add a training date"><button type="button" class="tp-cdate-btn" data-action="tp-date-add">Add</button></div>
+  <div class="tp-cdate-list">${tpCustomDatesHtml()}</div></div>`;
 }
 function gfCard(g,hide,inUseId){
  const inUse=!!inUseId&&g.id===inUseId;
- const train=g.kind==='training',plans=train&&Array.isArray(g.plans)?g.plans:[];
- const nx=train&&plans.length?fePlanNext(plans[0]):null,expired=!!(nx&&nx.expired),endAhead=train&&plans.length&&new Date(String(plans[0].end)+'T23:59:59')>new Date();
- const sub=train?(plans.length?(expired?(endAhead?'No upcoming session':'Plan ended '+feDateShort(plans[0].end)):feNextText(nx,plans[0])):'No plan set'):`${Array.isArray(g.rects)?(g.rects.length>1?g.rects.length+' rectangles':'Rectangle'):(g.shape==='quad'?'Hand-drawn':'Circle')} · ${gfAreaText(Array.isArray(g.rects)?gfUnionArea(gfRects(g)):gfArea(gfPoints(g)))}`;
+ const sub=`${Array.isArray(g.rects)?(g.rects.length>1?g.rects.length+' rectangles':'Rectangle'):(g.shape==='quad'?'Hand-drawn':'Circle')} · ${gfAreaText(Array.isArray(g.rects)?gfUnionArea(gfRects(g)):gfArea(gfPoints(g)))}`;
  return `<div class="gf-item" data-search="${esc(String(g.name||'').toLowerCase())}"${hide?' hidden':''}>
- <div class="gf-card${inUse?' inuse':''}${train?' train':''}">
+ <div class="gf-card${inUse?' inuse':''}">
   <button class="gf-main" data-go="fence-edit?id=${esc(g.id)}"${inUse?' aria-current="true"':''}>
-   <span class="gf-kindb${train?' train':''}">${train?'Training':'Regular'}</span>
-   <span class="gf-body"><span class="gf-name"><span class="gf-nm">${esc(g.name)}</span>${expired?'<span class="gf-kind exp">Expired</span>':''}${inUse?'<span class="gf-inuse"><i></i>In use</span>':''}</span><span class="gf-sub">${sub}</span></span>
+    <span class="gf-body"><span class="gf-name"><span class="gf-nm">${esc(g.name)}</span>${inUse?'<span class="gf-inuse"><i></i>In use</span>':''}</span><span class="gf-sub">${sub}</span></span>
   </button>
   <label class="gf-sw" title="${g.enabled?'Turn alerts off':'Turn alerts on'}"><input class="toggle" type="checkbox" data-change="gf-toggle" data-id="${esc(g.id)}"${g.enabled?' checked':''} aria-label="Turn alerts ${g.enabled?'off':'on'} for ${esc(g.name)}"></label>
  </div>
@@ -783,7 +1727,6 @@ function fences(){
  // 正在使用：同一时刻最多 1 个，取第一个已启用且已同步到设备的围栏
  const inUseG=list.find(g=>g.enabled&&g.sync==='active')||null,inUseId=inUseG?inUseG.id:'';
  const enabledList=list.filter(g=>g.enabled),enabled=enabledList.length,failed=list.filter(g=>g.sync==='failed').length;
- const countTrain=list.filter(g=>g.kind==='training').length,countReg=list.length-countTrain;
  const showAll=!!view.fenceAll,extra=Math.max(0,list.length-GF_LIST_MAX),folded=extra>0&&!showAll;
  const search=showAll&&extra>0?`<label class="gf-search">${icon('search')}<input type="search" data-input="gf-search" placeholder="Search fences" aria-label="Search fences"></label>`:'';
  const more=extra>0?`<button class="gf-more" data-action="fence-more" data-value="${showAll?'less':'more'}">${showAll?'Show less':`Show ${extra} more ${extra>1?'fences':'fence'}`}</button>`:'';
@@ -793,8 +1736,7 @@ function fences(){
   <div class="gf-stats">
    ${inUseG?`<button class="gf-stat hot" data-go="fence" aria-label="Open the fence in use"><b>1</b><small>${icon('device')}In use</small></button>`
      :`<div class="gf-stat"><b>0</b><small>${icon('device')}In use</small></div>`}
-   <div class="gf-stat"><b>${countReg}</b><small>Regular</small></div>
-   <div class="gf-stat"><b>${countTrain}</b><small>Training</small></div>
+   <div class="gf-stat"><b>${enabled}</b><small>Active</small></div>
    <div class="gf-stat"><b>${list.length}</b><small>Total</small></div>
   </div>
  </div>
@@ -988,15 +1930,12 @@ function fence(){
  const fzAlerts=FZ_ALERTS.filter(a=>a.pet===p.id).slice(0,3);
  const lowPower=d.battery<20;
  const eff=main?gfEffLevel(main,pos):null;
- const train=!!main&&main.kind==='training',tPlans=train&&Array.isArray(main.plans)?main.plans:[];
- const trainBar=train?`<div class="fz-train-bar">${icon('clock')}<span class="grow"><b>Training fence</b><small>${tPlans.length?fePlanText(tPlans[0])+' · '+fePlanDate(tPlans[0]):'No plan set'}</small></span><span class="fz-train-pill">Training</span></div>`:'';
  const lvlTag=eff?`<span class="fz-lv lv${eff.level}">${eff.level?`L${eff.level} · ${eff.actions.map(a=>GF_ACT_LABEL[a]).join(' + ')}`:'L0 · Inside'}${eff.adj>0?' ↑':eff.adj<0?' ↓':''}</span>`:'';
  return `${head}
- ${trainBar}
  ${d.online&&!lowPower?'':`<div class="fz-banner">${icon('alert')}<span>${!d.online?'Device offline. Showing the last known position.':`Battery ${d.battery}% — charge before using correction tools.`}</span></div>`}
  <div class="fz-live-bar" id="fz-find" ${view.fenceFind?'':'hidden'}>${icon('paw')}<span id="fz-find-txt">${view.fenceFind?`Finding ${esc(p.name)}… ${view.fenceFind.left}s · ringing + vibrating`:''}</span></div>
  <div class="fz-live-bar listen" id="fz-listen" ${view.fenceListen?'':'hidden'}>${icon('mic')}<span id="fz-listen-txt">${view.fenceListen?`Recording on device… ${view.fenceListen.left}s left`:''}</span></div>
- <div class="map fz-map${train?' train':''}" id="fz-map"><div class="fz-world" id="fz-world" style="transform:scale(${view.fzZoom||1});transform-origin:${view.fzOx||50}% ${view.fzOy||50}%;--z:${view.fzZoom||1}"><span class="river"></span>
+ <div class="map fz-map" id="fz-map"><div class="fz-world" id="fz-world" style="transform:scale(${view.fzZoom||1});transform-origin:${view.fzOx||50}% ${view.fzOy||50}%;--z:${view.fzZoom||1}"><span class="river"></span>
   <div class="fz-canvas">
    <svg class="fz-svg" viewBox="0 0 100 100" aria-hidden="true">${main?fzZoneSvg(main,true):''}</svg>
    <span class="fz-pin${view.fenceFind?' finding':''}${main&&main.enabled&&!inside?' out':''}" style="left:${pos.x}%;top:${pos.y}%"><span class="fz-ava-pin">${img(p.photo,'',p.name)}</span>${fzActTag(tracking?fzWalk.mode:0,pos.x>70)}</span>
@@ -1005,13 +1944,13 @@ function fence(){
  </div></div>
  <div class="fz-meta"><span id="fz-meta-txt">${main?`${eff&&eff.edge?eff.edge+' m outside · ':''}${main.enabled?(inside?'Inside zone':'<b class="fz-out">Outside zone</b>'):'Fence off'}`:'No fence set'}</span>${lvlTag}</div>
  ${main?`<div class="fz-away${view.fenceAwayDemo?' on':''}"><span class="grow">${icon('paw')}<span><b>Away mode</b><small id="fz-away-txt">${esc(fzAwayRemain(main))}</small></span></span><label class="fz-away-sw" title="Demo: owner taking pet out"><input type="checkbox" data-input="fz-away-demo" ${view.fenceAwayDemo?'checked':''} aria-label="Demo away mode"><span class="fe-sw"></span></label></div>`:''}
- <div class="fz-card${train?' train':''}">
+ <div class="fz-card">
   <div class="fz-row">
    <span class="grow"><b>Fence alerts</b><small>${main?`${esc(main.name)} · ${main.enabled?'On':'Off'}`:'Set up your first fence'}</small></span>
    <input class="toggle" type="checkbox" data-input="fence-master" ${main&&main.enabled?'checked':''} ${main?'':'disabled'} aria-label="Fence alerts">
   </div>
  </div>
- <div class="fz-acts${train?' train':''}">
+ <div class="fz-acts">
   ${fzBtn('find','Find pet','pin',d.online)}
   ${fzBtn('listen','Listen','mic',d.online)}
   ${fzBtn('talk','Talk','volume',d.online)}
@@ -1283,6 +2222,7 @@ function fencePetPick(cur){
 const FE_DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const FE_DAYS1=['S','M','T','W','T','F','S'];
 function feDayISO(off){const d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function feISOOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function feDateShort(v){
  if(!v)return '—';
  const a=String(v).split('-');if(a.length<3)return '—';
@@ -1318,10 +2258,10 @@ function fePlanNext(pl){
   const cur=new Date(base.getTime()+i*864e5);
   if(cur>end)break;
   if(cur<start)continue;
-  let hit=rep==='daily';
+  let hit=rep==='daily'?(Math.round((cur-start)/864e5)%ev===0):false;
   if(rep==='once')hit=cur.getTime()===start.getTime();
   else if(rep==='weekly')hit=(pl.days||[]).includes(cur.getDay());
-  else if(rep==='custom'){const diff=Math.round((cur-start)/864e5);hit=diff>=0&&diff%ev===0;}
+  else if(rep==='custom')hit=(pl.customDates||[]).includes(feISOOf(cur));
   if(!hit)continue;
   const s=new Date(cur);s.setHours(fh,fm,0,0);
   const e=new Date(cur);e.setHours(th,tm,0,0);
@@ -1335,28 +2275,6 @@ function feNextText(nx,pl){
  return 'Next: '+d+' '+(pl.from||'08:00')+'–'+(pl.to||'08:30');
 }
 function fePlanDate(pl){return feDateShort(pl&&pl.start)+' – '+feDateShort(pl&&pl.end);}
-function feTrainBlock(dr){
- if(!Array.isArray(dr.plans))dr.plans=[];
- if(!dr.plans.length)dr.plans.push(fePlanNew());
- const pl=dr.plans[0],rep=pl.repeat||'weekly';
- const repTxt={daily:'Daily',weekly:'Weekly',custom:'Custom',once:'No repeat'}[rep]||'Weekly';
- const nx=fePlanNext(pl);
- const open=!!view.feRepeatOpen;
- const row=(k,inner)=>`<div class="fe-plan-row"><span class="fe-plan-k">${k}</span>${inner}</div>`;
- const val=(type,f,val,label,w)=>`<label class="fe-plan-v ${w}"><input type="${type}" value="${esc(val||'')}" data-input="fe-plan-${type}" data-i="0" data-f="${f}" aria-label="${label}"><span class="fe-plan-chev" data-action="fe-plan-pick" aria-hidden="true">${icon('arrow')}</span></label>`;
- return `<div class="fe-train">
-  <div class="fe-plan">
-   ${row('Start date',val('date','start',pl.start,'Start date','w-date'))}
-   ${row('End date',val('date','end',pl.end,'End date','w-date'))}
-   ${row('Starts',val('time','from',pl.from,'Start time','w-time'))}
-   ${row('Ends',val('time','to',pl.to,'End time','w-time'))}
-   <div class="fe-plan-row fe-rep-wrap${open?' open':''}"><span class="fe-plan-k">Repeat</span><button type="button" class="fe-rep-trigger" data-action="fe-repeat-toggle" aria-haspopup="listbox" aria-expanded="${open}">${repTxt}<span class="fe-rep-chev">${icon('arrow')}</span></button>${open?`<div class="fe-rep-menu" role="listbox" aria-label="Repeat">${[['daily','Daily'],['weekly','Weekly'],['custom','Custom'],['once','No repeat']].map(([k,l])=>`<button type="button" class="fe-rep-opt${rep===k?' sel':''}" data-action="fe-repeat" data-i="0" data-value="${k}" role="option" aria-selected="${rep===k}">${l}${rep===k?icon('check'):''}</button>`).join('')}</div>`:''}</div>
-   ${rep==='weekly'?`<div class="fe-plan-row fe-days-row"><span class="fe-plan-k">On days</span><span class="fe-days">${FE_DAYS1.map((l,d)=>`<button class="fe-day${(pl.days||[]).includes(d)?' on':''}" data-action="fe-plan-day" data-i="0" data-d="${d}" aria-pressed="${(pl.days||[]).includes(d)}" aria-label="${FE_DAYS[d]}">${l}</button>`).join('')}</span></div>`:''}
-   ${rep==='custom'?`<div class="fe-plan-row"><span class="fe-plan-k">Repeat every</span><span class="fe-plan-v"><span class="fe-num"><input type="number" min="1" max="30" value="${Number(pl.every)||2}" data-input="fe-plan-every" data-i="0" aria-label="Repeat every N days"> days</span></span></div>`:''}
-   ${feNextText(nx,pl)?`<div class="fe-plan-next">${feNextText(nx,pl)}</div>`:(nx&&nx.expired&&new Date(String(pl.end)+'T23:59:59')>new Date()?`<div class="fe-plan-next none">No upcoming session</div>`:'')}
-  </div>
- </div>`;
-}
 function fenceEdit(){
  if(needPet())return needPet();
  const p=state.pets.find(x=>x.id===view.fePet)||pet();
@@ -1395,12 +2313,7 @@ function fenceEdit(){
   <button class="fe-rect-add" data-action="fe-rect-add"${rects.length>=GF_RECT_MAX?' disabled':''}>+ Add rectangle</button>
  </div>
  <p class="gf-legend">Drag corners to resize, drag inside to move, tap to select. Rectangles must overlap to save.</p>
- <div class="fe-kind" role="group" aria-label="Fence type">
-  ${[['regular','Regular','pin'],['training','Training','clock']].map(([k,l,ic])=>`<button class="fe-kind-btn${(dr.kind||'regular')===k?' sel':''}" data-action="fe-kind" data-value="${k}" aria-pressed="${(dr.kind||'regular')===k}">${icon(ic)}${l}</button>`).join('')}
-  <button class="fe-help" data-action="fe-help" aria-label="Compare regular and training mode">${icon('help')}</button>
- </div>
- <label class="field">Fence name<input id="fe-name" maxlength="24" value="${esc(dr.name||'')}" placeholder="e.g. Home zone"></label>
- ${dr.kind==='training'?feTrainBlock(dr):''}
+  <label class="field">Fence name<input id="fe-name" maxlength="24" value="${esc(dr.name||'')}" placeholder="e.g. Home zone"></label>
  <div class="gf-row"><span class="grow"><b>Warning</b><small>Choose a reaction for each level</small></span><input class="toggle" type="checkbox" id="fe-warn" data-input="fe-warn" ${w.on?'checked':''} aria-label="Enable warnings"></div>
  ${w.on?`<div class="fe-warn">
   <div class="fe-planpick"><select data-input="fe-plan-select" aria-label="Select a warning plan"><option value="">Select a warning plan</option>${(state.warningPresets||[]).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select><span class="fe-plan-or">or</span><button class="fe-plan-new" data-action="fe-plan-new">Add a new plan</button></div>
@@ -1437,22 +2350,20 @@ function fenceEdit(){
 }
 const GF_HISTORY=[
  {id:'h1',pet:'lucky',fence:'Home zone',kind:'regular',day:'Today',from:'08:00',to:'08:32',dur:'32 min',where:'Elm Street',out:'84 m outside',alerts:[{t:'08:14',l:2,a:'Vibrate · L2'},{t:'08:23',l:1,a:'Push · L1'}],sum:'Left the zone twice near Elm Street and settled right after the vibrate. Short, low-risk session.'},
- {id:'h2',pet:'lucky',fence:'Backyard training',kind:'training',day:'Yesterday',from:'18:10',to:'19:05',dur:'55 min',where:'MoonBack Park',out:'Inside zone',alerts:[],score:88,sum:'Stayed inside the whole session with no alerts. Score 88 — steady recall, two slow responses.'},
  {id:'h3',pet:'lucky',fence:'Cabin gate',kind:'regular',day:'Nov 28',from:'07:40',to:'08:05',dur:'25 min',where:'Oak Ave',out:'120 m outside',alerts:[{t:'07:44',l:1,a:'Push · L1'},{t:'07:49',l:2,a:'Vibrate · L2'},{t:'07:53',l:3,a:'Vibrate + Voice · L3'},{t:'07:58',l:3,a:'Vibrate + Voice · L3'}],sum:'Wandered 120 m out on Oak Ave for most of the session; voice plus vibrate brought it back twice. Worth checking the north gate.'},
  {id:'h4',pet:'milo',fence:'Dog park',kind:'regular',day:'Today',from:'09:15',to:'09:40',dur:'25 min',where:'Riverside',out:'36 m outside',alerts:[{t:'09:28',l:1,a:'Push · L1'}],sum:'One short step outside Riverside, back in under a minute on the first push.'},
- {id:'h5',pet:'milo',fence:'Puppy recall drill',kind:'training',day:'Nov 9',from:'17:00',to:'17:30',dur:'30 min',where:'Back yard',out:'Inside zone',alerts:[],score:72,sum:'Inside the whole time with no alerts. Score 72 — recall slowed in the last five minutes.'}
 ];
 function histById(id){return GF_HISTORY.find(r=>r.id===id)||null;}
 function histLevel(r){return r.alerts.reduce((m,a)=>Math.max(m,Number(a.l)||0),0);}
 function histCard(r){
- const train=r.kind==='training',lv=histLevel(r);
+ const lv=histLevel(r);
  const alertTxt=r.alerts.length?`${r.alerts.length} · highest L${lv}`:'None';
  return `<article class="hi-card">
-  <div class="hi-top"><span class="gf-kindb${train?' train':''}">${train?'Training':'Regular'}</span><b class="hi-name">${esc(r.fence)}</b></div>
+  <div class="hi-top"><b class="hi-name">${esc(r.fence)}</b></div>
   <p class="hi-when">${esc(r.day)} · ${esc(r.from)}–${esc(r.to)} · ${esc(r.dur)}</p>
   <button class="hi-row" data-go="trajectory"><span>Location</span><b>${esc(r.where)} · ${esc(r.out)}</b>${icon('arrow')}</button>
   <button class="hi-row" data-action="hist-alerts" data-id="${esc(r.id)}"><span>Alerts</span><b class="${lv>=3?'hi-lv3':''}">${alertTxt}</b>${icon('arrow')}</button>
-  <button class="hi-row" data-action="hist-report" data-id="${esc(r.id)}"><span>Report</span><b>${train?'Training report':'Usage report'}</b>${icon('arrow')}</button>
+  <button class="hi-row" data-action="hist-report" data-id="${esc(r.id)}"><span>Report</span><b>Usage report</b>${icon('arrow')}</button>
  </article>`;
 }
 function history(){
@@ -1865,15 +2776,69 @@ const TRAINING_SESSIONS=[
   summary:'The session was paused early when the owner left the training area. Milo responded to vibration but not consistently to the first voice cue. Resume with a shorter, fully supervised session.',
   tips:['Make sure the owner stays in the training area','Start with a 12 min session','Confirm the training state before resuming']}
 ];
+function tpPlanSessions(pl){
+ const total=Math.max(1,Number(pl.totalCount)||12);
+ const petName=(state.pets.find(x=>x.id===pl.pet)||{}).name||'—';
+ const zone=pl.areaName||'Training area';
+ const pname=pl.name||'Training plan';
+ const a=pl.start?new Date(String(pl.start)+'T00:00:00'):new Date();
+ const b=pl.end?new Date(String(pl.end)+'T00:00:00'):new Date(a.getTime()+30*864e5);
+ const span=Math.max(0,Math.round((b-a)/864e5));
+ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const fromT=pl.from||'08:00',toT=pl.to||'08:30';
+ const fm=feMin(fromT),tm=feMin(toT),win=(fm!==null&&tm!==null&&tm>fm)?tm-fm:30;
+ const rows=[];
+ for(let i=0;i<total;i++){
+  const day=total>1?new Date(a.getTime()+Math.round(i*span/(total-1))*864e5):new Date(a.getTime());
+  const date=MON[day.getMonth()]+' '+day.getDate()+', '+day.getFullYear();
+  const score=Math.max(60,Math.min(99,Math.round(74+(total>1?i*16/(total-1):8)+((i*7+3)%5)-2)));
+  const dur=Math.max(6,Math.min(win,win-(i%4)));
+  const time=fromT+' – '+feAddMin(fromT,dur);
+  const reason=i%6===5?'Time limit reached':'Completed normally';
+  const grade=score>=85?'Great progress':score>=70?'Good, keep practising':'Needs more practice';
+  const events=2+(i*5%4),recalls=1+(i*3%3),rate=Math.max(45,Math.min(98,Math.round(score*0.9+(i%5)*2-2)));
+  const stages=[['L1 · Voice',Math.round(events*2),Math.min(100,60+(i%4)*10)],['L2 · Vibration',Math.max(1,events-1),Math.min(100,35+(i%5)*8)],['L3 · Intervention',0,0],['Recall',recalls,Math.min(100,40+(i%4)*12)]];
+  const timeline=[[fromT,'Session started',zone+' · GNSS good'],[feAddMin(fromT,Math.round(dur*0.25)),'L1 voice','Approaching the boundary'],[feAddMin(fromT,Math.round(dur*0.55)),'L2 vibration','Continued toward the edge'],[feAddMin(fromT,Math.round(dur*0.8)),'Recall','Returned to the safe area'],[feAddMin(fromT,dur),reason,reason==='Completed normally'?'No shock used':'Session closed automatically']];
+  const summary=`Session ${i+1} of ${total} for ${pname}: ${petName} scored ${score}/100 with ${events} boundary events and a ${rate}% response rate. ${reason==='Completed normally'?'The session finished inside the planned window.':'The session closed automatically.'}`;
+  const tips=[score>=85?'Keep the current session length and area.':'Keep sessions short and reward every successful recall.',reason==='Completed normally'?'Repeat the same area once before increasing difficulty.':'Start the next session a few minutes earlier to finish inside the window.','Review the warning levels before the next session.'];
+  rows.push({id:pl.id+'-s'+(i+1),pet:petName,date,time,plan:pname,zone,duration:dur+' min',score,grade,reason,shock:false,metrics:[dur+' min',String(events),String(recalls),rate+'%'],stages,timeline,summary,tips});
+ }
+ return rows;
+}
+function tpFindPlanSession(sid){
+ const m=/^(.+)-s(\d+)$/.exec(String(sid||''));if(!m)return null;
+ const pl=(state.trainingPlans||[]).find(x=>x.id===m[1]);if(!pl)return null;
+ return tpPlanSessions(pl).find(s=>s.id===sid)||null;
+}
+function tpCard(pl){
+ const nx=fePlanNext(pl),expired=!!(nx&&nx.expired),paused=!!pl.paused;
+ const total=Number(pl.totalCount)||0,done=expired?total:(Number(pl.doneCount)||0);
+ const petName=(state.pets.find(x=>x.id===pl.pet)||{}).name||'';
+ const dateRange=fePlanDate(pl);
+ const next=expired?(new Date(String(pl.end)+'T23:59:59')>new Date()?'No upcoming session':'Plan ended '+feDateShort(pl.end)):feNextText(nx,pl);
+ const copyBtn=`<button class="tp-copy-ic" data-action="tp-copy" data-id="${esc(pl.id)}" aria-label="Copy plan" title="Copy plan">${icon('copy')}</button>`;
+ return `<div class="tp-card${expired?' expired':''}${paused?' paused':''}">
+  <div class="tp-top"><span class="tp-ic">${icon('clock')}</span><span class="grow"><span class="tp-title-row"><b>${esc(pl.name||'Training plan')}</b>${copyBtn}</span><small class="tp-meta">${esc(petName)} · ${esc(dateRange)}</small><small class="tp-count">${done} / ${total} sessions</small></span>${expired?'':`<button class="tp-edit-ic" data-go="training-plan?id=${esc(pl.id)}" aria-label="Edit plan" title="Edit plan">${icon('edit')}</button>`}</div>
+  <div class="tp-acts">${expired?navButton('training-plan-report?id='+esc(pl.id),'Report','tp-report'):`${action('tp-pause',paused?'Resume':'Pause','tp-pause',`data-id="${esc(pl.id)}"`)}${action('tp-delete','Delete','tp-del',`data-id="${esc(pl.id)}"`)}`}</div>
+  <div class="tp-next">${paused?'<span class="tp-badge">Paused</span>':expired?'<span class="tp-badge">Ended</span>':`<span class="tp-badge on">${next||'Scheduled'}</span>`}</div>
+ </div>`;
+}
+function trRing(score){
+ const sc=Number(score)||0,cls=sc>=85?'good':sc>=70?'ok':'low';
+ const R=17,C=2*Math.PI*R,dash=(C*sc/100).toFixed(1);
+ return `<span class="tr-item-score ${cls}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${R}" class="tr-ring-bg"/><circle cx="20" cy="20" r="${R}" class="tr-ring-fg ${cls}" stroke-dasharray="${dash} ${C.toFixed(1)}" transform="rotate(-90 20 20)"/></svg><b>${sc}</b></span>`;
+}
 function training(){
  const list=TRAINING_SESSIONS,best=Math.max(...list.map(s=>s.score));
- return `<div class="tr-hero"><p class="eyebrow">MOONBACK · TRAINING</p><h2 class="serif">Training records</h2><p class="muted">A report is created automatically after every session.</p><div class="tr-hero-stats"><div><small>Sessions</small><b>${list.length}</b></div><div><small>This week</small><b>3</b></div><div><small>Best score</small><b>${best}</b></div></div></div>
+ const plans=(state.trainingPlans||[]).slice();
+ return `<div class="tr-hero"><div class="tr-hero-stats"><div><small>Sessions</small><b>${list.length}</b></div><div><small>This week</small><b>3</b></div><div><small>Best score</small><b>${best}</b></div></div></div>
+ ${plans.length?plans.map(tpCard).join(''):empty('No training plans yet','Add a plan to schedule a training window.','training-plan','Add plan')}
  <h4 class="tr-sec">Recent sessions</h4>
- ${list.map(s=>`<button class="tr-item" data-go="training-report?id=${s.id}"><span class="tr-item-score ${s.score>=85?'good':s.score>=70?'ok':'low'}">${s.score}</span><span class="grow"><b>${esc(s.plan)}</b><small>${esc(s.pet)} · ${esc(s.date)} · ${esc(s.duration)}</small><small>${esc(s.reason)}</small></span>${icon('arrow')}</button>`).join('')}
+ ${list.map(s=>`<button class="tr-item" data-go="training-report?id=${s.id}">${trRing(s.score)}<span class="grow"><b>${esc(s.plan)}</b><small>${esc(s.pet)} · ${esc(s.date)} · ${esc(s.duration)}</small><small>${esc(s.reason)}</small></span>${icon('arrow')}</button>`).join('')}
  <p class="tr-note">Reports are read-only and include device-confirmed feedback only.</p>`;
 }
 function trainingReport(){
- const s=TRAINING_SESSIONS.find(x=>x.id===param('id'))||TRAINING_SESSIONS[0];
+ const s=TRAINING_SESSIONS.find(x=>x.id===param('id'))||tpFindPlanSession(param('id'))||TRAINING_SESSIONS[0];
  const R=54,C=2*Math.PI*R,dash=(C*s.score/100).toFixed(1);
  const cls=s.score>=85?'good':s.score>=70?'ok':'low';
  return `<div class="tr-rep">
@@ -1890,26 +2855,150 @@ function trainingReport(){
   <div class="tr-actions"><button class="secondary" data-action="training-share">${icon('share')} Share</button><button class="primary" data-action="training-save">${icon('bookmark')} Save</button></div>
  </div>`;
 }
-const renderers={home,health,ai,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,'health-data':healthData,records,'record-edit':recordEdit,training,'training-report':trainingReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,'membership-upgrade':membershipUpgrade,'membership-downgrade':membershipDowngrade,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,vaccines,'vaccine-add':vaccineAdd,'device-bind':deviceBind};
+function trainingPlanReport(){
+ const plans=state.trainingPlans||[];
+ const pl=plans.find(x=>x.id===param('id'))||plans[0];
+ if(!pl)return empty('No plan report yet','Completed training plans will show a full report here.','training','Back to training');
+ const nx=fePlanNext(pl),ended=!!(nx&&nx.expired);
+ const petName=(state.pets.find(x=>x.id===pl.pet)||{}).name||'—';
+ const total=Number(pl.totalCount)||0,done=ended?total:(Number(pl.doneCount)||0);
+ const pct=total?Math.min(100,Math.round((ended?total:done)/total*100)):0;
+ const cls=pct>=85?'good':pct>=70?'ok':'low';
+ const R=54,C=2*Math.PI*R,dash=(C*pct/100).toFixed(1);
+ const sessions=ended?tpPlanSessions(pl):TRAINING_SESSIONS.filter(s=>s.pet===petName);
+ const avg=sessions.length?Math.round(sessions.reduce((m,s)=>m+Number(s.score),0)/sessions.length):null;
+ const best=sessions.length?Math.max(...sessions.map(s=>Number(s.score))):null;
+ const rs=gfRects(pl),area=rs.length?gfAreaText(gfUnionArea(rs)):'—';
+ const w=gfWarn(pl.warn),lv=gfLevels(pl.levels,pl.warn),lvOn=lv.filter(x=>x.enabled).length;
+ const grade=pct>=85?'Plan completed':pct>=70?'Mostly completed':'Ended early';
+ const summary=`${petName} completed ${done} of ${total} planned sessions (${pct}%) from ${fePlanDate(pl)}. `+(sessions.length?`${sessions.length} session report${sessions.length>1?'s':''} recorded, average score ${avg}${best!==null?`, best ${best}`:''}.`:'No session reports recorded yet.');
+ const tips=[pct<100?`Complete the remaining ${Math.max(0,total-done)} planned sessions, or copy this plan to start again.`:'All planned sessions are done — copy this plan to run another cycle.',avg!==null&&avg<80?'Keep the window short and reward every successful recall.':'Keep the current duration and area for the next plan.','Review warning levels before the next plan starts.'];
+ const srow=(s)=>`<button class="tr-item" data-go="training-report?id=${esc(s.id)}">${trRing(s.score)}<span class="grow"><b>${esc(s.plan)}</b><small>${esc(s.date)} · ${esc(s.duration)}</small></span>${icon('arrow')}</button>`;
+ const prow=(k,v)=>`<div class="tpr-row"><span>${k}</span><b>${v}</b></div>`;
+ return `<div class="tr-rep">
+  <div class="tr-head"><p class="eyebrow">MOONBACK · TRAINING PLAN REPORT</p><h2 class="serif">${esc(pl.name||'Training plan')}</h2><p class="muted">${esc(petName)} · ${esc(fePlanText(pl))}<br>${esc(fePlanDate(pl))}</p><span class="tr-badge">${icon('check')} ${ended?'Plan ended':'Plan report'}</span></div>
+  <div class="tr-card tr-score-card">
+   <div class="tr-ring"><svg viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="${R}" class="tr-ring-bg"/><circle cx="65" cy="65" r="${R}" class="tr-ring-fg ${cls}" stroke-dasharray="${dash} ${C.toFixed(1)}" transform="rotate(-90 65 65)"/></svg><span class="tr-ring-num"><b>${pct}</b><small>% done</small></span></div>
+   <div class="tr-score-txt"><span class="tr-grade ${cls}">${grade}</span><p class="muted">${done} / ${total} sessions completed</p><p class="muted">${sessions.length} session report${sessions.length===1?'':'s'}${avg!==null?` · Avg ${avg}`:''}</p></div>
+  </div>
+  <div class="tr-metrics"><div><small>Sessions done</small><b>${done} / ${total}</b></div><div><small>Completion</small><b>${pct}%</b></div><div><small>Session reports</small><b>${sessions.length}</b></div><div><small>Average score</small><b>${avg!==null?avg:'—'}</b></div></div>
+  <div class="tr-card"><h4>${icon('clock')} Plan setup</h4><div class="tpr-list">${prow('Pet',esc(petName))}${prow('Date range',esc(fePlanDate(pl)))}${prow('Schedule',esc(fePlanText(pl)))}${prow('Training area',esc(area)+' · '+rs.length+' rectangle'+(rs.length===1?'':'s'))}${prow('Warning',w.on?`On · ${lvOn} active levels`:'Off')}</div></div>
+  ${sessions.length?`<div class="tr-card"><h4>${icon('file')} Session reports</h4>${sessions.map(srow).join('')}</div>`:''}
+  <div class="tr-card tr-summary"><h4>${icon('paw')} AI plan summary</h4><p>${esc(summary)}</p><h4>Next steps</h4><ul>${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <p class="tr-note">Read-only plan report for demonstration.</p>
+  <div class="tr-actions"><button class="secondary" data-action="training-share">${icon('share')} Share</button><button class="primary" data-action="training-save">${icon('bookmark')} Save</button></div>
+ </div>`;
+}
+function trainingPlanEdit(){
+ const id=param('id'),pl=(state.trainingPlans||[]).find(x=>x.id===id)||{};
+ const dr=gfDraft();if(!dr)return '';
+ const p=state.pets.find(x=>x.id===view.fePet)||pet();
+ if(!p)return needPet();
+ const rects=gfRects(dr);
+ const sel=Math.max(0,Math.min(rects.length-1,Number(view.feRectSel)||0));
+ const bb=gfBoundsOfRects(rects),ctr={x:(bb.x1+bb.x2)/2,y:(bb.y1+bb.y2)/2};
+ const w=gfWarn(dr.warn),place=fePlace(view.fePlace),lvls=gfLevels(dr.levels,dr.warn),chk=gfCheckRects(rects);
+ const rep=view.tpRepeat||pl.repeat||'weekly';
+ const pets=(state.pets||[]).filter(x=>(state.devices||[]).some(d=>d.type==='harness'&&d.pet===x.id));
+ const mapBlock=fencePetPick(p.id)+`
+ <div class="tp-sec-label">Training area</div>
+ <div class="map gf-map" id="fe-map">
+  <div class="fe-search${view.feSearchOpen?' open':''}">
+   <button class="fe-search-toggle" data-action="fe-search-toggle" aria-label="${view.feSearchOpen?'Close search':'Search location'}">${icon(view.feSearchOpen?'close':'search')}</button>
+   <div class="fe-search-body"><input id="fe-place-name" type="search" value="${esc(place.name)}" placeholder="Search location" autocomplete="off" data-input="fe-place-search" aria-label="Search location"><div class="fe-search-list" id="fe-place-list" hidden></div></div>
+  </div>
+  <div class="gf-world" id="fe-world" data-place="${esc(place.name)}" style="transform:scale(${view.feZoom??1});transform-origin:${view.feOx??50}% ${view.feOy??50}%;--z:${view.feZoom??1};--gf-inv:${(1/(view.feZoom??1)).toFixed(4)};--river-left:${place.river}%;--river-rot:${place.rot}deg;--map-tint:${place.tint}">
+   <span class="river"></span>
+   <div class="gf-canvas" id="fe-canvas" role="group" aria-label="Training area map">
+    <svg class="gf-svg" viewBox="0 0 100 100" aria-hidden="true"><g id="fe-rects">${rects.map((r,i)=>`<polygon class="gf-fill${i===sel?' sel':''}" data-fe-rect="${i}" points="${gfPts(r)}"/>`).join('')}</g></svg>
+    <span class="gf-area-badge" id="fe-area" style="left:${ctr.x}%;top:${ctr.y}%">${gfAreaText(gfUnionArea(rects))}</span>
+    ${rects.map((r,i)=>`<span class="fe-rect-no${i===sel?' sel':''}" data-fe-no="${i}" style="left:${gfRectBounds(r).x1+4}%;top:${gfRectBounds(r).y1+3}%">${i+1}</span>`).join('')}
+    ${rects[sel].map((q,i)=>`<span class="gf-handle" data-gf-handle="${i}" data-gf-rect="${sel}" style="left:${q.x}%;top:${q.y}%" role="slider" aria-label="Rectangle ${sel+1} corner ${i+1}"></span>`).join('')}
+   </div>
+  </div>
+ </div>
+ <div class="fe-rect-bar"><span class="fe-rect-count"><b id="fe-rect-n">${rects.length}</b> / ${GF_RECT_MAX} rectangles</span><span class="grow"></span>
+  ${rects.length>1?`<button class="fe-rect-x" data-action="fe-rect-remove">Remove</button>`:''}
+  <button class="fe-rect-add" data-action="fe-rect-add"${rects.length>=GF_RECT_MAX?' disabled':''}>+ Add rectangle</button></div>
+ ${field('Plan name','name',pl.name||'','text','required maxlength="24" placeholder="e.g. Boundary training"')}
+ <div class="gf-row"><span class="grow"><b>Warning</b><small>Choose a reaction for each level</small></span><input class="toggle" type="checkbox" id="fe-warn" data-input="fe-warn" ${w.on?'checked':''} aria-label="Enable warnings"></div>
+ ${w.on?`<div class="fe-warn">
+  <div class="fe-planpick"><select data-input="fe-plan-select" aria-label="Select a warning plan"><option value="">Select a warning plan</option>${(state.warningPresets||[]).map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select><span class="fe-plan-or">or</span><button class="fe-plan-new" data-action="fe-plan-new">Add a new plan</button></div>
+  ${view.fePlanMode==='choose'?`<p class="gf-msg">Select a saved plan or add a new one to set up warning levels.</p>`:`<div class="fe-levels">
+  ${lvls.map((lv,i)=>{
+   const range=i===0?'At the fence line':`${lvls[i-1].dist}–${lv.dist} m out`;
+   const num=(lbl,val,min,max,input,unit)=>`<span class="fe-num">${lbl} <input type="number" min="${min}" max="${max}" step="${unit==='ms'?100:1}" value="${val}" data-input="${input}" data-lv="${i}" aria-label="Level ${i+1} ${lbl}"> ${unit}</span>`;
+   const row=(k,label,ico,body)=>{const on=lv.actions.indexOf(k)>=0,lock=k==='shock'&&!state.shockEnabled;return `<div class="fe-arow${on?' on':''}${lock?' lock':''}"><label class="fe-amain"><input type="checkbox" data-input="fe-lvl-act" data-lv="${i}" data-act="${k}" ${on?'checked':''} ${lock?'disabled':''} ${lock?'title':'aria-label'}="${lock?'Set up Shock on the live view first':`Level ${i+1} ${label}`}"><span class="fe-box">${icon('check')}</span>${icon(ico)}<span>${label}</span></label>${on?`<div class="fe-aparams">${body}</div>`:''}</div>`;};
+   const vb=lv.params.vibrate,sh=lv.params.shock;
+   return `<div class="fe-lvl lv${i+1}${lv.enabled?'':' off'}"><div class="fe-lvl-head"><span class="fe-lvl-badge">L${i+1}</span><span class="grow"><input class="fe-lvl-name" type="text" maxlength="24" value="${esc(lv.name)}" data-input="fe-lvl-name" data-lv="${i}" aria-label="Level ${i+1} name"><small>${esc(range)}</small></span><span class="fe-lvl-range"><input type="number" min="3" max="2000" step="1" value="${lv.dist}" data-input="fe-lvl-dist" data-lv="${i}" aria-label="Level ${i+1} distance in metres"> m</span><label class="fe-lvl-sw${i<2?' fixed':''}" ${i<2?'title="Always on"':''}><input type="checkbox" data-input="fe-lvl-enabled" data-lv="${i}" ${lv.enabled?'checked':''} ${i<2?'disabled':''} aria-label="Level ${i+1} enabled"><span class="fe-sw"></span></label></div>
+    ${lv.enabled?`<div class="fe-alist">
+     ${row('push','Push','bell','<p class="gf-msg">App notification only — no device action.</p>')}
+     ${row('vibrate','Vibrate','vibrate',num('Away by more than',vb.dist,5,200,'fe-vib-dist','m')+num('Repeat every',vb.every,1,60,'fe-vib-every','min')+`<div class="fe-pat"><span>Pattern</span>${[['short','Short'],['long','Long'],['double','Double']].map(([k,l])=>`<button class="fe-pat-btn${vb.pattern===k?' sel':''}" data-action="fe-vib-pattern" data-lv="${i}" data-value="${k}">${l}</button>`).join('')}</div>`+num('Repeat',vb.repeat,1,5,'fe-vib-repeat','times'))}
+     ${row('voice','Voice','volume',gfVoiceRow(lv.params.voice,'lvl'+i))}
+     ${row('shock','Shock','zap',num('Away by more than',sh.dist,5,200,'fe-shock-dist','m')+num('Repeat every',sh.every,1,60,'fe-shock-every','min')+`<span class="fe-num">Level <select data-input="fe-shock-level" data-lv="${i}" aria-label="Level ${i+1} shock intensity">${[1,2,3].map(n=>`<option value="${n}" ${sh.level===n?'selected':''}>${n} · ${['Mild','Medium','Strong'][n-1]}</option>`).join('')}</select></span>`+num('Duration',sh.duration,100,sh.level===3?1000:3000,'fe-shock-duration','ms')+(state.shockEnabled?'':'<p class="gf-msg warn">! Set up Shock on the live view first.</p>'))}
+    </div>`:''}</div>`;
+  }).join('')}
+  <p class="gf-msg">Shock is never applied automatically — it always needs your confirmation.</p>
+  ${gfPresetBar()}
+  </div>`}
+ </div>`:''}
+ <p class="gf-msg${chk.ok?(chk.warn?' warn':''):' err'}">${chk.ok?(chk.warn?'! '+chk.warn:''):'× '+chk.msg}</p>`;
+ const dtStart=pl.start||feDayISO(0),dtEnd=pl.end||feDayISO(30);
+ const body=mapBlock
+  +`<div class="tp-sec-label">Schedule</div>`
+  +`<div class="field tp-range"><span>Training Date</span><div class="tp-range-in"><input name="start" type="date" value="${esc(dtStart)}" required data-change="tp-range-date" aria-label="Start date"><em>~</em><input name="end" type="date" value="${esc(dtEnd)}" required data-change="tp-range-date" aria-label="End date"></div></div>`
+  +`<div class="field tp-range"><span>Training time</span><div class="tp-range-in"><input name="from" type="time" value="${esc(pl.from||'08:00')}" required aria-label="Start time"><em>~</em><input name="to" type="time" value="${esc(pl.to||'08:30')}" required aria-label="End time"></div></div>`
+  +selectField('Repeat','repeat',[['daily','Daily'],['weekly','Weekly'],['custom','Custom'],['once','No repeat']],rep,'data-change="tp-repeat"')
+  +`<div class="tp-rep" data-rep="weekly"${rep==='weekly'?'':' hidden'}><div class="tp-days-row"><span>On days</span><div class="tp-days">${FE_DAYS1.map((l,d)=>`<label class="tp-day"><input type="checkbox" name="day" value="${d}" ${((pl.days||[1,3,5]).includes(d))?'checked':''}><span>${l}</span></label>`).join('')}</div></div></div>`
+  +`<div class="tp-rep" data-rep="daily"${rep==='daily'?'':' hidden'}>${field('Repeat every (days)','every',Number(pl.every)||2,'number','min="1" max="30"')}</div>`
+  +`<div class="tp-rep" data-rep="custom"${rep==='custom'?'':' hidden'}>${tpCustomBlock(dtStart,dtEnd)}</div>`;
+ return form('training-plan',body,id?'Save plan':'Add plan',`data-id="${esc(id)}"`)
+  +(id?action('tp-delete','Delete plan','text-btn tp-del',`data-id="${esc(id)}"`):'');
+}
+function trainingHistory(){
+ const all=TRAINING_SESSIONS.slice();
+ const filter=view.thPet||'',p=state.pets.find(x=>x.id===filter);
+ const list=p?all.filter(s=>s.pet===p.name):all;
+ const total=all.length,best=Math.max(...all.map(s=>s.score));
+ const avg=Math.round(all.reduce((m,s)=>m+Number(s.score),0)/all.length);
+ const ended=(state.trainingPlans||[]).filter(pl=>{const nx=fePlanNext(pl);return !!(nx&&nx.expired);});
+ const plans=p?ended.filter(pl=>pl.pet===p.id):ended;
+ const chips=`<div class="pets"><button class="pet-chip ${!filter?'active':''}" data-action="th-filter" data-id="" aria-label="All pets"><span class="pet-symbol">${icon('paw')}</span><span>All</span></button>${state.pets.map(x=>`<button class="pet-chip ${filter===x.id?'active':''}" data-action="th-filter" data-id="${esc(x.id)}" aria-label="Filter by ${esc(x.name)}"><span class="pet-avatar">${img(x.photo,'',x.name)}</span><span>${esc(x.name)}</span></button>`).join('')}</div>`;
+ const planRows=plans.map(pl=>{
+  const pn=(state.pets.find(x=>x.id===pl.pet)||{}).name||'',tot=Number(pl.totalCount)||0,done=tot,pct=tot?100:0;
+  return `<button class="tr-item" data-go="training-plan-report?id=${esc(pl.id)}">${trRing(pct)}<span class="grow"><b>${esc(pl.name||'Training plan')}</b><small>${esc(pn)} · ${esc(fePlanDate(pl))}</small><small>${done} / ${tot} sessions · Plan report</small></span>${icon('arrow')}</button>`;
+ }).join('');
+ return `<div class="th-hero"><p class="eyebrow">MOONBACK · TRAINING</p><h2 class="serif">Training history</h2><p class="muted">Every session report, newest first.</p><div class="th-stats"><div><small>Sessions</small><b>${total}</b></div><div><small>Average</small><b>${avg}</b></div><div><small>Best</small><b>${best}</b></div></div></div>
+ ${chips}
+ <h4 class="tr-sec">Plan reports <span class="th-n">${plans.length}</span></h4>
+ ${planRows||`<p class="tr-note">No completed plan reports yet.</p>`}
+ <h4 class="tr-sec">${p?esc(p.name)+' · ':''}All sessions <span class="th-n">${list.length}</span></h4>
+ ${list.length?list.map(s=>`<button class="tr-item" data-go="training-report?id=${esc(s.id)}">${trRing(s.score)}<span class="grow"><b>${esc(s.plan)}</b><small>${esc(s.pet)} · ${esc(s.date)} · ${esc(s.duration)}</small><small>${esc(s.reason)}</small></span>${icon('arrow')}</button>`).join(''):empty('No sessions yet','Training reports appear here after each session.','training','Back to training')}
+ <p class="tr-note">Reports are read-only and include device-confirmed feedback only.</p>`;
+}
+const renderers={home,events:eventsPage,'event-detail':eventDetail,'event-edit':eventEdit,health,ai,'daily-sleep':hbDailySleep,'weekly-report':hbWeeklyReport,'trend-analysis':hbTrend,'report-history':hbReportHistory,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,'health-data':healthData,training,'training-plan':trainingPlanEdit,'training-history':trainingHistory,'training-report':trainingReport,'training-plan-report':trainingPlanReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,'membership-upgrade':membershipUpgrade,'membership-downgrade':membershipDowngrade,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,'device-bind':deviceBind};
 function render(keepScroll=false){
  const pos=$('#app-content').scrollTop,doc=docMap[current.page],group=doc.dataset.group;
  $('#top-tabs').innerHTML=modules.map(([r,t,i])=>`<button class="tab ${r===group?'active':''}" role="tab" aria-selected="${r===group}" data-go="${r}">${icon(i)}${t}</button>`).join('');
  $('#bottom-nav').innerHTML=modules.filter(m=>!['login','monitor'].includes(m[0])).map(([r,t,i])=>`<button data-go="${r}" class="${r===group?'active':''}" aria-label="App navigation ${t}" aria-current="${r===group?'page':'false'}">${icon(i)}<span>${({home:'Home',health:'Health',ai:'AI Butler',discover:'Discover',profile:'Profile'})[r]}</span></button>`).join('');
- const noNav=group==='login'||['post','publish','share','device-bind','genetic','genetic-new','genetic-report','fence','fences','fence-edit','training-report','membership','membership-upgrade','membership-downgrade'].includes(current.page);
+ const noNav=group==='login'||['post','publish','share','device-bind','genetic','genetic-new','genetic-report','fence','fences','fence-edit','training-plan','training-history','training-report','training-plan-report','membership','membership-upgrade','membership-downgrade','event-detail','event-edit'].includes(current.page);
  $('#bottom-nav').hidden=noNav;
  $('#bottom-nav').style.display=noNav?'none':'flex';
  const main=['home','health','ai','discover','profile','login'].includes(current.page);
  let header=(main||current.page==='share')?'':ib('back','Back','data-action="back"');
- header+=current.page==='home'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}${ib('plus','Add device','data-action="add-device-menu"')}`:(current.page==='login'?'':`<h2>${esc(current.page==='pet-edit'&&param('id')?'Edit Pet':(current.page==='fence'&&fzName()?fzName():(current.page==='membership'&&view.memberTab==='data'?'Data service':(titles[current.page]||doc.dataset.en||doc.querySelector('h2').textContent))))}</h2>`);
+ header+=current.page==='home'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}${ib('plus','Add device','data-action="add-device-menu"')}`:(current.page==='health'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}`:(current.page==='login'?'':`<h2>${esc(current.page==='pet-edit'&&param('id')?'Edit Pet':(current.page==='fence'&&fzName()?fzName():(current.page==='membership'&&view.memberTab==='data'?'Data service':(titles[current.page]||doc.dataset.en||doc.querySelector('h2').textContent))))}</h2>`));
+ if(['daily-sleep','weekly-report','trend-analysis','report-history'].includes(current.page))header='';
  if(current.page==='feedback')header=`<span class="spacer"></span>${ib('close','Close','data-action="back"')}`;
  if(current.page==='share')header+=ib('close','Close','data-action="share-close"');
- if(current.page==='health')header+=ib('clock','Health records','data-go="records"');
  if(current.page==='discover')header+=ib('plus','New post','data-go="publish"')+ib('comment','Messages','data-go="messages"');
  if(current.page==='profile')header+=ib('crown','Membership','data-go="membership"')+ib('settings','Settings','data-go="settings"');
  if(current.page==='genetic')header+=ib('plus','Add Genetic Test','data-go="genetic-new"');
+ if(current.page==='events')header+=ib('plus','Add event','data-go="event-edit"');
+ if(current.page==='training')header+=ib('plus','Add training plan','data-go="training-plan"')+ib('clock','History','data-go="training-history"');
+ if(current.page==='event-edit')header=ib('back','Back','data-action="back"')+`<h2>${param('id')?'Edit event':'New event'}</h2>`;
  if(current.page==='fence')header+=(fzName()?ib('power','Turn fence off','data-action="fence-off"'):'')+ib('settings','Manage fences','data-go="fences"');
  if(current.page==='fences')header+=ib('plus','New fence','data-go="fence-edit"');
- if(current.page==='fence-edit'){const feId=param('id'),tr=(gfDraft()||{}).kind==='training';header=`${ib('back','Back','data-action="back"')}<h2 class="${tr?'fe-h-train':''}">${tr?(feId?'Edit training fence':'New training fence'):(feId?'Edit fence':'New fence')}</h2>${feId?ib('trash','Delete fence',`data-action="fence-delete" data-id="${esc(feId)}"`):''}`;}
+ if(current.page==='fence-edit'){const feId=param('id');header=`${ib('back','Back','data-action="back"')}<h2>${feId?'Edit fence':'New fence'}</h2>${feId?ib('trash','Delete fence',`data-action="fence-delete" data-id="${esc(feId)}"`):''}`;}
  $('#app-header').innerHTML=header;
  $('#app-content').classList.toggle('ds-page',current.page==='discover');
  $('#app-content').classList.toggle('has-composer',current.page==='post');
@@ -1933,6 +3022,7 @@ function render(keepScroll=false){
  document.title='MoonBack · '+doc.querySelector('h2').textContent;
  startDiscoverSlides();
  if(current.page==='fence')fzWalkStart();else fzWalkStop();
+ if(current.page==='health')hbSyncDocCombo();
 }
 function readRoute(){
  avClose();clearInterval(operationTimer);transStopLive();fzStopTimer();view.feRepeatOpen=false;view.fenceFind=null;view.fenceListen=null;if(view.fenceShockUntil&&Date.now()>=view.fenceShockUntil)view.fenceShockUntil=0;clearInterval(discoverSlidesTimer);clearInterval(bindDoneTimer);bindDoneTimer=null;view.recording=false;if(view.firmwareStage==='updating'){view.firmwareStage='available';view.firmwareProgress=0;}if(view.healthProgress<100)view.healthProgress=0;
@@ -1944,8 +3034,9 @@ function readRoute(){
  if(page==='login'&&old!==page)view.lgStep='buttons';
  if(page==='genetic-new'&&old!==page){view.gtStep='scan';view.gtKit='';view.gtPet=param('id')||'';}
  if(page==='pet-edit'&&old!==page){newWiz(param('id')||'');}
+ if(page==='event-edit'&&old!==page){view.evDraft=evDraftInit(state.events.find(e=>e.id===param('id'))||null);}
 if(page==='device-bind'&&old!==page){newBind();}
- if(page==='fence-edit'){const want=param('id')||'';if(old!==page||!view.fenceDraft||(view.fenceDraft.id||'')!==want){if(old!==page){view.feZoom=1;view.feOx=50;view.feOy=50;view.fePlace='park';view.feSearchOpen=false;}gfOpen(want);}}
+ if(page==='fence-edit'||page==='training-plan'){const want=param('id')||'';const key=page+'|'+want;if(old!==page||!view.fenceDraft||view.feDraftKey!==key){if(old!==page){view.feZoom=1;view.feOx=50;view.feOy=50;view.fePlace='park';view.feSearchOpen=false;}if(page==='fence-edit')gfOpen(want);else tpOpen(want);view.feDraftKey=key;}}
  if(page==='pet-detail'){const p=state.pets.find(p=>p.id===param('id'));if(p)selectPet(p.id);}
  if(page==='device-detail'){const d=state.devices.find(d=>d.id===param('id'));if(d?.pet)selectPet(d.pet);}
   previousHash=raw;
@@ -2035,7 +3126,7 @@ document.addEventListener('scroll',e=>{if(chipClass(e.target))view.chipScroll=e.
 document.addEventListener('click',e=>{if(chipDragged){if(e.target.closest&&e.target.closest('.ds-chips')){e.preventDefault();e.stopPropagation();}chipDragged=false;}},true);
 document.addEventListener('click',e=>{
  if(!e.target.closest('.fe-search'))feSearchClose();
- if(view.feRepeatOpen&&current.page==='fence-edit'&&!e.target.closest('.fe-rep-wrap')){view.feRepeatOpen=false;const rw=document.querySelector('.fe-rep-wrap');if(rw){rw.classList.remove('open');const mn=rw.querySelector('.fe-rep-menu');if(mn)mn.remove();const tg=rw.querySelector('.fe-rep-trigger');if(tg)tg.setAttribute('aria-expanded','false');}}
+ if(view.feRepeatOpen&&['fence-edit','training-plan'].includes(current.page)&&!e.target.closest('.fe-rep-wrap')){view.feRepeatOpen=false;const rw=document.querySelector('.fe-rep-wrap');if(rw){rw.classList.remove('open');const mn=rw.querySelector('.fe-rep-menu');if(mn)mn.remove();const tg=rw.querySelector('.fe-rep-trigger');if(tg)tg.setAttribute('aria-expanded','false');}}
  if(view.topicPanelOpen&&!e.target.closest('.topic-section')){view.topicPanelOpen=false;const l=document.querySelector('#app-content .topic-list');if(l)l.hidden=true;}
  if(view.aiMenu&&current.page==='ai'&&!e.target.closest('.ai-attach-menu')&&!e.target.closest('.chat-plus')){view.aiMenu=false;render(true);}
  if(view.aiPetMenu&&current.page==='ai'&&!e.target.closest('.cp-menu')&&!e.target.closest('.cp-name')){view.aiPetMenu=false;render(true);}
@@ -2043,6 +3134,19 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;
  const a=b.dataset.action,id=b.dataset.id,v=b.dataset.value;
  switch(a){
+ case 'tp-date-add':{
+  const f=b.closest('form');if(!f)break;
+  const inp=f.querySelector('[name="tpDate"]');if(!inp||!inp.value){toast('Pick a date first');break;}
+  const d=inp.value,sd=(f.querySelector('[name="start"]')||{}).value||'',ed=(f.querySelector('[name="end"]')||{}).value||'';
+  if((sd&&d<sd)||(ed&&d>ed)){toast('Pick a date within Training Date');break;}
+  const arr=view.tpCustomDates||(view.tpCustomDates=[]);
+  if(arr.includes(d)){toast('Date already added');break;}
+  arr.push(d);arr.sort();inp.value='';tpCustomRender(f);break;
+ }
+ case 'tp-date-del':{
+  view.tpCustomDates=(view.tpCustomDates||[]).filter(x=>x!==v);
+  tpCustomRender(b.closest('form'));break;
+ }
  case 'mb-tab':view.memberTab=v||'plan';render(true);break;
   case 'mb-tier':view.memberTier=v||'plus';render(true);break;
   case 'mb-cycle':view.memberCycle=v||'auto-month';render(true);break;
@@ -2127,18 +3231,6 @@ document.addEventListener('click',e=>{
  case 'fe-voice-clear':{const d=gfDraft(),act=b.dataset.act,t=gfVoiceTarget(d,act);if(t){t.voice={kind:'',name:''};render(true);toast('Voice removed');}break;}
  case 'fe-voice-saved':{const list=state.savedSounds||[];modal('Saved sounds','',null,null,list.length?`<div class="fe-saved-list">${list.map(x=>`<button class="fe-saved-item" data-action="fe-voice-saved-pick" data-act="${esc(b.dataset.act||'')}" data-id="${esc(x.id)}">${icon('bookmark')}<span class="grow">${esc(x.name)}</span><small>${esc(x.direction||'')}</small></button>`).join('')}</div>`:'<p class="muted">No saved sounds yet. Save one from Pet Language Translator.</p>','Close');break;}
  case 'fe-voice-saved-pick':{const d=gfDraft(),t=gfVoiceTarget(d,b.dataset.act),snd=(state.savedSounds||[]).find(x=>x.id===id);if(!t||!snd)break;t.voice={kind:'saved',name:snd.name};closeModal();render(true);toast('Sound applied · '+snd.name);break;}
- case 'fe-kind':{
-  const d=gfDraft();if(!d)break;
-  d.kind=v==='training'?'training':'regular';
-  if(d.kind==='training'&&(!Array.isArray(d.plans)||!d.plans.length))d.plans=[fePlanNew()];
-  render(true);
-  toast(d.kind==='training'?'Training fence · set a plan':'Regular fence');
-  break;
- }
- case 'fe-repeat-toggle':view.feRepeatOpen=!view.feRepeatOpen;render(true);break;
- case 'fe-plan-pick':{const inp=b.closest('.fe-plan-v')&&b.closest('.fe-plan-v').querySelector('input');if(inp&&typeof inp.showPicker==='function'){try{inp.showPicker();}catch(err){inp.focus();}}break;}
- case 'fe-repeat':{const d=gfDraft(),i=Number(b.dataset.i);if(d&&Array.isArray(d.plans)&&d.plans[i]){d.plans[i].repeat=v;if(v==='weekly'&&!(d.plans[i].days||[]).length)d.plans[i].days=[1,3,5];}view.feRepeatOpen=false;render(true);break;}
- case 'fe-plan-day':{const d=gfDraft(),i=Number(b.dataset.i),dd=Number(b.dataset.d);if(d&&Array.isArray(d.plans)&&d.plans[i]){const pl=d.plans[i];pl.days=Array.isArray(pl.days)?pl.days:[];const k=pl.days.indexOf(dd);if(k>=0)pl.days.splice(k,1);else pl.days.push(dd);render(true);}break;}
  case 'fe-plan-new':{const d=gfDraft();if(!d)break;view.fePlanMode='new';if(!Array.isArray(d.levels)||!d.levels.length)d.levels=gfLevels(null,{on:true});render(true);break;}
  case 'fe-vib-pattern':{const d=gfDraft(),i=Number(b.dataset.lv);if(d&&d.levels&&d.levels[i]){d.levels[i].params.vibrate.pattern=v||'short';render(true);}break;}
  case 'fe-preset-save':modal('Save warning plan','',null,null,'<label class="field">Plan name<input id="fe-preset-name" maxlength="20" placeholder="e.g. Home alert"></label><button class="primary fz-wide" data-action="fe-preset-do-save">Save plan</button>','Cancel');break;
@@ -2150,15 +3242,6 @@ document.addEventListener('click',e=>{
   const nm=String(($('#fe-name')||{}).value||'').trim();
   if(!nm){toast('Give this fence a name');break;}
   d.name=nm;
-  if(d.kind==='training'){
-   if(!Array.isArray(d.plans)||!d.plans.length){toast('Add a training plan first');break;}
-   const bad=d.plans.find(pl=>!pl.start||!pl.end||pl.end<pl.start||!pl.from||!pl.to||pl.to<=pl.from);
-   if(bad){toast('Check the plan dates and times');break;}
-   const tooLong=d.plans.find(pl=>fePlanLong(pl));
-   if(tooLong){toast('A training window can be 30 minutes at most');break;}
-   const empty=d.plans.find(pl=>(pl.repeat||'weekly')==='weekly'&&!(pl.days||[]).length);
-   if(empty){toast('Pick at least one day for each plan');break;}
-  }
   const owner=(view.fePet&&state.pets.some(x=>x.id===view.fePet))?view.fePet:pet().id;
   const rects=gfRects(d),chk=gfCheckRects(rects);
   if(!chk.ok){toast(chk.msg);break;}
@@ -2168,7 +3251,7 @@ document.addEventListener('click',e=>{
   const goActive=!!d.enabled;
   if(goActive&&gfFor(owner).filter(g=>g.enabled&&g.id!==d.id).length>=GF_MAX){d.enabled=false;draftOnly=true;}
   if(goActive)gfFor(owner).forEach(o=>{if(o.id!==d.id&&o.enabled){o.enabled=false;o.sync='draft';o.updatedAt=gfStamp();}});
-  const item={id:d.id||uid(),pet:owner,name:d.name,shape:'quad',center:Object.assign({},d.center),rects:rects.map(r=>r.map(q=>({x:Number(q.x.toFixed(1)),y:Number(q.y.toFixed(1))}))),points:pts.map(q=>({x:Number(q.x.toFixed(1)),y:Number(q.y.toFixed(1))})),radius:Number(d.radius)||150,enabled:d.enabled,sync:d.enabled?'syncing':'draft',warn:gfWarn(d.warn),levels:gfLevels(d.levels,d.warn),kind:d.kind==='training'?'training':'regular',plans:d.kind==='training'?d.plans.slice(0,1).map(pl=>({id:pl.id,start:pl.start,end:pl.end,from:pl.from,to:pl.to,repeat:pl.repeat||'weekly',days:(pl.days||[]).slice().sort((x,y)=>x-y),every:Number(pl.every)||2})):[],updatedAt:gfStamp()};
+  const item={id:d.id||uid(),pet:owner,name:d.name,shape:'quad',center:Object.assign({},d.center),rects:rects.map(r=>r.map(q=>({x:Number(q.x.toFixed(1)),y:Number(q.y.toFixed(1))}))),points:pts.map(q=>({x:Number(q.x.toFixed(1)),y:Number(q.y.toFixed(1))})),radius:Number(d.radius)||150,enabled:d.enabled,sync:d.enabled?'syncing':'draft',warn:gfWarn(d.warn),levels:gfLevels(d.levels,d.warn),updatedAt:gfStamp()};
   const i=state.geofences.findIndex(g=>g.id===d.id);
   if(i<0)state.geofences.push(item);else Object.assign(state.geofences[i],item);
   view.fenceDraft=null;save();go('fences');
@@ -2187,12 +3270,11 @@ document.addEventListener('click',e=>{
   break;}
  case 'hist-report':{
   const r=histById(b.dataset.id);if(!r)break;
-  const train=r.kind==='training';
-  modal(train?'Training report':'Usage report',`${r.fence} · ${r.day} ${r.from}–${r.to}`,'',null,
+  modal('Usage report',`${r.fence} · ${r.day} ${r.from}–${r.to}`,'',null,
    `<div class="gf-rep-grid">
     <div><small>Active time</small><b>${esc(r.dur)}</b></div>
     <div><small>Alerts sent</small><b>${r.alerts.length}</b></div>
-    ${train?'':`<div class="hi-span"><small>Out of zone</small><b>${esc(r.out)}</b></div>`}
+    <div class="hi-span"><small>Out of zone</small><b>${esc(r.out)}</b></div>
    </div>${r.sum?`<p class="hi-sum">${esc(r.sum)}</p>`:''}`,'Close');
   break;}
  case 'fe-rect-add':{
@@ -2207,12 +3289,6 @@ document.addEventListener('click',e=>{
   const d=gfDraft();if(!d||d.rects.length<=1)break;
   d.rects.splice(Math.min(view.feRectSel||0,d.rects.length-1),1);
   gfSyncDraft(d);view.feRectSel=Math.max(0,(view.feRectSel||0)-1);render(true);toast('Rectangle removed');break;}
- case 'fe-help':{
-  modal('Fence modes','',null,null,`<div class="fe-help-box">
-   <div class="fe-hitem"><span class="fe-hname regular">${icon('pin')}Regular</span><p>Always on. The dog is tracked against this zone 24/7, and the four warning levels fire when it crosses the boundary.</p></div>
-   <div class="fe-hitem"><span class="fe-hname train">${icon('clock')}Training</span><p>Only on inside its training plan. One plan: dates, daily start and end time, and repeat. Each window is 30 minutes at most. Always shown in orange.</p></div>
-  </div>`,'Got it');
-  break;}
  case 'fe-pet':{const x=state.pets.find(y=>y.id===v);if(!x)break;if(!hasFenceDev(x.id)){modal(x.name+' has no fence device','Add a Smart Harness to '+x.name+', then set a fence.','Add device',()=>{closeModal();go('device-add');},'','Cancel');break;}view.fePet=x.id;state.selected=x.id;render(true);break;}
  case 'discover-stories':modal('Stories','Pick a creator to view their story.',null,null,`<div class="setting-group">${authors.map((a,i)=>row(a.name.split('.')[0],'story?index='+i,'paw')).join('')}</div>`);break;
  case 'fz-away-keep':{const g=gfById(id),s=fzAwayState()[id];if(s){s.done=true;s.pending=false;}closeModal();toast(g?`“${g.name}” alerts kept on`:'Fence kept on');break;}
@@ -2289,8 +3365,46 @@ case 'pet-wiz-next':{
  case 'quick':modal('Quick Access','Pick a feature to continue.',null,null,`<div class="setting-group">${row('My pets','pets','paw')}${row('Remote care','monitor','camera')}${row('Voice translation','translation','mic')}${row('Health','health','health')}${row('Geofence','fence','fence')}${row('Feeding plan','feeding','food')}</div>`);break;
  case 'quick-settings':openQuickSettings();break;
  case 'qa-toggle':toggleQuick(v);break;
+ case 'ev-tab':view.evTab=v==='history'?'history':'upcoming';render(true);break;
+ case 'ev-filter':view.evFilter=v||'';render(true);break;
+ case 'ev-set':{if(!view.evDraft)break;const k=b.dataset.key;if(!k)break;view.evDraft[k]=v;if(k==='type'&&v!=='medication'&&(view.evDraft.times||[]).length>1)view.evDraft.times=view.evDraft.times.slice(0,1);render(true);break;}
+ case 'ev-weekday':{if(!view.evDraft)break;const n=Number(v),ws=view.evDraft.weekdays||[];view.evDraft.weekdays=ws.includes(n)?ws.filter(x=>x!==n):ws.concat(n);render(true);break;}
+ case 'ev-time-add':{if(!view.evDraft)break;if((view.evDraft.times||[]).length>=8){toast('Up to 8 times per day');break;}view.evDraft.times=(view.evDraft.times||[]).concat('12:00');render(true);break;}
+ case 'ev-time-del':{if(!view.evDraft)break;const i=Number(v);if((view.evDraft.times||[]).length<=1){toast('Keep at least one time');break;}view.evDraft.times=view.evDraft.times.filter((_,k)=>k!==i);render(true);break;}
+ case 'ev-date-add':{if(!view.evDraft)break;const key=b.dataset.key==='endDates'?'endDates':'nextDues';const arr=view.evDraft[key]||[];if(arr.length>=8){toast('Up to 8 dates');break;}view.evDraft[key]=arr.concat(key==='nextDues'?{date:'',time:''}:'');render(true);break;}
+ case 'ev-date-del':{if(!view.evDraft)break;const key=b.dataset.key==='endDates'?'endDates':'nextDues';const arr=view.evDraft[key]||[];const i=Number(v);if(key==='endDates'&&arr.length<=1){toast('Keep at least one date');break;}view.evDraft[key]=arr.filter((_,k)=>k!==i);render(true);break;}
+ case 'event-done':{
+  const ev=state.events.find(x=>x.id===v);if(!ev)break;
+  if(ev.type==='vaccine'&&!ev.repeat&&evDues(ev).length){evBooster(ev,b.dataset.due||'');refresh('Booster recorded');break;}
+  const at=new Date(),stamp=today()+' '+evPad(at.getHours())+':'+evPad(at.getMinutes());
+  if(ev.repeat){const n=evNext(ev);if(!n)break;state.eventLogs.push({id:uid(),eventId:ev.id,pet:ev.pet,dueAt:n.key,doneAt:stamp,status:'done'});if(ev.snoozes&&ev.snoozes[n.key])delete ev.snoozes[n.key];}
+  else{if(ev.done)break;ev.done=true;ev.result='done';ev.doneAt=stamp;}
+  refresh('Marked as done');break;
+ }
+ case 'event-skip':{
+  const ev=state.events.find(x=>x.id===v);if(!ev)break;
+  const at=new Date(),stamp=today()+' '+evPad(at.getHours())+':'+evPad(at.getMinutes());
+  if(ev.repeat){const n=evNext(ev);if(!n)break;state.eventLogs.push({id:uid(),eventId:ev.id,pet:ev.pet,dueAt:n.key,doneAt:stamp,status:'skipped'});if(ev.snoozes&&ev.snoozes[n.key])delete ev.snoozes[n.key];}
+  else{ev.done=true;ev.result='skipped';ev.doneAt=stamp;}
+  refresh('Skipped');break;
+ }
+ case 'event-snooze':{
+  const ev=state.events.find(x=>x.id===v);if(!ev||!ev.repeat)break;
+  const n=evNext(ev);if(!n)break;
+  const dt=new Date(n.dt.getTime()+86400000),nk=evDateStr(dt)+' '+evPad(dt.getHours())+':'+evPad(dt.getMinutes());
+  ev.snoozes=ev.snoozes||{};ev.snoozes[n.key]=nk;refresh('Snoozed 1 day');break;
+ }
+ case 'ev-booster':{const ev=state.events.find(x=>x.id===v);if(!ev)break;evBooster(ev);refresh('Booster recorded');break;}
+ case 'event-delete':{const ev=state.events.find(x=>x.id===v);if(!ev)break;confirm('Delete event?','This removes the event and its check-in history.',()=>{state.events=state.events.filter(x=>x.id!==v);state.eventLogs=(state.eventLogs||[]).filter(l=>l.eventId!==v);refresh('Event deleted');if(current.page==='event-detail')go('events');});break;}
  case 'range':view.range=v;render(true);break;
  case 'hd-tab':view.hdTab=v;render(true);break;
+case 'hb-combo':view.hbCombo=(v==='auto'?'':v);render(true);break;
+case 'hb-trend-tab':view.hbTrendTab=v;render(true);break;
+case 'hb-vital-tab':view.hbVitalTab=v;render(true);break;
+case 'hb-sleep-tab':view.hbSleepTab=v;render(true);break;
+case 'hb-day':toast('日期切换为演示效果');break;
+case 'hb-report-tab':view.hbReportTab=v;render(true);break;
+case 'hb-report-all':toast('全部历史报告为演示数据');break;
 case 'topic-focus':{if(view.topicPanelOpen)break;view.topicPanelOpen=true;render(true);const i=document.querySelector('.topic-input');if(i)i.focus();break;}
 case 'clear-topics':view.topicPanelOpen=false;render(true);break;
 case 'remove-topic':publishDraft.tags=String(publishDraft.tags||'').split(/[,\s]+/).filter(x=>x&&x!==v).join(' ');render(true);break;
@@ -2405,6 +3519,28 @@ case 'set-topic':{const cur=String(publishDraft.tags||'').split(/[,\s]+/).filter
  case 'health-check':{if(!pet())break;clearInterval(operationTimer);const id=pet().id;view.healthProgress=10;render(true);operationTimer=setInterval(()=>{view.healthProgress=Math.min(100,view.healthProgress+15);if(view.healthProgress===100){clearInterval(operationTimer);state.healthChecks[id]=now();save();}render(true);if(view.healthProgress===100)toast('Demo health check complete · using sample data');},400);break;}
  case 'trail-play':{clearInterval(operationTimer);const path=$('#trail-path'),point=$('#trail-point'),len=path.getTotalLength();let progress=0;operationTimer=setInterval(()=>{progress+=.02;const p=path.getPointAtLength(Math.min(1,progress)*len);point.setAttribute('cx',p.x);point.setAttribute('cy',p.y);if(progress>=1){clearInterval(operationTimer);toast('Demo trail playback finished');}},50);break;}
  case 'download-report':downloadReport();break;
+ case 'tp-delete':{
+  confirm('Delete this training plan?','The schedule will be removed. Past reports stay in Training records.',()=>{state.trainingPlans=(state.trainingPlans||[]).filter(x=>x.id!==id);save();render(true);toast('Training plan deleted');});
+  break;}
+ case 'tp-pause':{
+  const pl=(state.trainingPlans||[]).find(x=>x.id===id);
+  if(pl){pl.paused=!pl.paused;save();render(true);toast(pl.paused?'Training plan paused':'Training plan resumed');}
+  break;}
+ case 'tp-copy':{
+  const src=(state.trainingPlans||[]).find(x=>x.id===id);
+  if(src){
+   const span=(()=>{const a=new Date(String(src.start)+'T00:00:00'),b=new Date(String(src.end)+'T00:00:00');const n=Math.round((b-a)/864e5);return n>0?n:30;})();
+   const copy=JSON.parse(JSON.stringify(src));
+   copy.id=uid();
+   copy.name=((src.name||'Training plan')+' copy').slice(0,24);
+   copy.start=feDayISO(0);copy.end=feDayISO(span);
+   copy.doneCount=0;
+   delete copy.paused;
+   state.trainingPlans=(state.trainingPlans||[]).concat([copy]);
+   save();render(true);toast('Training plan copied');
+  }
+  break;}
+ case 'th-filter':{view.thPet=id||'';render(true);break;}
  case 'training-share':toast('Training report link copied');break;
  case 'training-save':toast('Training report saved');break;
   case 'gf-report-reon':{modalOnClose=null;const g=gfById(id);if(g){g.enabled=true;g.sync='syncing';g.updatedAt=gfStamp();save();closeModal();gfSyncLater(g.id);render(true);toast('Fence alerts on');}break;}
@@ -2533,6 +3669,21 @@ case 'pet-wiz-device':{
  }
  break;
 }
+ case 'tp-repeat':{
+  view.tpRepeat=el.value||'weekly';
+  const f=el.closest('form');if(!f)break;
+  f.querySelectorAll('.tp-rep').forEach(b=>{b.hidden=b.dataset.rep!==view.tpRepeat;});
+  if(view.tpRepeat==='custom')tpCustomRender(f);
+  break;
+ }
+ case 'tp-range-date':{
+  const f=el.closest('form');if(!f)break;
+  const sd=(f.querySelector('[name="start"]')||{}).value||'',ed=(f.querySelector('[name="end"]')||{}).value||'';
+  if(sd&&ed&&ed<sd){toast('End date must be after the start date.');break;}
+  view.tpCustomDates=(view.tpCustomDates||[]).filter(d=>(!sd||d>=sd)&&(!ed||d<=ed));
+  tpCustomRender(f);
+  break;
+ }
  case 'health-date':view.date=el.value||today();render(true);break;
  case 'trajectory-date':view.date=el.value||today();render(true);break;
  case 'device-online':{const d=state.devices.find(d=>d.id===el.dataset.id);if(d)d.online=el.checked;refresh(el.checked?'Device set to Online (demo)':'Device set to Offline (demo)');break;}
@@ -2560,8 +3711,6 @@ document.addEventListener('input',e=>{const el=e.target;
  if(el.dataset.input==='fe-warn'){const d=gfDraft();if(d){d.warn=gfWarn(d.warn);d.levels=gfLevels(d.levels,d.warn);d.warn.on=!!el.checked;view.fePlanMode='choose';render(true);}return;}
  if(el.dataset.input==='fe-plan-select'){const d=gfDraft(),pr=(state.warningPresets||[]).find(x=>x.id===el.value);if(!d||!pr)return;d.warn=gfWarn(pr.warn);d.levels=gfLevels(pr.levels,pr.warn);d.warn.on=true;view.fePlanMode='existing';save();render(true);toast('Plan applied · '+pr.name);return;}
  if(el.dataset.input==='fe-auto'){view.feAutoMatch=!!el.checked;toast(view.feAutoMatch?'Auto-suggest on':'Auto-suggest off');return;}
- if(el.dataset.input==='fe-plan-date'||el.dataset.input==='fe-plan-time'){const d=gfDraft(),i=Number(el.dataset.i);if(d&&d.plans&&d.plans[i]){const pl=d.plans[i];pl[el.dataset.f]=String(el.value||'');if(el.dataset.input==='fe-plan-time'&&fePlanLong(pl)){pl.to=feAddMin(pl.from,FE_PLAN_MAX);render(true);toast('A training window can be 30 minutes at most');}}return;}
- if(el.dataset.input==='fe-plan-every'){const d=gfDraft(),i=Number(el.dataset.i);if(d&&d.plans&&d.plans[i]){d.plans[i].every=Math.max(1,Math.min(30,Number(el.value)||1));}return;}
  if(el.dataset.input==='fe-lvl-name'){const d=gfDraft(),i=Number(el.dataset.lv);if(d&&d.levels&&d.levels[i])d.levels[i].name=String(el.value||'').slice(0,24)||GF_LEVEL_DEF[i].name;return;}
  if(el.dataset.input==='fe-lvl-enabled'){const d=gfDraft(),i=Number(el.dataset.lv);if(d&&d.levels&&d.levels[i]&&i>=2)d.levels[i].enabled=!!el.checked;render(true);return;}
  if(el.dataset.input==='fe-lvl-dist'){const d=gfDraft(),i=Number(el.dataset.lv);if(d&&d.levels&&d.levels[i])d.levels[i].dist=Math.max(3,Math.min(2000,Number(el.value)||3));return;}
@@ -2585,7 +3734,7 @@ document.addEventListener('change',e=>{const el=e.target,key=el.dataset.voiceFil
 document.addEventListener('wheel',e=>{
  const map=e.target.closest&&e.target.closest('#fz-map, #fe-map');if(!map)return;
  const edit=map.id==='fe-map';
- if(edit?current.page!=='fence-edit':current.page!=='fence')return;
+ if(edit?!['fence-edit','training-plan'].includes(current.page):current.page!=='fence')return;
  if(e.cancelable)e.preventDefault();
  const r=map.getBoundingClientRect();
  const ox=Math.round(Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)));
@@ -2614,7 +3763,7 @@ const gf1=v=>Number(v.toFixed(1));
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('[data-gf-handle]');if(!h)return;const cv=$('#fe-canvas'),d=gfDraft();if(!cv||!d)return;gfDrag={i:Number(h.dataset.gfHandle),r:Number(h.dataset.gfRect||view.feRectSel||0),rect:cv.getBoundingClientRect(),pts:(d.rects[Number(h.dataset.gfRect||view.feRectSel||0)]||[]).map(q=>({x:q.x,y:q.y}))};try{h.setPointerCapture(e.pointerId);}catch(err){}if(e.cancelable)e.preventDefault();});
 document.addEventListener('pointermove',e=>{if(!gfDrag)return;const d=gfDraft();if(!d||!d.rects[gfDrag.r])return;const r=gfDrag.rect;if(!r.width||!r.height)return;const x=gf1(Math.max(2,Math.min(98,(e.clientX-r.left)/r.width*100))),y=gf1(Math.max(2,Math.min(98,(e.clientY-r.top)/r.height*100))),b=gfRectBounds(gfDrag.pts),i=gfDrag.i;let x1=(i===0||i===3)?x:b.x1,x2=(i===1||i===2)?x:b.x2,y1=(i===0||i===1)?y:b.y1,y2=(i===2||i===3)?y:b.y2;if(x1>x2){const t=x1;x1=x2;x2=t;}if(y1>y2){const t=y1;y1=y2;y2=t;}d.rects[gfDrag.r]=gfRectPts({x1,y1,x2,y2});gfSyncDraft(d);gfPaint();if(e.cancelable)e.preventDefault();});
 let gfMove=null;
-document.addEventListener('pointerdown',e=>{if(current.page!=='fence-edit')return;if(e.target.closest&&e.target.closest('[data-gf-handle]'))return;const cv=e.target.closest&&e.target.closest('#fe-canvas'),d=gfDraft();if(!cv||!d)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,rs=gfRects(d);let pick=-1;
+document.addEventListener('pointerdown',e=>{if(!['fence-edit','training-plan'].includes(current.page))return;if(e.target.closest&&e.target.closest('[data-gf-handle]'))return;const cv=e.target.closest&&e.target.closest('#fe-canvas'),d=gfDraft();if(!cv||!d)return;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100,rs=gfRects(d);let pick=-1;
  for(let i=rs.length-1;i>=0;i--){const b=gfRectBounds(rs[i]);if(x>=b.x1&&x<=b.x2&&y>=b.y1&&y<=b.y2){pick=i;break;}}
  if(pick<0){const badge=e.target.closest&&e.target.closest('[data-fe-no]');pick=badge?Number(badge.dataset.feNo):(Number(view.feRectSel)||0);}
  view.feRectSel=Math.max(0,Math.min(rs.length-1,pick));gfPaint();
@@ -2664,7 +3813,45 @@ document.addEventListener('submit',e=>{
  case 'checkin':if(!s('place')){error('Please enter a check-in place.');return;}state.checkins.unshift({pet:pet().id,place:s('place'),time:now()});refresh('Checked in (demo)');break;
  case 'ai':if(s('message')||view.aiAttach)sendAi(s('message'));else error('Please enter a message, or attach a photo or DNA report.');break;
  case 'comment':{const p=state.posts.find(p=>p.id===param('id'));if(p&&s('comment')){const rp=view.replyTo,tg=(rp&&rp.post===p.id)?p.comments[rp.index]:null,to=tg?tg.name:null,root=tg?(tg.parent==null?rp.index:tg.parent):null;if(to){p.comments.push({name:state.profile.name,text:s('comment'),replyTo:to,parent:root});}else{p.comments.push({name:state.profile.name,text:s('comment')});}view.replyTo=null;refresh(to?'Reply added to the local demo':'Comment added to the local demo');}else error('Please enter a comment.');break;}
- case 'record':{
+ case 'event':{
+  const d=view.evDraft||{};
+  if(!s('title')){error('Enter an event title.');return;}
+  const existing=state.events.find(x=>x.id===param('id'));
+  let ev=existing;
+  if(!ev){ev={id:uid()};state.events.push(ev);}
+  const type=EV_TYPES.some(t=>t.k===d.type)?d.type:'other';
+  const petId=s('pet')||d.pet||pet()?.id||state.pets[0]?.id;
+  if(!petId){error('Pick a pet first.');return;}
+  if(d.mode==='repeat'){
+   const times=(d.times||[]).map(t=>t||'').filter(Boolean);
+   if(!times.length){error('Add at least one time.');return;}
+   const start=s('startDate')||d.date||today();
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(start)){error('Pick a start date.');return;}
+   const interval=Math.max(1,parseInt(s('interval'),10)||1);
+   const endType=d.endType==='date'?'date':d.endType==='days'?'days':'never';
+   let end={type:'never'};
+   if(endType==='days')end={type:'days',days:Math.max(1,parseInt(s('endDays'),10)||1)};
+   if(endType==='date'){const ds=(d.endDates||[]).map(x=>String(x||'').trim()).filter(Boolean);const uniq=ds.filter((x,i)=>ds.indexOf(x)===i).sort();if(!uniq.length){error('Pick at least one end date.');return;}if(uniq.some(x=>x<start)){error('End dates cannot be earlier than the start date.');return;}end={type:'date',dates:uniq};}
+   const wds=d.freq==='weekly'?((d.weekdays||[]).slice().sort((x,y)=>((x+6)%7)-((y+6)%7))):[];
+   if(d.freq==='weekly'&&!wds.length)wds.push(evParse(start).getDay());
+   ev.repeat={freq:['daily','weekly','monthly','yearly'].includes(d.freq)?d.freq:'daily',interval,weekdays:wds,times:times.slice().sort(),start,end};
+   ev.date='';ev.time='';ev.done=false;ev.result='';ev.doneAt='';delete ev.snoozes;
+  }else{
+   const date=s('date')||d.date||today();
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){error('Pick a date.');return;}
+   ev.repeat=null;ev.date=date;ev.time=s('time')||'';
+  }
+  Object.assign(ev,{pet:petId,type,title:s('title'),note:s('note'),reminder:s('reminder')||'none',
+   reminderCustom:(d.reminderCustom||{n:30,u:'m'}),
+   dose:(type==='vaccine'||type==='medication')?s('dose'):'',
+   vet:type==='vaccine'?s('vet'):'',
+   symptom:type==='health'?s('symptom'):'',
+   nextDues:type==='vaccine'?evDues({nextDues:(d.nextDues||[]).map(evDueObj).filter(o=>o.date)}).map(o=>({date:o.date,time:o.time})):[]});
+  delete ev.nextDue;
+  if(!existing){ev.auto=false;ev.source='manual';}
+  save();view.evDraft=null;go('events');toast(existing?'Event updated':'Event added');break;
+ }
+  case 'record':{
   if(!s('name')){error('Please name the record.');return;}if(s('next')&&s('next')<s('date')){error('The next date cannot be earlier than the record date.');return;}
   let r=state.records.find(r=>r.id===param('id'));if(!r){r={id:uid(),pet:pet().id};state.records.push(r);}Object.assign(r,{name:s('name'),date:s('date'),next:s('next'),note:s('note')});save();go('records');toast('Health record saved');break;
  }
@@ -2683,6 +3870,25 @@ document.addEventListener('submit',e=>{
  case 'personal':if(!s('name')){error('Display name cannot be empty.');return;}state.profile=Object.assign({},state.profile,{name:s('name'),location:s('location'),bio:s('bio')});save();go('profile');toast('Profile updated');break;
  case 'password':if(s('password')!==s('confirm')){error('The new passwords do not match.');return;}if(s('password')===s('old')){error('The new password must differ from the current one.');return;}f.reset();modal('Demo change complete','The form is cleared; no real account or password was changed.');break;
  case 'feedback':{const subj=s('subject'),body=s('body'),mail=s('email'),cb=$('[name="reply"]'),reply=!!(cb&&cb.checked);if(!subj){error('Please enter a subject.');return;}if(body.length<5){error('Please write at least 5 characters.');return;}if(reply&&!mail){error('Please enter your email.');return;}state.feedback.push({subject:subj,body:body,email:reply?mail:'',time:now()});refresh('Feedback sent');break;}
+ case 'training-plan':{
+  if(!s('name')){error('Please name the plan.');return;}
+  const start=s('start'),end=s('end'),from=s('from'),to=s('to');
+  if(!start||!end||!from||!to){error('Pick a start and end date and time.');return;}
+  if(end<start){error('End date must be after the start date.');return;}
+  if(to<=from){error('Ends must be after Starts.');return;}
+  const a=from.split(':'),b=to.split(':'),mins=(Number(b[0])*60+Number(b[1]))-(Number(a[0])*60+Number(a[1]));
+  if(mins>30){error('A training window can be 30 minutes at most.');return;}
+  const rep=s('repeat');if(rep==='weekly'&&!d.getAll('day').length){error('Pick at least one day.');return;}
+  const customDates=(view.tpCustomDates||[]).filter(x=>x>=start&&x<=end).sort();
+  if(rep==='custom'&&!customDates.length){error('Pick at least one training date.');return;}
+  const dr=gfDraft();if(!dr||!Array.isArray(dr.rects)){error('Set a training area on the map.');return;}
+  const chk=gfCheckRects(dr.rects);if(!chk.ok){error(chk.msg);return;}
+  const areaName=s('name');
+  const id=f.dataset.id,pl=(state.trainingPlans||[]).find(x=>x.id===id)||{id:id||uid()};
+  Object.assign(pl,{name:s('name'),pet:s('pet'),start,end,from,to,repeat:rep,days:rep==='weekly'?d.getAll('day').map(Number).sort((x,y)=>x-y):[],every:Math.max(1,Math.min(30,Number(s('every'))||2)),customDates:rep==='custom'?customDates:[],doneCount:Math.max(0,Number(pl.doneCount)||0),totalCount:Math.max(1,Number(pl.totalCount)||12),rects:dr.rects.map(r=>r.map(q=>({x:Number(q.x.toFixed(1)),y:Number(q.y.toFixed(1))}))),center:Object.assign({},dr.center||{}),areaName,warn:gfWarn(dr.warn),levels:gfLevels(dr.levels,dr.warn)});
+  if(!(state.trainingPlans||[]).some(x=>x.id===pl.id))state.trainingPlans.push(pl);
+  view.fenceDraft=null;view.feDraftKey='';save();go('training');toast('Training plan saved with its area');break;
+ }
  case 'feeding':{
   if(!s('name')){error('Please name the plan.');return;}let f=state.feeding.find(f=>f.id===param('id'));if(!f){f={id:uid(),pet:pet().id,enabled:true};state.feeding.push(f);}Object.assign(f,{name:s('name'),time:s('time'),grams:Number(s('grams')),food:s('food')});save();go('feeding');toast('Feeding plan saved; no hardware command is sent');break;
  }
