@@ -5,7 +5,7 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
  star:'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z',
- home:'M3 10 12 3l9 7v10h-6v-7H9v7H3z',health:'M3 12h4l3-7 4 14 3-7h4',ai:'M5 9 4 3l6 3h4l6-3-1 6a8 8 0 1 1-14 0M8 12h1m6 0h1m-6 4q2 2 4 0',discover:'M20 12a8 8 0 1 1-8-8m0 4a4 4 0 1 0 4 4m-4 0 9-9m-5 0h5v5',profile:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-3a8 6 0 0 1 16 0v3',back:'m14 5-7 7 7 7',arrow:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',bell:'M5 17h14l-2-4V9a5 5 0 0 0-10 0v4l-2 4m5 3h4',camera:'M3 7h12v13H3zM15 11l6-4v13l-6-4M6 4h6',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V6m-3 5v1a6 6 0 0 0 12 0v-1m-6 7v4m-3 0h6',paw:'M9 12q3-4 6 0l3 5q0 4-6 2-6 2-6-2zM5 7a1.5 2 0 1 0 0 .1M10 4a1.5 2 0 1 0 0 .1M15 4a1.5 2 0 1 0 0 .1M20 7a1.5 2 0 1 0 0 .1',settings:'m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 3 3-3 3 1 2-3-1-3 2-2-2-3-3-1-1-3zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',heart:'M12 21 3 12C-3 3 9 0 12 7c3-7 15-4 9 5z',comment:'M21 11a9 8 0 0 1-13 7l-6 3 2-6a9 8 0 1 1 17-4',bookmark:'M6 3h12v18l-6-4-6 4z',send:'M3 3l18 8-8 3-3 8-7-19m0 0 10 11',moon:'M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10',chart:'M4 20V10h4v10m2 0V6h4v14m2 0V2h4v18M2 20h20',device:'M7 3h10v18H7zM10 17h4',fence:'m12 3 8 6-3 11H7L4 9zM12 3v4M4 9l4 2m9 0 3-2',geofence:'M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16M12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8',food:'M5 8h14l-2 12H7zM3 8h18M9 4h6',check:'m5 12 4 4L20 5',logout:'M9 4H4v16h5m4-13 5 5-5 5m-5-5h13',crown:'m3 6 5 5 4-7 4 7 5-5-3 14H6z',volume:'M3 9h5l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',play:'m8 4 12 8-12 8z',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',edit:'m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14m5 12 6 6',share:'M12 16V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2',refresh:'M20 7a9 9 0 1 0 1 9M20 2v6h-6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 7v7m0-11v1',help:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M9.7 9.5a2.4 2.4 0 1 1 3.3 2.3c-.7.3-1 .8-1 1.6v.3M12 16.7v.1',power:'M12 3.5v8M7.6 6.4a7 7 0 1 0 8.8 0',mail:'M3 5h18v14H3zM3 5l9 7 9-7',phone:'M6.6 3h3l1.6 4-2 1.4a13 13 0 0 0 6.4 6.4l1.4-2 4 1.6v3a2.6 2.6 0 0 1-2.9 2.6A19.5 19.5 0 0 1 4 5.9 2.6 2.6 0 0 1 6.6 3',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 4v6l4 2',close:'m5 5 14 14M19 5 5 19',alert:'M12 2 1 21h22zM12 8v6M12 16v1',pill:'M6 8h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8zM12 8v8',dna:'M4 3c0 6 16 6 16 12S4 21 4 21M20 3C20 9 4 9 4 15s16 6 16 6M7 6h10M7 12h10M7 18h10',syringe:'M18 2l4 4M19.5 3.5l-1 1M17 5L5 17l-2 4 4-2 12-12M13 5l4 4M10 8l4 4M7 11l4 4M3 21l2-2',truck:'M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',vial:'M9 3h6M10 3v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8',calcheck:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5m-6 9 2 2 4-4',file:'M6 3h7l5 5v13H6zM13 3v5h5M9 13h6M9 17h4',image:'M3 5h18v14H3zM3 16l4.5-4.5L12 16l3-3 6 6',vibrate:'M8 3h8v18H8zM4.5 8v8M19.5 8v8M2 10v4M22 10v4',zap:'M13 2 4 14h6l-1 8 9-12h-6z',battery:'M2 8h16v8H2zM18 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2M4 10h9v4H4z',pause:'M7 5h3v14H7zM14 5h3v14h-3z',copy:'M8 8h11v12H8zM5 16V4h11'
+ home:'M3 10 12 3l9 7v10h-6v-7H9v7H3z',health:'M3 12h4l3-7 4 14 3-7h4',ai:'M5 9 4 3l6 3h4l6-3-1 6a8 8 0 1 1-14 0M8 12h1m6 0h1m-6 4q2 2 4 0',discover:'M20 12a8 8 0 1 1-8-8m0 4a4 4 0 1 0 4 4m-4 0 9-9m-5 0h5v5',profile:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21v-3a8 6 0 0 1 16 0v3',back:'m14 5-7 7 7 7',arrow:'m9 5 7 7-7 7',plus:'M12 4v16M4 12h16',bell:'M5 17h14l-2-4V9a5 5 0 0 0-10 0v4l-2 4m5 3h4',camera:'M3 7h12v13H3zM15 11l6-4v13l-6-4M6 4h6',scan:'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0V6m-3 5v1a6 6 0 0 0 12 0v-1m-6 7v4m-3 0h6',paw:'M9 12q3-4 6 0l3 5q0 4-6 2-6 2-6-2zM5 7a1.5 2 0 1 0 0 .1M10 4a1.5 2 0 1 0 0 .1M15 4a1.5 2 0 1 0 0 .1M20 7a1.5 2 0 1 0 0 .1',settings:'m9 3-1 3-3 1-2 3 2 2-1 3 2 3 3-1 3 3 3-3 3 1 2-3-1-3 2-2-2-3-3-1-1-3zM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',heart:'M12 21 3 12C-3 3 9 0 12 7c3-7 15-4 9 5z',comment:'M21 11a9 8 0 0 1-13 7l-6 3 2-6a9 8 0 1 1 17-4',bookmark:'M6 3h12v18l-6-4-6 4z',send:'M3 3l18 8-8 3-3 8-7-19m0 0 10 11',moon:'M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10',chart:'M4 20V10h4v10m2 0V6h4v14m2 0V2h4v18M2 20h20',device:'M7 3h10v18H7zM10 17h4',fence:'m12 3 8 6-3 11H7L4 9zM12 3v4M4 9l4 2m9 0 3-2',geofence:'M4 8V5.6A1.6 1.6 0 0 1 5.6 4H8M16 4h2.4A1.6 1.6 0 0 1 20 5.6V8M20 16v2.4a1.6 1.6 0 0 1-1.6 1.6H16M8 20H5.6A1.6 1.6 0 0 1 4 18.4V16M12 9.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 1 0 0-4.8',food:'M5 8h14l-2 12H7zM3 8h18M9 4h6',check:'m5 12 4 4L20 5',logout:'M9 4H4v16h5m4-13 5 5-5 5m-5-5h13',crown:'m3 6 5 5 4-7 4 7 5-5-3 14H6z',volume:'M3 9h5l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',play:'m8 4 12 8-12 8z',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',edit:'m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0',lock:'M5 10h14v11H5zM8 10V6a4 4 0 0 1 8 0v4',search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14m5 12 6 6',share:'M12 16V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2',refresh:'M20 7a9 9 0 1 0 1 9M20 2v6h-6',info:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 7v7m0-11v1',help:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M9.7 9.5a2.4 2.4 0 1 1 3.3 2.3c-.7.3-1 .8-1 1.6v.3M12 16.7v.1',power:'M12 3.5v8M7.6 6.4a7 7 0 1 0 8.8 0',mail:'M3 5h18v14H3zM3 5l9 7 9-7',phone:'M6.6 3h3l1.6 4-2 1.4a13 13 0 0 0 6.4 6.4l1.4-2 4 1.6v3a2.6 2.6 0 0 1-2.9 2.6A19.5 19.5 0 0 1 4 5.9 2.6 2.6 0 0 1 6.6 3',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18m0 4v6l4 2',close:'m5 5 14 14M19 5 5 19',alert:'M12 2 1 21h22zM12 8v6M12 16v1',pill:'M6 8h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8zM12 8v8',dna:'M4 3c0 6 16 6 16 12S4 21 4 21M20 3C20 9 4 9 4 15s16 6 16 6M7 6h10M7 12h10M7 18h10',syringe:'M18 2l4 4M19.5 3.5l-1 1M17 5L5 17l-2 4 4-2 12-12M13 5l4 4M10 8l4 4M7 11l4 4M3 21l2-2',truck:'M3 6h11v10H3zM14 9h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',vial:'M9 3h6M10 3v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8',calcheck:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5m-6 9 2 2 4-4',file:'M6 3h7l5 5v13H6zM13 3v5h5M9 13h6M9 17h4',image:'M3 5h18v14H3zM3 16l4.5-4.5L12 16l3-3 6 6',vibrate:'M8 3h8v18H8zM4.5 8v8M19.5 8v8M2 10v4M22 10v4',zap:'M13 2 4 14h6l-1 8 9-12h-6z',battery:'M2 8h16v8H2zM18 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2M4 10h9v4H4z',pause:'M7 5h3v14H7zM14 5h3v14h-3z',copy:'M8 8h11v12H8zM5 16V4h11'
 };
 const BRANDS={
  facebook:{vb:'0 0 320 512',d:'M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z'},
@@ -226,7 +226,7 @@ const docs=[...document.querySelectorAll('.doc-page')];
 const docMap=Object.fromEntries(docs.map(e=>[e.dataset.page,e]));
 const modules=[['login','账户','lock'],['home','首页','home'],['monitor','实时看护','camera'],['health','健康','health'],['ai','AI 管家','ai'],['discover','发现','discover'],['profile','我的','profile']];
 const moduleName=g=>(modules.find(x=>x[0]===g)||['','Home'])[1];
-const titles={home:'',health:'Health Analysis',ai:'AI Butler','daily-sleep':'今日健康报告','weekly-report':'每周健康报告','trend-analysis':'每周健康报告','report-history':'报告历史',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details','health-data':'Health Data',report:'Professional report',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus','membership-upgrade':'Upgrade plan','membership-downgrade':'Downgrade plan',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report','device-bind':'Bind a device',training:'Training','training-plan':'Training plan','training-history':'Training history','training-report':'Training Report','training-plan-report':'Training plan report'};
+const titles={home:'','setup-choice':'Get started','family-join':'Join a family',health:'Health Analysis',ai:'AI Butler','daily-sleep':'今日健康报告','weekly-report':'每周健康报告','trend-analysis':'每周健康报告','report-history':'报告历史',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details','health-data':'Health Data',report:'Professional report',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus','membership-upgrade':'Upgrade plan','membership-downgrade':'Downgrade plan',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report','device-bind':'Bind a device',training:'Training','training-plan':'Training plan','training-history':'Training history','training-report':'Training Report','training-plan-report':'Training plan report'};
 Object.assign(titles,{events:'Events','event-detail':'Event details','event-edit':'Event',privacy:'Privacy Policy',terms:'Terms of Service'});
 const pet=()=>state.pets.find(p=>p.id===state.selected)||state.pets[0]||null;
 const petName=id=>(state.pets.find(p=>p.id===id)||{}).name||'Unlinked';
@@ -241,7 +241,7 @@ function relatedDevices(){return state.devices.filter(d=>state.selected==='all'|
 function metrics(){const n=pet()?.id==='milo'?1:pet()?.id==='coco'?2:0,week=view.range==='week',dateFactor=view.range==='date'?(Number(view.date.replace(/-/g,''))%7):0;return {steps:[5462,3210,4820][n]+(week?980:dateFactor*97),sleep:[8.5,12.2,9.1][n]+(week?.4:dateFactor/10),heart:[98,125,105][n]+(week?-4:dateFactor),temp:[38.5,38.3,38.6][n],breath:[22,25,24][n],hrv:[42,38,45][n],bowel:[2,1,2][n],activity:[2.5,1.8,2.2][n]};}
 const metricInfo={steps:['Daily steps','steps',6000],sleep:['Sleep','h',8.5],heart:['Heart Rate','bpm',98],temp:['Body temperature','°C',38.5],breath:['Breathing Channel','breaths/min',22],hrv:['HRV','ms',42],bowel:['Toileting','times',2],activity:['Active time','h',2.5]};
 function petOptions(includeNone=false){return (includeNone?[['','Link later / Shared device']]:[]).concat(state.pets.map(p=>[p.id,p.name]));}
-function petStrip(all=true,addPet=true){return `<div class="pets">${state.pets.map(p=>`<button class="pet-chip ${state.selected===p.id?'active':''}" data-action="pet" data-id="${esc(p.id)}" aria-label="Switch pet ${esc(p.name)}">${`<span class="pet-avatar">${img(p.photo,'',p.name)}${p.abnormal?'<span class="pet-warn" title="Abnormal data risk" aria-label="Abnormal data risk">!</span>':''}</span>`}<span>${esc(p.name)}</span></button>`).join('')}${all?`<button class="pet-chip ${state.selected==='all'?'active':''}" data-action="pet" data-id="all"><span class="pet-symbol">${icon('paw')}</span><span>All Pets</span></button>`:''}${addPet?`<button class="pet-chip" data-go="pet-edit"><span class="pet-symbol">${icon('plus')}</span><span>Add Pet</span></button>`:''}</div>`;}
+function petStrip(all=true,addPet=true){return `<div class="pets">${state.pets.map(p=>`<button class="pet-chip ${state.selected===p.id?'active':''}" data-action="pet" data-id="${esc(p.id)}" aria-label="Switch pet ${esc(p.name)}">${`<span class="pet-avatar">${img(p.photo,'',p.name)}${p.abnormal?'<span class="pet-warn" title="Abnormal data risk" aria-label="Abnormal data risk">!</span>':''}${famIsSharedPet(p)?`<span class="pet-family-badge" title="Family pet" aria-label="Family pet">${icon('home')}</span>`:''}</span>`}<span>${esc(p.name)}</span></button>`).join('')}${all?`<button class="pet-chip ${state.selected==='all'?'active':''}" data-action="pet" data-id="all"><span class="pet-symbol">${icon('paw')}</span><span>All Pets</span></button>`:''}${addPet?`<button class="pet-chip" data-go="pet-edit"><span class="pet-symbol">${icon('plus')}</span><span>Add Pet</span></button>`:''}</div>`;}
 function petSelect(label='Current pet',value=pet()?.id,change='select-pet'){return selectField(label,'pet',petOptions(),value,`data-change="${change}"`);}
 function deviceCard(d){return `<button class="device-card" data-go="${query('device-detail',{id:d.id})}">${img(devImg(d.type),'',d.name)}<span class="info"><b>${esc(d.name)}</b><span class="badge ${d.online?'':'offline'}">${d.online?'● Connected':'● Offline'}</span><small> · ${d.battery}%</small><br><small>${esc(d.pet?petName(d.pet):'Shared device')}</small></span>${icon('arrow')}</button>`;}
 function heading(title,link='',text='See All'){return `<div class="section-heading"><h3>${title}</h3>${link?navButton(link,text):''}</div>`;}
@@ -1294,7 +1294,7 @@ function sharePage(){
 }
 function authorPage(){const a=author(param('id'));if(a.id==='me')return profile();const posts=state.posts.filter(p=>p.author===a.id);const left=[],right=[];posts.forEach((p,i)=>{(i%2?right:left).push(discoverCard(p,i,discoverTopicOf(p,i),i));});const feed=posts.length?`<div class="up-feed"><div class="ds-grid">${right.length?`<div class="ds-col">${left.join('')}</div><div class="ds-col">${right.join('')}</div>`:`<div class="ds-col">${left.join('')}</div>`}</div></div>`:empty('No posts yet','This user has not shared anything.');return `<div class="up-card"><div class="up-head">${img(a.avatar,'up-avatar',a.name)}<span class="up-id"><b>${esc(a.name)}</b><span class="up-loc">${icon('pin')}${esc(a.location)}</span></span>${icon('arrow')}</div><h4 class="up-about">About me</h4><p class="up-bio">${esc(a.bio)}</p><div class="up-stats"><div><small>Posts</small><b>${posts.length}</b></div><div><small>Followers</small><b>${a.followers||0}</b></div></div></div>${feed}`;}
 function postGrid(posts){return posts.length?`<div class="post-grid">${posts.map(p=>navButton('post?id='+p.id,img(postPhotos(p)[0]||'','','Open post'),'')).join('')}</div>`:empty('Nothing here yet','Share a post or like something you love.','discover','Explore community');}
-function profile(){const p=state.profile||{},gts=state.geneticTests||[],gNew=gts.filter(t=>t&&t.unseen!==false).length,posts=(state.posts||[]).filter(x=>x&&(view.profileTab==='liked'?x.liked:x.author==='me'));return `<div class="ph-row"><button class="ph-ava" data-action="avatar-view" aria-label="View profile photo">${img(p.avatar||'profile_avatar.jpg','avatar lg',p.name)}</button><div class="grow"><div class="ph-name"><strong>${esc(p.name)}</strong><button class="ph-edit" data-go="personal" aria-label="Edit profile" title="Edit profile">${icon('edit')}</button></div><span class="muted ph-loc">${icon('pin')}${esc(p.location)}</span></div></div><button class="mb-entry" data-go="membership">${icon('crown')}<span class="grow">Upgrade / Renew Membership</span>${icon('arrow')}</button><h4>About me</h4><p class="muted">${esc(p.bio)}</p><div class="stat-row">${navButton('friends?kind=posts',`<small>Posts</small><b>${(state.posts||[]).filter(p=>p&&p.author==='me').length}</b>`,'')}${navButton('friends?kind=followers',`<small>Followers</small><b>46</b>`,'')}</div><button class="device-card pets-card" data-go="pets"><span class="grow"><b>My pets (${(state.pets||[]).length})</b></span>${(state.pets||[]).slice(0,3).map(p=>img(p.photo,'avatar',p.name)).join('')}${icon('arrow')}</button><button class="device-card" data-go="genetic?all=1"><span class="grow"><b>Genetic Test (${gts.length})${gNew?`<span class="gt-new">${gNew} new</span>`:''}</b></span>${icon('dna')}${icon('arrow')}</button><button class="device-card" data-go="training"><span class="grow"><b>Training records</b></span>${icon('chart')}${icon('arrow')}</button>${segments([['posts','Moments'],['liked','Liked']],view.profileTab,'profile-tab')}${postGrid(posts)}${navButton('publish','Share a moment','secondary')}${state.member?'':''}`;}
+function profile(){const p=state.profile||{},gts=state.geneticTests||[],gNew=gts.filter(t=>t&&t.unseen!==false).length,posts=(state.posts||[]).filter(x=>x&&(view.profileTab==='liked'?x.liked:x.author==='me'));return `<div class="ph-row"><button class="ph-ava" data-action="avatar-view" aria-label="View profile photo">${img(p.avatar||'profile_avatar.jpg','avatar lg',p.name)}</button><div class="grow"><div class="ph-name"><strong>${esc(p.name)}</strong><button class="ph-edit" data-go="personal" aria-label="Edit profile" title="Edit profile">${icon('edit')}</button></div><span class="muted ph-loc">${icon('pin')}${esc(p.location)}</span></div></div><button class="mb-entry" data-go="membership">${icon('crown')}<span class="grow">Upgrade / Renew Membership</span>${icon('arrow')}</button><button class="mb-entry" data-go="family">${icon('profile')}<span class="grow">My Family</span>${icon('arrow')}</button><h4>About me</h4><p class="muted">${esc(p.bio)}</p><div class="stat-row">${navButton('friends?kind=posts',`<small>Posts</small><b>${(state.posts||[]).filter(p=>p&&p.author==='me').length}</b>`,'')}${navButton('friends?kind=followers',`<small>Followers</small><b>46</b>`,'')}</div><button class="device-card pets-card" data-go="pets"><span class="grow"><b>My pets (${(state.pets||[]).length})</b></span>${(state.pets||[]).slice(0,3).map(p=>img(p.photo,'avatar',p.name)).join('')}${icon('arrow')}</button><button class="device-card" data-go="genetic?all=1"><span class="grow"><b>Genetic Test (${gts.length})${gNew?`<span class="gt-new">${gNew} new</span>`:''}</b></span>${icon('dna')}${icon('arrow')}</button><button class="device-card" data-go="training"><span class="grow"><b>Training records</b></span>${icon('chart')}${icon('arrow')}</button>${segments([['posts','Moments'],['liked','Liked']],view.profileTab,'profile-tab')}${postGrid(posts)}${navButton('publish','Share a moment','secondary')}${state.member?'':''}`;}
 function pets(){return `${state.pets.map(p=>`<button class="device-card" data-go="pet-detail?id=${esc(p.id)}">${img(p.photo,'',p.name)}<span class="info"><b>${esc(p.name)}</b>${p.abnormal?'<span class="badge warn">High HR</span>':''}<small>${esc(p.type)} · ${esc(p.breed)}<br>${esc(p.weight)} kg</small></span>${icon('arrow')}</button>`).join('')||empty('No pets yet','Add a pet to start tracking.')}${navButton('pet-edit',icon('plus')+' Add Pet','primary')}`;}
 const PET_ANGLES=[['front','Front'],['left','Left side'],['right','Right side'],['back','Back'],['top','Top'],['bottom','Bottom'],['leftDiag','Left diagonal'],['rightDiag','Right diagonal']];
 const petPhotoSlots={};
@@ -1450,6 +1450,19 @@ function startBindDoneCountdown(){
   if(el)el.textContent=String(Math.max(view.bindDone,1));
   if(view.bindDone<=0){clearInterval(bindDoneTimer);bindDoneTimer=null;view.bindWiz=null;go('home');toast('Setup complete — welcome to MoonBack!');}
  },1000);
+}
+function setupChoice(){
+ const card=(ic,title,desc,route,alt)=>`<button class="setup-card" data-go="${route}">
+  <span class="setup-ic${alt?' alt':''}">${icon(ic)}</span>
+  <span class="setup-info"><b>${esc(title)}</b><small>${esc(desc)}</small></span>
+  <span class="setup-arrow">${icon('arrow')}</span>
+ </button>`;
+ return `<div class="setup-wrap">
+  <div class="setup-hero"><span class="setup-tag">WELCOME TO MOONBACK</span><h2>How would you like to start?</h2><p>Connect your own device, or join a family that already shares pets and devices.</p></div>
+  ${card('device','Bind a device','Scan the QR code or enter the SN to set up a Smart Harness or Smart House.','device-bind')}
+  ${card('home','Join a family','Enter an invite code or scan a QR code to join a family.','family-join',true)}
+  <p class="setup-note">You can join or create a family later in My Family.</p>
+ </div>`;
 }
 function deviceBind(){
  const w=bindWiz();
@@ -2976,15 +2989,15 @@ function trainingHistory(){
  ${list.length?list.map(s=>`<button class="tr-item" data-go="training-report?id=${esc(s.id)}">${trRing(s.score)}<span class="grow"><b>${esc(s.plan)}</b><small>${esc(s.pet)} · ${esc(s.date)} · ${esc(s.duration)}</small><small>${esc(s.reason)}</small></span>${icon('arrow')}</button>`).join(''):empty('No sessions yet','Training reports appear here after each session.','training','Back to training')}
  <p class="tr-note">Reports are read-only and include device-confirmed feedback only.</p>`;
 }
-const renderers={home,events:eventsPage,'event-detail':eventDetail,'event-edit':eventEdit,health,ai,'daily-sleep':hbDailySleep,'weekly-report':hbWeeklyReport,'trend-analysis':hbTrend,'report-history':hbReportHistory,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,'health-data':healthData,training,'training-plan':trainingPlanEdit,'training-history':trainingHistory,'training-report':trainingReport,'training-plan-report':trainingPlanReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,'membership-upgrade':membershipUpgrade,'membership-downgrade':membershipDowngrade,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,'device-bind':deviceBind};
+const renderers={home,events:eventsPage,'event-detail':eventDetail,'event-edit':eventEdit,health,ai,'daily-sleep':hbDailySleep,'weekly-report':hbWeeklyReport,'trend-analysis':hbTrend,'report-history':hbReportHistory,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,'health-data':healthData,training,'training-plan':trainingPlanEdit,'training-history':trainingHistory,'training-report':trainingReport,'training-plan-report':trainingPlanReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,'membership-upgrade':membershipUpgrade,'membership-downgrade':membershipDowngrade,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,'device-bind':deviceBind,'setup-choice':setupChoice,'family-join':familyJoin};
 function render(keepScroll=false){
  const pos=$('#app-content').scrollTop,doc=docMap[current.page],group=doc.dataset.group;
  $('#top-tabs').innerHTML=modules.map(([r,t,i])=>`<button class="tab ${r===group?'active':''}" role="tab" aria-selected="${r===group}" data-go="${r}">${icon(i)}${t}</button>`).join('');
  $('#bottom-nav').innerHTML=modules.filter(m=>!['login','monitor'].includes(m[0])).map(([r,t,i])=>`<button data-go="${r}" class="${r===group?'active':''}" aria-label="App navigation ${t}" aria-current="${r===group?'page':'false'}">${icon(i)}<span>${({home:'Home',health:'Health',ai:'AI Butler',discover:'Discover',profile:'Profile'})[r]}</span></button>`).join('');
- const noNav=group==='login'||['post','publish','share','device-bind','genetic','genetic-new','genetic-report','fence','fences','fence-edit','training-plan','training-history','training-report','training-plan-report','membership','membership-upgrade','membership-downgrade','event-detail','event-edit'].includes(current.page);
+ const noNav=group==='login'||['post','publish','share','device-bind','genetic','genetic-new','genetic-report','fence','fences','fence-edit','training-plan','training-history','training-report','training-plan-report','membership','membership-upgrade','membership-downgrade','family','family-join','family-invite','family-benefits','event-detail','event-edit'].includes(current.page);
  $('#bottom-nav').hidden=noNav;
  $('#bottom-nav').style.display=noNav?'none':'flex';
- const main=['home','health','ai','discover','profile','login'].includes(current.page);
+ const main=['home','health','ai','discover','profile','login','setup-choice'].includes(current.page);
  let header=(main||current.page==='share')?'':ib('back','Back','data-action="back"');
  header+=current.page==='home'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}${ib('plus','Add device','data-action="add-device-menu"')}`:(current.page==='health'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}`:(current.page==='login'?'':`<h2>${esc(current.page==='pet-edit'&&param('id')?'Edit Pet':(current.page==='fence'&&fzName()?fzName():(current.page==='membership'&&view.memberTab==='data'?'Data service':(titles[current.page]||doc.dataset.en||doc.querySelector('h2').textContent))))}</h2>`));
  if(['daily-sleep','weekly-report','trend-analysis','report-history'].includes(current.page))header='';
@@ -2994,12 +3007,14 @@ function render(keepScroll=false){
  if(current.page==='profile')header+=ib('crown','Membership','data-go="membership"')+ib('settings','Settings','data-go="settings"');
  if(current.page==='genetic')header+=ib('plus','Add Genetic Test','data-go="genetic-new"');
  if(current.page==='events')header+=ib('plus','Add event','data-go="event-edit"');
+ if(current.page==='family'&&view.famEmpty!=='no-family')header+=`<button class="icon-btn fam-more-btn" data-action="fam-more" aria-label="More options" aria-expanded="${!!view.famMoreOpen}">${famMoreIcon()}</button>${view.famMoreOpen?famMoreMenu():''}`;
  if(current.page==='training')header+=ib('plus','Add training plan','data-go="training-plan"')+ib('clock','History','data-go="training-history"');
  if(current.page==='event-edit')header=ib('back','Back','data-action="back"')+`<h2>${param('id')?'Edit event':'New event'}</h2>`;
  if(current.page==='fence')header+=(fzName()?ib('power','Turn fence off','data-action="fence-off"'):'')+ib('settings','Manage fences','data-go="fences"');
  if(current.page==='fences')header+=ib('plus','New fence','data-go="fence-edit"');
  if(current.page==='fence-edit'){const feId=param('id');header=`${ib('back','Back','data-action="back"')}<h2>${feId?'Edit fence':'New fence'}</h2>${feId?ib('trash','Delete fence',`data-action="fence-delete" data-id="${esc(feId)}"`):''}`;}
  $('#app-header').innerHTML=header;
+ if(current.page.startsWith('family')&&typeof syncFamRoleBtns==='function')syncFamRoleBtns();syncFamEmptyBtns();
  $('#app-content').classList.toggle('ds-page',current.page==='discover');
  $('#app-content').classList.toggle('has-composer',current.page==='post');
  $('#app-content').classList.toggle('has-publish',current.page==='publish');
@@ -3427,10 +3442,10 @@ case 'set-topic':{const cur=String(publishDraft.tags||'').split(/[,\s]+/).filter
  case 'device-filter':view.deviceFilter=v;render();break;
  case 'friends-kind':go('friends?kind='+v);break;
  case 'login-mode':view.loginMode=v;render();break;
- case 'demo-login':go('device-bind');toast('Signed in with the demo account');break;
+ case 'demo-login':go('setup-choice');toast('Signed in with the demo account');break;
  case 'lg-step':{if(v==='buttons')view.lgStep='buttons';else{view.lgStep='code';view.lgMode=v;}render();break;}
  case 'lg-agree-toggle':{const cb=$('#lg-agree');if(cb){cb.checked=!cb.checked;view.lgAgreed=cb.checked;const box=$('#lg-agree-box');if(box&&cb.checked)box.classList.remove('lg-warn');}break;}
- case 'lg-oauth':{if(!lgGate())break;go('device-bind');toast('Signed in with '+v+' (demo)');break;}
+ case 'lg-oauth':{if(!lgGate())break;go('setup-choice');toast('Signed in with '+v+' (demo)');break;}
  case 'lg-send':{if(!lgGate())break;const f=$('#app-content').querySelector('[data-form="lg-login"]');if(!f)break;const acct=String(f.elements.account.value||'').trim();const ok=view.lgMode==='phone'?/^[\d\s()\-]{10,20}$/.test(acct):/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(acct);f.querySelector('.form-error').textContent=ok?'':(view.lgMode==='phone'?'Enter a valid US mobile number.':'Enter a valid email address.');if(!ok)break;view.lgCooldownUntil=Date.now()+60000;lgStartTick();toast('Demo code sent - 123456');break;}
  case 'verification-code':modal('Verification code','The code is 123456. No SMS or email is sent.');break;
  case 'logout':confirm('Sign out?','You will go to the sign-in page; pets and demo content stay in this browser.',()=>{go('login');toast('Signed out');});break;
@@ -3786,7 +3801,7 @@ document.addEventListener('submit',e=>{
    if(!ok){error(view.lgMode==='phone'?'Enter a valid US mobile number.':'Enter a valid email address.');return;}
    if(!/^\d{6}$/.test(code)){error('Enter the 6-digit verification code.');return;}
    if(code!=='123456'){error('Demo verification code is 123456.');return;}
-  f.reset();go('device-bind');toast('Signed in (demo)');break;
+  f.reset();go('setup-choice');toast('Signed in (demo)');break;
  }
  case 'login':case 'register':case 'forgot':{
   if(view.loginMode==='phone'&&!/^\+?[\d\s-]{6,20}$/.test(s('account'))){error('Enter a valid phone number, e.g. +1 415 555 0132.');return;}
@@ -3794,7 +3809,7 @@ document.addEventListener('submit',e=>{
   if(s('password').length<6){error('Password must be at least 6 characters.');return;}
   if(kind==='register'&&s('password')!==s('confirm')){error('The passwords do not match.');return;}
   if(kind==='forgot'&&s('code')!=='123456'){error('The verification code is 123456.');return;}
-  f.reset();go(kind==='forgot'?'login':'device-bind');toast(kind==='forgot'?'Demo reset complete; no real password changed':kind==='register'?'Demo sign-up complete':'Signed in with the demo account');break;
+  f.reset();go(kind==='forgot'?'login':'setup-choice');toast(kind==='forgot'?'Demo reset complete; no real password changed':kind==='register'?'Demo sign-up complete':'Signed in with the demo account');break;
  }
  case 'pet':{
   if(!s('name')){error('Enter a pet name.');return;}
@@ -3914,6 +3929,463 @@ document.addEventListener('input',e=>{const el=e.target;if(el.name!=='comment')r
 document.addEventListener('input',e=>{const el=e.target;if(el.name==='transText')view.transText=el.value;});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.input!=='topic-input')return;const q=String(el.value||'').trim().replace(/^#/,'').toLowerCase();document.querySelectorAll('#app-content .topic-item').forEach(it=>{it.hidden=!!q&&!String(it.dataset.value).toLowerCase().includes(q);});});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const el=e.target;if(el.dataset.input!=='topic-input')return;e.preventDefault();const v=String(el.value||'').trim().replace(/^#/,'');if(!v)return;const cur=String(publishDraft.tags||'').split(/[,\s]+/).filter(Boolean);if(!cur.includes(v))cur.push(v);publishDraft.tags=cur.join(' ');render(true);});
+/* ===== Family Account（2026-12-24） ===== */
+const FAM_MAX=10;
+const FAM_TIERS={free:{chats:0,consults:0,history:30,full:false},plus:{chats:5000,consults:50,history:180,full:true},pro:{chats:5000,consults:200,history:365,full:true}};
+const FAM_CANDIDATES=[
+ {id:'u_liam',name:'Liam',tier:'free',pets:[{id:'coco',name:'Coco'},{id:'bobo',name:'Bobo'}]},
+ {id:'u_olivia',name:'Olivia',tier:'plus',pets:[{id:'hamm',name:'Hamm'}]},
+ {id:'u_noah',name:'Noah',tier:'pro',pets:[{id:'daisy',name:'Daisy'}]}
+];
+function famSeed(){
+ return {
+  name:'MoonBack Family',owner:'u_me',inviteCode:'MB-FAM-8421',dissolved:false,
+  members:[
+   {id:'u_me',name:(state.profile&&state.profile.name)||'Kevin',tier:'plus',chats:3280,consults:38},
+   {id:'u_emma',name:'Emma',tier:'free',chats:0,consults:0},
+   {id:'u_alex',name:'Alex',tier:'plus',chats:0,consults:0},
+   {id:'u_sofia',name:'Sofia',tier:'pro',chats:1200,consults:200}
+  ],
+  sharedPets:[
+   {id:'lucky',name:'Lucky',origin:'u_me'},
+   {id:'milo',name:'Milo',origin:'u_me'},
+   {id:'daisy0',name:'Daisy',origin:'u_emma'}
+  ],
+  personalPets:[
+   {id:'bobo0',name:'Bobo',owner:'u_me'},
+   {id:'rocky',name:'Rocky',owner:'u_alex'},
+   {id:'coco0',name:'Coco',owner:'u_emma'}
+  ],
+  dataServices:[
+   {device:'Smart Harness · Lucky',payer:'You',plan:'$9 / mo'},
+   {device:'Smart Harness · Milo',payer:'Emma',plan:'$108 / yr'}
+  ],
+  logs:[
+   'Daisy was added to sharing by Emma; ownership moved to Owner.',
+   'Emma joined the family with a Free plan.'
+  ]
+ };
+}
+function famInit(){if(!state.family||!Array.isArray(state.family.members)||!state.family.members.length){state.family=famSeed();save();}}
+function famLog(t){const f=state.family;f.logs=f.logs||[];f.logs.unshift(t);f.logs=f.logs.slice(0,20);}
+function famMember(id){return (state.family.members||[]).find(m=>m.id===id)||{id:'',name:'Unknown',tier:'free',chats:0,consults:0};}
+function famActor(){return famMember(view.famActor||state.family.owner);}
+function famIsOwner(){return famActor().id===state.family.owner;}
+function famLimitText(){return state.family.members.length+' / '+FAM_MAX+' members';}
+function famQuota(m){const t=FAM_TIERS[m.tier]||FAM_TIERS.free;return m.tier==='free'?'Free':(m.chats+' / '+t.chats+' chats · '+m.consults+' / '+t.consults+' consults');}
+function famBtn(label,act,cls='fam-btn',extra=''){return `<button class="${cls}" data-action="${act}" ${extra}>${esc(label)}</button>`;}
+function famOwnerActions(){
+ const f=state.family,me=famActor(),isOwner=me.id===f.owner;
+ const others=f.members.filter(m=>m.id!==f.owner);
+ return `<div class="fam-foot">
+ ${isOwner?`<label class="fam-sel">Transfer to <select data-action="fam-transfer-sel">${others.map(m=>`<option value="${esc(m.id)}" ${view.famTransferTo===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>${famBtn('Transfer ownership','fam-transfer','fam-btn primary')}${famBtn('Dissolve family','fam-dissolve','fam-btn danger')}`:famBtn('Leave family','fam-leave','fam-btn danger')}
+ </div>`;
+}
+function famEmptyState(ic,title,desc,action=''){
+ return `<div class="fam-empty"><span class="fam-empty-ic">${icon(ic)}</span><b>${esc(title)}</b><p>${esc(desc)}</p>${action}</div>`;
+}
+function famNoFamilyView(){
+ return `<div class="fam-hero fam-hero-empty"><div class="fam-hero-top"><span class="fam-tag">FAMILY ACCOUNT</span></div>
+  <div class="fam-empty"><span class="fam-empty-ic">${icon('home')}</span><b>No family yet</b><p>Create a family to share pets and devices, or join one with an invite code.</p></div>
+  <div class="fam-hero-actions">${famBtn('Create a family','fam-create','fam-btn primary')}${famBtn('Join a family','fam-go-join','fam-btn')}</div></div>`;
+}
+function family(){
+ famInit();const f=state.family;
+ if(view.famEmpty==='no-family')return famNoFamilyView();
+ if(f.dissolved){return `<div class="fam-hero"><div class="fam-hero-top"><span class="fam-tag">FAMILY ACCOUNT</span></div><h2>Not in a family</h2><p>Family dissolved. All merged pets belong to the Owner; private pets are unchanged.</p><div class="fam-hero-actions">${famBtn('Create a family','fam-create','fam-btn primary')}${famBtn('Join with a code','fam-go-join','fam-btn')}</div></div>`;}
+ const me=famActor(),isOwner=me.id===f.owner,shared=view.famEmpty==='no-pets'?[]:(f.sharedPets||[]),personal=(f.personalPets||[]).filter(p=>p.owner===me.id),members=view.famEmpty==='no-members'?[]:(f.members||[]);
+ return `<div class="fam-name-row"><h2>${esc(f.name)}${isOwner?`<button class="fam-name-edit" data-action="fam-edit-name" aria-label="Edit family name" title="Edit family name">${icon('edit')}</button>`:''}</h2></div>
+ <div class="fam-stats"><div class="fam-stat"><b>${members.length}</b><span>members</span></div><div class="fam-stat"><b>${shared.length}</b><span>pets</span></div></div>
+ <div class="fam-card"><div class="fam-card-h"><b>Members</b><span class="fam-count">${members.length} / ${FAM_MAX}</span></div>
+  ${members.length?members.map(m=>famSwipeRow(`<div class="fam-row-left">${img(famAvatar(m.id),'fam-ava',m.name)}<div class="fam-who"><div class="fam-name-line"><b>${esc(m.name)}${m.id==='u_me'?' (Me)':''}</b>${famTierIcon(m.tier)}</div>${m.id===f.owner?'<span class="fam-pill owner">Owner</span>':''}</div></div>`,isOwner&&m.id!==f.owner?famBtn('Remove','fam-remove-member','fam-btn mini','data-id="'+esc(m.id)+'"'):'')).join(''):famEmptyState('profile','No members yet','Invite people to share pets, devices and care together.',isOwner?famBtn('Invite member','fam-menu-invite','fam-btn primary'):'')}
+ </div>
+ <div class="fam-card"><div class="fam-card-h"><b>Family pets</b></div>
+  ${shared.length?shared.map(p=>famSwipeRow(`<div class="fam-row-left">${img(famPetPic(p),'fam-pet-ava',p.name)}<div class="fam-who"><b>${esc(p.name)}</b><small>Owned by ${esc(famMember(f.owner).name)} · Added by ${esc(famMember(p.origin).name)}</small></div></div>`,isOwner?famBtn('Remove sharing','fam-remove-pet','fam-btn mini','data-id="'+esc(p.id)+'"'):'','data-action="fam-pet-profile" data-id="'+esc(p.id)+'"')).join(''):famEmptyState('paw','No family pets yet','Share one of your pets to see its data with the family.',famBtn('Share Pet','fam-menu-share-pet','fam-btn primary'))}
+ </div>
+`;
+}
+function famQrMatrix(code){
+ const n=25,m=Array.from({length:n},()=>Array(n).fill(0));
+ let h=2166136261;
+ for(const ch of String(code)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}
+ const rnd=()=>{h^=h<<13;h^=h>>>17;h^=h<<5;return (h>>>0)/4294967296;};
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)m[y][x]=rnd()>0.5?1:0;
+ const finder=(ox,oy)=>{
+  for(let y=0;y<7;y++)for(let x=0;x<7;x++){
+   const edge=x===0||y===0||x===6||y===6,core=x>=2&&x<=4&&y>=2&&y<=4;
+   m[oy+y][ox+x]=edge||core?1:0;
+  }
+  for(let y=-1;y<=7;y++)for(let x=-1;x<=7;x++){
+   if(x!==-1&&y!==-1&&x!==7&&y!==7)continue;
+   const yy=oy+y,xx=ox+x;if(yy>=0&&yy<n&&xx>=0&&xx<n)m[yy][xx]=0;
+  }
+ };
+ finder(0,0);finder(n-7,0);finder(0,n-7);
+ return m;
+}
+function famQrSvg(code){
+ const m=famQrMatrix(code),n=m.length,q=2,size=n+q*2;let d='';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])d+='M'+(x+q)+' '+(y+q)+'h1v1h-1z';
+ return `<svg class="fam-qr" viewBox="0 0 ${size} ${size}" role="img" aria-label="Family invite QR code"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#1b2735"/></svg>`;
+}
+function famSaveQr(){
+ const code=state.family.inviteCode,m=famQrMatrix(code),n=m.length,q=2,cell=10,size=(n+q*2)*cell;
+ const cv=document.createElement('canvas');cv.width=cv.height=size;
+ const c=cv.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,size,size);c.fillStyle='#1b2735';
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(m[y][x])c.fillRect((x+q)*cell,(y+q)*cell,cell,cell);
+ try{
+  const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='MoonBack-invite-'+code+'.png';
+  document.body.appendChild(a);a.click();a.remove();toast('QR code image saved');
+ }catch(err){toast('Could not save the QR code image');}
+}
+function famCopyCode(){
+ const code=state.family.inviteCode;let ok=false;
+ const ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';
+ document.body.appendChild(ta);ta.select();
+ try{ok=document.execCommand('copy');}catch(err){}
+ ta.remove();
+ if(navigator.clipboard&&navigator.clipboard.writeText)try{navigator.clipboard.writeText(code).catch(()=>{});}catch(err){}
+ toast(ok?'Invite code copied':'Invite code: '+code);
+}
+function familyJoin(){
+ const code=view.famJoinCode||'';
+ return `<div class="fam-join">
+  <div class="fam-card fam-join-card"><b class="fam-join-h">Invite code</b>
+   <p class="fam-note">Enter the invite code shared by the family Owner.</p>
+   <label class="fam-sel block">Invite code <span class="fam-join-input-wrap"><input id="famJoinCode" type="text" maxlength="24" autocomplete="off" placeholder="e.g. MB-FAM-8421" value="${esc(code)}"><button class="fam-join-scan-btn" data-action="fam-join-scan" aria-label="Scan QR code" title="Scan QR code">${icon('scan')}</button></span></label>
+   ${famBtn('Join family','fam-join-submit','fam-btn primary fam-join-btn')}
+  </div>
+ </div>`;
+}
+function famJoinDone(code){
+ famInit();const f=state.family;
+ view.famEmpty='';view.famJoinCode='';f.dissolved=false;
+ famLog('Joined family with invite code '+code+'.');
+ closeModal();go('family');toast('Joined '+f.name);
+}
+function familyInvite(){
+ famInit();const f=state.family,left=Math.max(0,FAM_MAX-f.members.length);
+ return `<div class="fam-hero fam-hero-sm"><div class="fam-hero-top"><span class="fam-tag">INVITE & JOIN</span><span class="fam-count">${famLimitText()}</span></div>
+  <h2>Invite code</h2><div class="fam-code">${esc(f.inviteCode)}</div>
+  <p>Valid for 24h · ${left} spot${left===1?'':'s'} left · New members use their existing account.</p>
+ </div>
+ <div class="fam-card fam-qr-card">
+  <div class="fam-qr-frame">${famQrSvg(f.inviteCode)}</div>
+  <p class="fam-qr-tip">Scan the QR code or send the invite code to invite someone.</p>
+  <div class="fam-qr-actions">${famBtn('Save image','fam-save-qr','fam-btn primary fam-qr-btn')}${famBtn('Copy code','fam-copy-code','fam-btn fam-qr-btn')}</div>
+ </div>`;
+}
+function familyBenefits(){
+ famInit();const f=state.family,me=famActor(),owner=famMember(f.owner);
+ return `<div class="fam-hero fam-hero-sm"><div class="fam-hero-top"><span class="fam-tag">BENEFITS & USAGE</span><span class="fam-pill">${esc(me.tier)}</span></div>
+  <h2>One-way sharing</h2><p>Personal plan first. Owner plan only when yours runs out. Members' plans are never shared with the Owner.</p>
+ </div>
+ <div class="fam-card"><div class="fam-card-h"><b>Simulate an action</b></div>
+  <label class="fam-sel block">Action <select data-action="fam-sim-op">${[['chat','AI chat (quota)'],['consult','Vet consult (quota)'],['report','Full report (feature)'],['history','365-day history (feature)']].map(x=>`<option value="${x[0]}" ${(view.famSimOp||'chat')===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label>
+  ${famBtn('Run simulation','fam-run-sim','fam-btn primary')}
+  ${view.famSimResult?`<div class="fam-result">${view.famSimResult}</div>`:''}
+ </div>
+ <div class="fam-card"><div class="fam-card-h"><b>Benefit sources</b></div>
+  <div class="fam-row"><div class="fam-who"><b>${esc(me.name)} · personal</b><small>${esc(famQuota(me))}</small></div><span class="fam-pill">First</span></div>
+  <div class="fam-row"><div class="fam-who"><b>${esc(owner.name)} · shared pool</b><small>${esc(famQuota(owner))}</small></div><span class="fam-pill owner">Fallback</span></div>
+  <p class="fam-note">Shared pool is one pool for the whole family, never multiplied by member count.</p>
+ </div>
+ <div class="fam-card"><div class="fam-card-h"><b>Data service</b><span class="fam-count">Follows device</span></div>
+  ${f.dataServices.map(d=>`<div class="fam-row"><div class="fam-who"><b>${esc(d.device)}</b><small>Paid by ${esc(d.payer)} · ${esc(d.plan)}</small></div></div>`).join('')}
+  ${famBtn('Simulate pet handover','fam-handover','fam-btn')}
+  ${view.famHandover?'<p class="fam-note">Data service stays with the device and its payer. No rebilling, transfer or suspension.</p>':''}
+  <p class="fam-note">Owner transfer, member leave, pet merge or family dissolve never change Data service.</p>
+ </div>
+ <div class="fam-foot">${famBtn('Reset family demo','fam-reset','fam-btn')}${famBtn('Back to family','fam-go-family','fam-btn')}</div>`;
+}
+function famSimulate(){
+ const f=state.family,me=famActor(),owner=famMember(f.owner),op=view.famSimOp||'chat';
+ const isOwner=me.id===owner.id,t=FAM_TIERS[me.tier]||FAM_TIERS.free,ot=FAM_TIERS[owner.tier]||FAM_TIERS.free;
+ let src='',msg='';
+ if(op==='chat'||op==='consult'){
+  const key=op==='chat'?'chats':'consults',label=op==='chat'?'AI chat':'Vet consult';
+  if(isOwner){
+   if(owner[key]>0){owner[key]--;src='Owner shared pool';msg=label+' used from your plan (shared pool).';}
+   else{src='Free';msg='No quota left. Upgrade to Plus or Pro.';}
+  }else if(me[key]>0){
+   me[key]--;src='Personal plan';msg=label+' used from '+me.name+'\'s '+me.tier+' plan.';
+  }else if(owner[key]>0){
+   owner[key]--;src='Owner shared pool';msg=label+' fell back to '+owner.name+'\'s shared pool.';
+  }else{src='Free';msg='Personal quota exhausted and Owner pool empty. Upgrade to continue.';}
+ }else{
+  const need=op==='report'?'full':'365';
+  const okPerson=need==='full'?t.full:(t.history>=365);
+  const okOwner=need==='full'?ot.full:(ot.history>=365);
+  const feat=op==='report'?'Full report':'365-day history';
+  if(okPerson){src='Personal plan';msg=feat+' unlocked by '+me.name+'\'s '+me.tier+' plan.';}
+  else if(!isOwner&&okOwner){src='Owner shared pool';msg=feat+' unlocked by Owner\'s '+owner.tier+' plan for '+me.name+' only.';}
+  else{src='Free';msg=feat+' not available. Owner\'s plan is '+owner.tier+'.';}
+ }
+ famLog(me.name+': '+op+' -> '+src);
+ view.famSimResult=`<div class="fam-res-top"><b>${esc(src)}</b><span>${esc(op)}</span></div><p>${esc(msg)}</p><p class="fam-note">Your plan: ${esc(famQuota(me))} · Owner pool: ${esc(famQuota(owner))}</p>`;
+ save();render(true);
+}
+Object.assign(renderers,{'family':family,'family-invite':familyInvite,'family-benefits':familyBenefits});
+Object.assign(titles,{'family':'My Family','family-invite':'Invite & Join','family-benefits':'Benefits & usage'});
+document.addEventListener('click',e=>{
+ if(view.famMoreOpen&&!e.target.closest('.fam-menu')&&!e.target.closest('[data-action="fam-more"]')){view.famMoreOpen=false;render(true);}
+ const b=e.target.closest('[data-action^="fam-"]');if(!b)return;
+ const a=b.dataset.action,id=b.dataset.id,f=state.family,me=famActor(),isOwner=me.id===f.owner;
+ switch(a){
+ case 'fam-go-invite':view.famEmpty='';go('family-invite');break;
+ case 'fam-go-benefits':go('family-benefits');break;
+ case 'fam-go-family':go('family');break;
+ case 'fam-pet-profile':{
+  const row=b.closest('.fam-swipe');
+  if(row&&row.classList.contains('open')){row.classList.remove('open');break;}
+  famOpenPetProfile(id);break;
+ }
+ case 'fam-more':view.famMoreOpen=!view.famMoreOpen;render(true);break;
+ case 'fam-edit-name':{
+  if(!isOwner){toast('Only the Owner can rename the family');break;}
+  modal('Edit family name','',null,null,
+   `<label class="fam-sel block">Family name <input id="famNameInput" type="text" maxlength="32" value="${esc(f.name)}"></label>
+    <div class="fam-foot">${famBtn('Save','fam-save-name','fam-btn primary')}${famBtn('Cancel','fam-menu-close','fam-btn')}</div>`);
+  famTidyModal();
+  break;
+ }
+ case 'fam-save-name':{
+  const el=document.querySelector('#famNameInput'),v=el?String(el.value||'').trim():'';
+  if(!v){toast('Enter a family name');break;}
+  f.name=v;famLog('Family renamed to '+v+' by Owner.');closeModal();refresh('Family name updated');break;
+ }
+ case 'fam-menu-close':closeModal();view.famMoreOpen=false;render(true);break;
+ case 'fam-menu-invite':view.famMoreOpen=false;go('family-invite');break;
+ case 'fam-menu-share-pet':{
+  view.famMoreOpen=false;render(true);
+  const mine=(f.personalPets||[]).filter(p=>p.owner===me.id);
+  if(!mine.length){
+   modal('Share Pet','You have no unshared pets to share.',null,null,`<div class="fam-foot">${famBtn('Got it','fam-menu-close','fam-btn primary')}</div>`);
+  famTidyModal();break;
+  }
+  modal('Share Pet','Select unshared pets to add to Family pets. Shared pets belong to the Owner.',null,null,
+   `<div class="fam-share-list">${mine.map(p=>`<label class="fam-check"><input type="checkbox" data-fam-share value="${esc(p.id)}">${img(famPetPic(p),'fam-share-ava',p.name)}<span>${esc(p.name)}</span></label>`).join('')}</div>
+    <div class="fam-foot">${famBtn('Share to my family','fam-do-share-pet','fam-btn primary share-submit')}</div>`);
+  famTidyModal();
+  break;
+ }
+ case 'fam-do-share-pet':{
+  const ids=[...document.querySelectorAll('#modal-layer [data-fam-share]:checked')].map(i=>i.value);
+  if(!ids.length){toast('Select a pet first');break;}
+  const chosen=ids.map(id=>(f.personalPets||[]).find(p=>p.id===id)).filter(Boolean);
+  chosen.forEach(p=>{
+   f.sharedPets.push({id:p.id,name:p.name,origin:p.owner});
+   f.personalPets=(f.personalPets||[]).filter(x=>x.id!==p.id);
+   famLog(p.name+' shared by '+famMember(p.owner).name+'; ownership moved to Owner.');
+  });
+  view.famEmpty='';closeModal();refresh(chosen.length+' pet(s) shared with the family');break;
+ }
+ case 'fam-menu-transfer':{
+  view.famMoreOpen=false;
+  if(!isOwner){toast('Only the Owner can transfer ownership');render(true);break;}
+  const others=f.members.filter(m=>m.id!==f.owner);if(!others.length){render(true);break;}
+  modal('Transfer owner','Choose a member to become the new Owner. You will become a Member.',null,null,
+   `<label class="fam-sel block">New Owner <select id="famOwnerPick">${others.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}</select></label>
+    <div class="fam-foot">${famBtn('Confirm transfer','fam-transfer-confirm','fam-btn primary')}${famBtn('Cancel','fam-menu-close','fam-btn')}</div>`);
+  famTidyModal();
+  render(true);break;
+ }
+ case 'fam-transfer-confirm':famDoTransfer((document.querySelector('#famOwnerPick')||{}).value);break;
+ case 'fam-menu-dissolve':{
+  view.famMoreOpen=false;
+  if(!isOwner){toast('Only the Owner can dissolve the family');render(true);break;}
+  confirm('Dissolve family','All merged pets stay with the Owner. Members keep their private pets.',()=>{
+   f.dissolved=true;famLog('Family dissolved; merged pets kept by Owner.');refresh('Family dissolved');});break;
+ }
+ case 'fam-menu-leave':{
+  view.famMoreOpen=false;render(true);
+  if(isOwner){toast('Owner must transfer ownership before leaving');break;}
+  const leaving=me;confirm('Leave family','You can only take your private pets. Merged pets stay with the Owner.',()=>{
+   f.members=f.members.filter(x=>x.id!==leaving.id);famLog(leaving.name+' left the family; private pets kept.');
+   view.famActor=f.owner;go('family');toast('You left the family');});break;
+ }
+ case 'fam-create':{
+  modal('Create a family','Start a new family with you as Owner.',null,null,
+   `<label class="fam-sel block">Family Name <input id="famCreateName" type="text" maxlength="32" autocomplete="off" placeholder="e.g. MoonBack Family"></label>
+    <div class="fam-foot">${famBtn('Cancel','fam-menu-close','fam-btn')}${famBtn('Confirm','fam-do-create','fam-btn primary')}</div>`);
+  famTidyModal();break;
+ }
+ case 'fam-do-create':{
+  const el=document.querySelector('#famCreateName'),name=el?String(el.value||'').trim():'';
+  state.family=famSeed();state.family.name=name||'MoonBack Family';
+  view.famActor='u_me';view.famJoined=[];view.famEmpty='';
+  famLog('Family created as '+state.family.name+'.');
+  closeModal();refresh('Family created');break;
+ }
+ case 'fam-go-join':view.famEmpty='';view.famJoinCode='';go('family-join');break;
+ case 'fam-join-submit':{
+  const el=document.querySelector('#famJoinCode'),code=el?String(el.value||'').trim():'';
+  if(!code){toast('Enter an invite code');break;}
+  famJoinDone(code);break;
+ }
+ case 'fam-join-scan':view.famJoinCode='MB-FAM-8421';render(true);toast('QR code scanned');break;
+ case 'fam-regen':if(!isOwner){toast('Only the Owner can regenerate the invite code');break;}f.inviteCode='MB-FAM-'+String(Math.floor(1000+Math.random()*9000));famLog('Invite code regenerated by Owner.');refresh('Invite code updated');break;
+ case 'fam-save-qr':famSaveQr();break;
+ case 'fam-copy-code':famCopyCode();break;
+ case 'fam-pick':{const v=b.value,picks=Array.isArray(view.famPicks)?view.famPicks.slice():[];if(b.checked){if(!picks.includes(v))picks.push(v);}else{const i=picks.indexOf(v);if(i>=0)picks.splice(i,1);}view.famPicks=picks;break;}
+ case 'fam-do-join':{
+  if(f.members.length>=FAM_MAX){toast('Family is full (10 / 10)');break;}
+  const avail=FAM_CANDIDATES.filter(c=>!(view.famJoined||[]).includes(c.id));
+  const cand=avail.find(c=>c.id===view.famCand)||avail[0];if(!cand)break;
+  const t=FAM_TIERS[cand.tier]||FAM_TIERS.free;
+  f.members.push({id:cand.id,name:cand.name,tier:cand.tier,chats:t.chats,consults:t.consults});
+  const picks=Array.isArray(view.famPicks)?view.famPicks:[],merged=cand.pets.filter(p=>picks.includes(p.id));
+  merged.forEach(p=>{f.sharedPets.push({id:p.id+'_'+cand.id,name:p.name,origin:cand.id});const k=(f.personalPets||[]).findIndex(x=>x.id===p.id);if(k>=0)f.personalPets.splice(k,1);});
+  view.famJoined=(view.famJoined||[]).concat([cand.id]);view.famPicks=[];view.famCand='';
+  famLog(cand.name+' joined with '+cand.tier+'; merged '+merged.length+' pet(s) to Owner.');
+  view.famEmpty='';go('family');toast(cand.name+' joined · '+merged.length+' pet(s) merged');break;
+ }
+ case 'fam-remove-member':{
+  if(!isOwner){toast('Only the Owner can remove members');break;}
+  const m=famMember(id);confirm('Remove '+m.name,'They will lose access to shared pets and Owner benefits. Private pets stay with them.',()=>{
+   f.members=f.members.filter(x=>x.id!==id);famLog(m.name+' was removed by Owner.');
+   if(view.famActor===id)view.famActor=f.owner;refresh(m.name+' removed');});break;
+ }
+ case 'fam-remove-pet':{
+  if(!isOwner){toast('Only the Owner can remove a shared pet');break;}
+  const p=(f.sharedPets||[]).find(x=>x.id===id);if(!p)break;
+  const orig=famMember(p.origin);confirm('Remove '+p.name+' from sharing','This pet returns to '+orig.name+'. Data service stays with its device.',()=>{
+   f.sharedPets=f.sharedPets.filter(x=>x.id!==id);
+   f.personalPets=f.personalPets||[];if(!f.personalPets.some(x=>x.id===p.id))f.personalPets.push({id:p.id,name:p.name,owner:p.origin});
+   famLog(p.name+' removed from sharing; returned to '+orig.name+'.');refresh(p.name+' returned to '+orig.name);});break;
+ }
+ case 'fam-transfer':{
+  if(!isOwner){toast('Only the Owner can transfer ownership');break;}
+  const nextId=view.famTransferTo||(f.members.find(m=>m.id!==f.owner)||{}).id;if(!nextId)break;
+  const next=famMember(nextId),old=famMember(f.owner);
+  confirm('Transfer ownership','New Owner: '+next.name+'. You will become a Member; your plan will no longer be the shared source.',()=>{
+   f.owner=nextId;view.famActor=old.id;view.famTransferTo='';
+   famLog(old.name+' transferred Owner to '+next.name+'; '+old.name+' is now a Member.');
+   refresh(next.name+' is now Owner');});break;
+ }
+ case 'fam-dissolve':{
+  if(!isOwner){toast('Only the Owner can dissolve the family');break;}
+  confirm('Dissolve family','All merged pets stay with the Owner. Members keep their private pets.',()=>{
+   f.dissolved=true;famLog('Family dissolved; merged pets kept by Owner.');refresh('Family dissolved');});break;
+ }
+ case 'fam-leave':{
+  if(isOwner){toast('Owner must transfer ownership before leaving');break;}
+  const leaving=me;confirm('Leave family','You can only take your private pets. Merged pets stay with the Owner.',()=>{
+   f.members=f.members.filter(x=>x.id!==leaving.id);famLog(leaving.name+' left the family; private pets kept.');
+   view.famActor=f.owner;go('family');toast('You left the family');});break;
+ }
+ case 'fam-run-sim':famSimulate();break;
+ case 'fam-handover':view.famHandover=!view.famHandover;render(true);break;
+ case 'fam-reset':confirm('Reset family demo','Restore the initial family data.',()=>{state.family=famSeed();view.famActor='u_me';view.famJoined=[];view.famPicks=[];view.famSimResult='';view.famHandover=false;view.famEmpty='';refresh('Family demo reset');});break;
+ }
+});
+document.addEventListener('change',e=>{
+ const el=e.target,a=el.dataset&&el.dataset.action;
+ if(a==='fam-actor'){view.famActor=el.value;view.famSimResult='';view.famMoreOpen=false;render(true);}
+ else if(a==='fam-cand'){view.famCand=el.value;view.famPicks=[];render(true);}
+ else if(a==='fam-transfer-sel')view.famTransferTo=el.value;
+ else if(a==='fam-sim-op')view.famSimOp=el.value;
+});
+
+function famMoreIcon(){return `<svg class="icon fam-dots" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>`;}
+function famMoreMenu(){
+ const f=state.family,me=famActor(),isOwner=me.id===f.owner;
+ return `<div class="fam-menu" role="menu">
+ ${isOwner?`<button class="fam-menu-item" role="menuitem" data-action="fam-menu-invite">Invite member</button><button class="fam-menu-item" role="menuitem" data-action="fam-menu-share-pet">Share Pet</button><button class="fam-menu-item" role="menuitem" data-action="fam-menu-transfer">Transfer owner</button><button class="fam-menu-item danger" role="menuitem" data-action="fam-menu-dissolve">Dissolve family</button>`:`<button class="fam-menu-item" role="menuitem" data-action="fam-menu-share-pet">Share Pet</button><button class="fam-menu-item danger" role="menuitem" data-action="fam-menu-leave">Leave family</button>`}
+ </div>`;
+}
+function famDoTransfer(nextId){
+ const f=state.family,old=famMember(f.owner),next=famMember(nextId);
+ if(!next||!next.id||next.id===f.owner)return;
+ f.owner=nextId;view.famActor=old.id;view.famTransferTo='';view.famMoreOpen=false;
+ famLog(old.name+' transferred Owner to '+next.name+'; '+old.name+' is now a Member.');
+ closeModal();refresh(next.name+' is now Owner');
+}
+
+function syncFamRoleBtns(){
+ const f=state.family,cur=famActor();
+ document.querySelectorAll('[data-fam-role]').forEach(b=>{
+  const want=b.dataset.famRole==='owner'?(cur.id===f.owner):(cur.id!==f.owner);
+  b.classList.toggle('active',want);
+ });
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-fam-role]');if(!b)return;
+ famInit();const f=state.family,role=b.dataset.famRole;
+ if(role==='owner')view.famActor=f.owner;
+ else{
+  const m=f.members.find(x=>x.id!==f.owner&&x.id==='u_emma')||f.members.find(x=>x.id!==f.owner);
+  if(m)view.famActor=m.id;
+ }
+ if(role==='member'&&view.famEmpty==='no-members')view.famEmpty='';
+ view.famMoreOpen=false;view.famSimResult='';render(true);syncFamRoleBtns();syncFamEmptyBtns();
+});
+function syncFamEmptyBtns(){
+ const cur=view.famEmpty||'default';
+ document.querySelectorAll('[data-fam-empty]').forEach(b=>b.classList.toggle('active',b.dataset.famEmpty===cur));
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-fam-empty]');if(!b)return;
+ famInit();const k=b.dataset.famEmpty;
+ view.famEmpty=k==='default'?'':k;
+ if(k==='no-members')view.famActor=state.family.owner;
+ view.famMoreOpen=false;
+ if(current.page!=='family')go('family');else render(true);
+ syncFamEmptyBtns();
+});
+
+const FAM_AVATARS={u_me:'profile_avatar.jpg',u_emma:'vet_1.png',u_alex:'vet_2.png',u_sofia:'vet_3.png',u_liam:'vet_4.png',u_olivia:'vet_5.png',u_noah:'profile_avatar.jpg'};
+const FAM_PET_PICS={lucky:'home_pet_lucky.jpg',milo:'home_pet_milo.jpg',coco:'home_pet_coco.jpg',daisy:'profile_pet1.jpg',rocky:'profile_pet2.jpg',bobo:'profile_pet3.jpg',hamm:'lucky_b2.jpg'};
+function famAvatar(id){return FAM_AVATARS[id]||'profile_avatar.jpg';}
+function famPetPic(p){return FAM_PET_PICS[String(p.name||'').toLowerCase()]||FAM_PET_PICS[p.id]||'profile_pet1.jpg';}
+
+function famTierIcon(tier){
+ const t=tier==='pro'?'pro':tier==='plus'?'plus':'free';
+ const shape=t==='free'?'<circle cx="12" cy="12" r="8"/>':t==='plus'?'<path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>':'<path d="m12 2 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.1 6.1 20l1.2-6.5L2.5 8.9 9.1 8z"/>';
+ return `<span class="fam-tier-ic ${t}" title="${esc(tier)}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${shape}</svg></span>`;
+}
+function famSwipeRow(body,act,extra=''){return `<div class="fam-swipe" data-fam-swipe>${act?`<div class="fam-swipe-act">${act}</div>`:''}<div class="fam-swipe-body" ${extra}>${body}</div></div>`;}
+
+let famSwipeState=null;
+document.addEventListener('pointerdown',e=>{
+ if(current.page!=='family')return;
+ const row=e.target.closest('[data-fam-swipe]');if(!row||e.target.closest('.fam-swipe-act'))return;
+ famSwipeState={row,x0:e.clientX,y0:e.clientY,open:row.classList.contains('open'),vertical:false};
+});
+document.addEventListener('pointermove',e=>{
+ if(!famSwipeState)return;
+ const dx=e.clientX-famSwipeState.x0,dy=e.clientY-famSwipeState.y0;
+ if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){famSwipeState.vertical=true;return;}
+ if(famSwipeState.vertical)return;
+ famSwipeState.row.classList.toggle('open',famSwipeState.open?dx<25:dx<-25);
+});
+document.addEventListener('pointerup',()=>{
+ if(!famSwipeState)return;
+ const row=famSwipeState.row;
+ document.querySelectorAll('#app-content .fam-swipe.open').forEach(r=>{if(r!==row)r.classList.remove('open');});
+ famSwipeState=null;
+});
+document.addEventListener('click',e=>{
+ if(current.page!=='family')return;
+ if(!e.target.closest('[data-fam-swipe]'))document.querySelectorAll('#app-content .fam-swipe.open').forEach(r=>r.classList.remove('open'));
+});
+function famTidyModal(){const g=[...document.querySelectorAll('#modal-layer button[data-action="close-modal"]')].find(b=>b.textContent.trim()==='Got it');if(g)g.remove();}
+function famIsSharedPet(p){
+ const f=state.family;if(!f||!Array.isArray(f.sharedPets)||!p)return false;
+ const n=String(p.name||'').toLowerCase();
+ return f.sharedPets.some(x=>x&&String(x.name||'').toLowerCase()===n);
+}
+function famOpenPetProfile(key){
+ const f=state.family,p=(f.sharedPets||[]).find(x=>x.id===key);if(!p)return;
+ let rec=state.pets.find(x=>x.id===p.id||String(x.name||'').toLowerCase()===String(p.name||'').toLowerCase());
+ if(!rec){
+  rec={id:p.id,name:p.name,type:'Dog',breed:'Mixed Breed',sex:'Male',birth:'2024-01-01',weight:12,photo:famPetPic(p),scene:'real_lucky_rest.jpg',status:'Resting now'};
+  state.pets.push(rec);save();
+ }
+ selectPet(rec.id);go('pet-detail?id='+encodeURIComponent(rec.id));
+}
+famInit();
+
 window.addEventListener('hashchange',readRoute);
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.input!=='discover-search')return;const q=String(el.value||'').trim().toLowerCase();let shown=0;document.querySelectorAll('#app-content .ds-card').forEach(c=>{const hit=!q||String(c.dataset.search||'').includes(q);c.hidden=!hit;if(hit)shown++;});const note=$('#app-content .ds-no-result');if(note)note.hidden=q===''||shown>0;});
 document.addEventListener('input',e=>{const el=e.target;if(el.dataset.input!=='gf-search')return;const q=String(el.value||'').trim().toLowerCase();let shown=0;document.querySelectorAll('#app-content .gf-item').forEach(it=>{const hit=!q||String(it.dataset.search||'').includes(q);it.hidden=!hit;if(hit)shown++;});const note=$('#app-content .gf-no-result');if(note)note.hidden=q===''||shown>0;});

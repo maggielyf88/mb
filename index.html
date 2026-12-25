@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="MoonBack 本地可交互 App 原型，左侧操作、右侧说明，离线可用。">
 <title>MoonBack · 可交互 App 原型</title>
-<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=210">
+<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=225">
 <script>
 /* Repair legacy demo data before the app script loads, so a cached older app.js can still render Discover / Profile. */
 (function(){
@@ -21,7 +21,7 @@
   }catch(e){}
 })();
 </script>
-<script defer src="app.js?v=287"></script>
+<script defer src="app.js?v=309"></script>
 </head>
 <body>
 <header class="topbar">
@@ -67,7 +67,7 @@
 <section class="doc-page" id="doc-home" data-en="Home · Pet status overview" data-page="home" data-group="home" hidden>
 <h2>首页 · 宠物状态总览</h2>
 <p class="lead">从宠物出发，看今天的整体状态。</p>
-<h3>页面构成</h3><p>品牌 Logo、消息与添加设备入口；宠物切换条（Lucky 金毛 / Milo 黑色拉布拉多 / Coco 腊肠犬 / Bobo 萨摩耶 / Hamm 哈士奇，头像为与状态动效匹配的正面卡通图）；状态卡（标题、状态胶囊标签、Activity / Sleep 小卡、右侧宠物状态图：Lucky / Milo / Coco 使用透明 GIF 动效，对应睡觉 / 走路 / 玩球；Bobo / Hamm 使用静态照片，随当前宠物切换，另有 AI 洞察条）；Quick Access 四个彩色圆形入口（My Pet·狗、Voice Translation·麦克风、Device·设备、Electronic Fence·围栏，图标 SVG 已内联，离线可用），标题右侧 See All 可自定义入口；Focus on Lucky 提示卡；关联设备列表。</p>
+<h3>页面构成</h3><p>品牌 Logo、消息与添加设备入口；宠物切换条（Lucky 金毛 / Milo 黑色拉布拉多 / Coco 腊肠犬 / Bobo 萨摩耶 / Hamm 哈士奇，头像为与状态动效匹配的正面卡通图，Family 宠物头像左下角带蓝色家庭标识）；状态卡（标题、状态胶囊标签、Activity / Sleep 小卡、右侧宠物状态图：Lucky / Milo / Coco 使用透明 GIF 动效，对应睡觉 / 走路 / 玩球；Bobo / Hamm 使用静态照片，随当前宠物切换，另有 AI 洞察条）；Quick Access 四个彩色圆形入口（My Pet·狗、Voice Translation·麦克风、Device·设备、Electronic Fence·围栏，图标 SVG 已内联，离线可用），标题右侧 See All 可自定义入口；Focus on Lucky 提示卡；关联设备列表。</p>
 <h3>可交互内容</h3>
 <ul>
 <li>点右上角「+」或设备区底部「+ Add Device」，打开同一个添加设备弹框（Smart Harness / Smart House，型号均为 Model 001）。</li>
@@ -181,7 +181,7 @@
 <ul>
 <li>初始页面只有三个按钮与 or 分隔线下的 Use phone number instead；点 Continue with Email 或 Use phone number instead 展开输入与验证码，可用 Back 回到按钮页。</li>
 <li>未勾选 Terms of Service 与 Privacy Policy 时，第三方登录、Get code、Sign in 均被拦截并提示。</li>
-<li>邮箱验证码：输入邮箱 → Get code（60 秒倒计时，演示码 123456）→ Sign in 进入首页；验证码页可切换为 +1 手机号。</li>
+<li>邮箱验证码：输入邮箱 → Get code（60 秒倒计时，演示码 123456）→ Sign in 进入 Get started 选择页；验证码页可切换为 +1 手机号。</li>
 <li>点 Terms of Service / Privacy Policy 查看对应协议页，返回后可继续登录。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>本地模拟登录，不创建真实账号，不发送短信或邮件；第三方登录仅演示成功态。美国市场口径：+1 区号、英文文案；第三方统一为 Apple ID 与 Google 账号登录。</p><p class="from-phone">【手机框迁出】登录页为离线演示：不创建真实账号、不发送验证码；演示码固定 123456；未勾选 Privacy Policy 与 Terms of Service 时所有登录动作都会被拦截。</p></div>
@@ -213,7 +213,7 @@
 <h3>可交互内容</h3>
 <ul>
 <li>选择注册方式，填写账号与密码，确认两次输入一致。</li>
-<li>提交后完成模拟注册并进入首页；返回可回到登录页。</li>
+<li>提交后完成模拟注册并进入 Get started 选择页；返回可回到登录页。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>不发送验证码、不创建线上账号，表单不保存密码。</p><p class="from-phone">【手机框迁出】注册为本地模拟，不创建线上账号、不保存密码；演示验证码固定 123456。</p></div>
 </section>
@@ -355,10 +355,23 @@
 <div class="callout"><h3>演示范围</h3><p>状态切换只影响本地演示；解绑不影响真实设备。</p><p class="from-phone">【手机框迁出】设备在线状态、电量与升级均为本地模拟，不下发任何指令到硬件。</p></div>
 </section>
 
+<!-- ===== Get started · Choose a path｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-setup-choice" data-en="Get started · Choose a path" data-page="setup-choice" data-group="login" hidden>
+<h2>开始使用 · 路径选择</h2>
+<p class="lead">新注册或登录后、绑定设备前的必经页：二选一决定起步方式。</p>
+<h3>页面构成</h3><p>标题 How would you like to start? 与两张入口卡：Bind a device（设备图标）、Join a family（房子图标），底部一行提示可稍后在 My Family 处理。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点 Bind a device 进入原有的首次开箱绑定流程（扫码 / SN → 绑定账号 → 宠物档案 → 照片 → 首页）。</li>
+<li>点 Join a family 进入「加入家庭」页，输入邀请码或用输入框右侧扫码按钮回填后加入，完成后进入 My Family。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>选择仅决定演示路径，不创建真实账号、不发送邀请码；两条路径均沿用既有流程，不改动绑定规则。</p></div>
+</section>
+
 <!-- ===== New-user device binding · First-time setup｜下方文字可修改 ===== -->
 <section class="doc-page" id="doc-device-bind" data-en="New-user device binding · First-time setup" data-page="device-bind" data-group="home" hidden>
 <h2>新用户设备绑定 · 首次开箱</h2>
-<p class="lead">扫描产品绑定码 → 绑定账号 → 建立宠物档案 → 关联产品与宠物 → 进入首页。</p>
+<p class="lead">在 Get started 选择页点 Bind a device 后进入；扫描产品绑定码 → 绑定账号 → 建立宠物档案 → 关联产品与宠物 → 进入首页。</p>
 <h3>页面构成</h3>
 <p>新用户首次开箱流程，步骤①提供两种取号方式：扫码，或手动输入产品标签上的 SN 码；步骤②宠物档案区分 Dog / Cat 并标注必填项；没有「选择已有设备」「稍后绑定」选项；必须完成产品绑定与宠物关联才能进入首页。</p>
 <h3>可交互内容</h3>
@@ -1145,6 +1158,78 @@
 <li>填写名称与品牌并保存，之后可在喂养计划中选择。</li>
 </ul>
 <div class="callout"><h3>演示范围</h3><p>数据仅保存在本地。</p></div>
+</section>
+
+<!-- ===== My Family｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family" data-en="My Family" data-page="family" data-group="profile" hidden>
+<h2>家庭账号</h2>
+<p class="lead">对应 PRD 8.9：宠物与设备共享，订阅归个人所有。</p>
+<div class="fam-role-demo">
+<h3>View as：Owner、Member</h3>
+<p>按 Owner 或 Member 角色查看家庭账号页面与操作权限；Member 权益不足时回落共享 Owner 权益。</p>
+<div class="fam-role-btns"><button type="button" data-fam-role="owner" class="fam-role-btn active">Owner</button><button type="button" data-fam-role="member" class="fam-role-btn">Member</button></div>
+</div>
+<h3>页面构成</h3><p>群组名称（Owner 可编辑）与并排的会员数、宠物数统计框，成员列表与头像、家庭宠物（Family pets）与头像。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>右侧「View as：Owner、Member」切换扮演角色，即时演示 Owner 与 Member 两个视角；Member 上限 10 人。本人名称后标注 (Me)；会员等级以不同形状与颜色区分（Free 灰圆、Plus 蓝盾、Pro 橙星），不展示额度权益。</li>
+<li>右上角「…」菜单提供 Invite member、Share Pet、Transfer owner、Dissolve family（Member 视角为 Share Pet、Leave family）；Share Pet 弹窗在宠物名称前显示头像，点 Share to my family 可将本人未分享的宠物加入 Family pets（无 Cancel 按钮，可点右上角关闭），加入后归属 Owner；Owner 可在群组名称旁编辑名称。</li>
+<li>点击 Family pets 中的宠物可进入对应 Pet profile；向左滑动 Members 或 Family pets 行显示 Remove / Remove sharing（仅 Owner），头像与名称保持可见；Owner 可邀请与移除 Member、移除共享宠物（归还原创建 Member）、转让 Owner 或解散家庭；转让后原 Owner 转为 Member，解散时全部已并入宠物归 Owner。</li>
+<li>Member 可查看全部共享数据、记录 Events，并在各模块新建、编辑、删除、开启关闭围栏与训练计划；可直接退出，仅保留个人宠物。</li>
+<li>并入后的宠物归属 Owner，不再属于创建它的 Member，退出时不能带走。</li>
+<li>下方「其他空状态」切换器可演示未创建家庭（Create a family 弹窗可填 Family Name / Join a family 进入加入页）、无 Members（仅 Owner 视角，可 Invite member）、无 Family pets（可 Share Pet 分享自己的宠物）三种界面；点「默认」恢复初始数据。</li>
+</ul>
+<div class="fam-role-demo fam-empty-demo">
+<h3>其他空状态</h3>
+<p>按需切换三种空状态界面，查看对应的引导文案与可执行入口；演示只改变视图，不改动家庭数据。</p>
+<div class="fam-role-btns fam-empty-btns"><button type="button" data-fam-empty="default" class="fam-role-btn active">默认</button><button type="button" data-fam-empty="no-family" class="fam-role-btn">未创建家庭</button><button type="button" data-fam-empty="no-members" class="fam-role-btn">无 Members</button><button type="button" data-fam-empty="no-pets" class="fam-role-btn">无宠物</button></div>
+</div>
+<div class="callout"><h3>演示范围</h3><p>本地模拟成员与宠物归属变化，不产生真实扣费或设备指令。</p></div>
+</section>
+
+<!-- ===== Join a family｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family-join" data-en="Join a family" data-page="family-join" data-group="profile" hidden>
+<h2>加入家庭</h2>
+<p class="lead">对应 PRD 8.9：新用户凭邀请码或扫码加入家庭群组。</p>
+<h3>页面构成</h3><p>单个 Invite code 卡：说明文案、输入框（右侧内嵌扫一扫图标的扫码按钮，四角扫描框样式，不使用相机图标）与下方 Join family 按钮；无独立扫码卡、无 or 分隔与底部演示码提示。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>输入邀请码后点 Join family 加入，加入成功进入 My Family；留空时提示 Enter an invite code。</li>
+<li>点输入框右侧的扫一扫图标可模拟扫码成功并回填演示码 MB-FAM-8421，再点 Join family 完成加入。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>邀请码与扫码均为本地模拟，不连接相机、不校验真实邀请码、不创建线上家庭关系；一人同时只属一个家庭。</p></div>
+</section>
+
+<!-- ===== Invite & Join｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family-invite" data-en="Invite & Join" data-page="family-invite" data-group="profile" hidden>
+<h2>邀请与加入</h2>
+<p class="lead">对应 PRD 8.9：限时邀请码与二维码邀请。</p>
+<h3>页面构成</h3><p>邀请码与有效期 / 剩余名额、由邀请码生成的二维码，以及 Save image / Copy code 两个邀请入口。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>二维码随邀请码生成，点 Save image 保存二维码图片（PNG），点 Copy code 复制邀请码，两种方式都可发起邀请。</li>
+<li>邀请码有效期 24 小时、剩余名额与成员数联动；新成员仍使用已有账号加入，同一时间只属一个家庭。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>邀请码与二维码均为本地演示数据，保存图片仅下载本地生成的 PNG，不发送真实邀请。</p></div>
+</section>
+
+<!-- ===== Benefits & usage｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family-benefits" data-en="Benefits & usage" data-page="family-benefits" data-group="profile" hidden>
+<h2>会员权益与 Data service</h2>
+<p class="lead">对应 PRD 8.9：成员权益先扣个人，不足再共享 Owner，单向不反向。</p>
+<div class="fam-role-demo">
+<h3>View as：Owner、Member</h3>
+<p>按 Owner 或 Member 角色查看家庭账号页面与操作权限；Member 权益不足时回落共享 Owner 权益。</p>
+<div class="fam-role-btns"><button type="button" data-fam-role="owner" class="fam-role-btn active">Owner</button><button type="button" data-fam-role="member" class="fam-role-btn">Member</button></div>
+</div>
+<h3>页面构成</h3><p>操作模拟、两类权益来源、Data service 设备清单。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>在右侧「View as：Owner、Member」切换扮演成员并运行 AI chat / Vet consult / Full report / 365-day history，实时显示扣减来源与剩余额度。</li>
+<li>额度类先扣个人当期额度，用尽后扣 Owner 的一份家庭共享池（不按人数倍增）；功能权限类个人等级不足时按 Owner 等级仅对该成员开放。Owner 永不共享成员权益。</li>
+<li>Data service 跟随设备与付费主体，加入、退出、转让、解散或宠物移交均不重算、转移或停复；点「Simulate pet handover」可查看演示结果。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>权益扣减与 Data service 状态仅本地演示，不产生真实扣费。</p></div>
 </section>
 
 <!-- =================== 右侧功能说明编辑区 结束 =================== -->

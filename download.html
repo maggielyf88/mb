@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RichNote — Download</title>
+<style>
+  /* 设计稿字体（项目 APP字体 目录内） */
+  @font-face {
+    font-family: "Source Sans 3";
+    src: url("APP字体/SourceSans3-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { background: #ededed; }
+
+  body {
+    margin: 0;
+    font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /*
+    一、背景容器
+    - 宽度 = min(视口宽度, 1380px)，超出部分显示浅灰
+    - 高度 = 屏幕高度（100dvh）
+    - 背景图 bg.jpg 拉伸铺满（100% 100%）
+  */
+  .frame {
+    position: relative;
+    width: min(100vw, 1380px);
+    height: 100dvh;
+    min-height: 520px;
+    margin: 0 auto;
+    overflow: hidden;
+    background: url("images/bg.jpg") center center / 100% 100% no-repeat;
+  }
+
+  /* 屏幕宽于背景图最大宽度（1380px）时，给背景图加浅灰阴影，与两侧留白区分 */
+  @media (min-width: 1381px) {
+    .frame {
+      box-shadow:
+        0 0 60px rgba(0, 0, 0, 0.13),
+        0 0 14px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  /*
+    二、内容层
+    - 最大宽度 950px：界面继续拉宽时，元素不再跟着变宽（居中）
+    - 元素沿用设计稿百分比相对位置
+    - 元素尺寸一律以内容宽度（950）为基准：Xcqw = 设计稿 X/15.05，
+      即整组元素按内容宽度等比放大，不再受屏幕高度压制
+      （仅图标与产品图保留高度安全上限，避免极扁窗口下相互压叠）
+  */
+  .content {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    width: min(100%, 950px);
+    height: 100%;
+    container-type: inline-size;
+  }
+
+  .content img { display: block; }
+
+  /* ===== 顶部 logo ===== */
+  .logo-top {
+    position: absolute;
+    left: 5.8%;
+    top: 3.4%;
+    width: 16cqw;
+  }
+  .logo-top img { width: 100%; height: auto; }
+
+  /* ===== Hero ===== */
+  .hero-icon {
+    position: absolute;
+    left: 50%;
+    top: 10.2%;
+    transform: translateX(-50%);
+    width: min(7.4cqw, 6cqh);
+  }
+  .hero-icon img { width: 100%; height: auto; }
+
+  h1 {
+    position: absolute;
+    left: 0;
+    top: 16.6%;
+    width: 100%;
+    text-align: center;
+    font-size: 10.4cqw;
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    color: #1a1a1a;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .tagline {
+    position: absolute;
+    left: 0;
+    top: 25.8%;
+    width: 100%;
+    text-align: center;
+    font-size: 3.3cqw;
+    color: #3d3d3d;
+    white-space: nowrap;
+  }
+
+  .cta-line {
+    position: absolute;
+    left: 0;
+    top: 30%;
+    width: 100%;
+    text-align: center;
+    font-size: 1.93cqw;
+    color: #6d6d6d;
+    white-space: nowrap;
+  }
+
+  /* ===== 下载徽章 ===== */
+  .badges {
+    position: absolute;
+    left: 50%;
+    top: 33.2%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 2.4cqw;
+  }
+  .badges a { display: block; }
+  .badges img { height: min(5.8cqw, 5cqh); width: auto; }
+
+  /* ===== 产品图 ===== */
+  .device {
+    position: absolute;
+    left: 39.5%;
+    top: 43.2%;
+    width: min(22.5cqw, 20cqh);
+  }
+  .device img { width: 100%; height: auto; }
+
+  /* ===== 左侧产品说明 ===== */
+  .product-label {
+    position: absolute;
+    left: 9.6%;
+    top: 51.4%;
+  }
+  .product-label .rule {
+    width: 3.4cqw;
+    height: max(2px, 0.28cqw);
+    background: #1a1a1a;
+    margin-bottom: 2.39cqw;
+  }
+  .product-label h2 {
+    font-size: 2.5cqw;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 1.33cqw;
+  }
+  .product-label p {
+    font-size: 1.55cqw;
+    line-height: 1.5;
+    color: #b3b3b3;
+    max-width: 16cqw;
+  }
+
+  /* ===== Snap. Read. Bold. ===== */
+  .snap {
+    position: absolute;
+    left: 0;
+    top: 80.4%;
+    width: 100%;
+    text-align: center;
+    font-size: 5.2cqw;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: #1a1a1a;
+    white-space: nowrap;
+  }
+  .snap-sub {
+    position: absolute;
+    left: 0;
+    top: 85.8%;
+    width: 100%;
+    text-align: center;
+    font-size: 1.93cqw;
+    color: #6d6d6d;
+    white-space: nowrap;
+  }
+
+  /* ===== 底栏 ===== */
+  .logo-bottom {
+    position: absolute;
+    left: 5.8%;
+    bottom: 2.6%;
+    width: 12cqw;
+  }
+  .logo-bottom img { width: 100%; height: auto; }
+
+  .copyright {
+    position: absolute;
+    right: 5.8%;
+    bottom: 3.1%;
+    font-size: 1.55cqw;
+    color: #7a7a7a;
+  }
+
+  /*
+    宽屏状态（窗口宽于背景图上限 1380px）最后生效，避免被上方基础规则覆盖：
+    背景 1380 定宽、内容层 950 居中，内容层左边缘距背景左边界 215px，
+    left: -150px 即 logo 左边缘距背景左边界约 65px（蓝圈示位置）。
+    窄屏（内容层 = 背景宽度）不受影响。
+  */
+  @media (min-width: 1381px) {
+    .logo-top,
+    .logo-bottom {
+      left: -150px;
+    }
+    .copyright {
+      right: -115px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="frame">
+    <div class="content">
+      <!-- 顶部 logo -->
+      <div class="logo-top"><img src="images/Left-logo.svg" alt="RichNote"></div>
+
+      <!-- Hero -->
+      <div class="hero-icon"><img src="images/Mid-logo.svg" alt="RichNote icon"></div>
+      <h1>WHAT STAYS?</h1>
+      <p class="tagline">The idea worth keeping.</p>
+      <p class="cta-line">Get the RichNote app to begin.</p>
+      <div class="badges">
+        <a href="https://apps.apple.com/cn/app/richnote-ai/id6808554980" aria-label="Download on the App Store"><img src="images/ios.png" alt="Download on the App Store"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.aireader.aiReaderCompanion" aria-label="Get it on Google Play"><img src="images/google.png" alt="Get it on Google Play"></a>
+      </div>
+
+      <!-- 产品图 -->
+      <div class="device"><img src="images/device.png" alt="RichNote One"></div>
+
+      <!-- 左侧产品说明 -->
+      <div class="product-label">
+        <div class="rule"></div>
+        <h2>RichNote One</h2>
+        <p>Your personal knowledge growth OS.</p>
+      </div>
+
+      <!-- 收尾 -->
+      <div class="snap">Snap.Read.Bold.</div>
+      <p class="snap-sub">From a moment of inspiration to lasting knowledge.</p>
+
+      <!-- 底栏 -->
+      <div class="logo-bottom"><img src="images/Left-logo.svg" alt="RichNote"></div>
+      <span class="copyright">© 2026 RichNote</span>
+    </div>
+  </div>
+
+</body>
+</html>
