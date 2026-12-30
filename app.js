@@ -226,7 +226,7 @@ const docs=[...document.querySelectorAll('.doc-page')];
 const docMap=Object.fromEntries(docs.map(e=>[e.dataset.page,e]));
 const modules=[['login','账户','lock'],['home','首页','home'],['monitor','实时看护','camera'],['health','健康','health'],['ai','AI 管家','ai'],['discover','发现','discover'],['profile','我的','profile']];
 const moduleName=g=>(modules.find(x=>x[0]===g)||['','Home'])[1];
-const titles={home:'','setup-choice':'Get started','family-join':'Join a family',health:'Health Analysis',ai:'AI Butler','daily-sleep':'今日健康报告','weekly-report':'每周健康报告','trend-analysis':'每周健康报告','report-history':'报告历史',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details','health-data':'Health Data',report:'Professional report',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus','membership-upgrade':'Upgrade plan','membership-downgrade':'Downgrade plan',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report','device-bind':'Bind a device',training:'Training','training-plan':'Training plan','training-history':'Training history','training-report':'Training Report','training-plan-report':'Training plan report'};
+const titles={home:'','status-detail':'Today · Status Analysis','setup-choice':'Get started','family-join':'Join a family',health:'Health Analysis',ai:'AI Butler','daily-sleep':'Today’s Health Report','weekly-report':'Weekly Health Report','trend-analysis':'Weekly Health Report','report-history':'Report History',discover:'Discover',profile:'User profile',monitor:'Remote care',login:'',register:'Create account',forgot:'Reset password',pets:'My pets','pet-edit':'Add Pet','pet-detail':'Pet profile',devices:'All Devices','device-add':'Add device','device-detail':'Device details',translation:'Pet Language Translator',fence:'Electronic Fence',fences:'Manage fences','fence-edit':'New fence',history:'History',trajectory:'Location history',checkin:'Check-in',metric:'Health details','health-data':'Health Data',report:'Professional report',vets:'Online vets','vet-detail':'Vet profile',consult:'Consultation','consult-history':'Consultations',post:'Post',share:'Share Post',author:'User profile',publish:'Create a post',story:'Stories',topic:'Topic',messages:'Messages',chat:'Chat',friends:'Connections','friend-add':'Add friend','friend-requests':'Friend requests',mall:'Pet shop',product:'Product',settings:'Settings',notifications:'Notifications','app-update':'App update',personal:'Edit profile',password:'Change password',firmware:'Firmware update',feedback:'Feedback',contact:'Contact & Feedback',help:'Help & Feedback','help-article':'Help & Feedback',about:'About MoonBack',agreement:'Terms & privacy',membership:'MoonBack Plus','membership-upgrade':'Upgrade plan','membership-downgrade':'Downgrade plan',feeding:'Feeding plan','feeding-edit':'Feeding plan',foods:'My foods','food-add':'Add food','food-select':'Select food',genetic:'Genetic Test','genetic-new':'New Genetic Test','genetic-report':'Genetic Test Report','device-bind':'Bind a device',training:'Training','training-plan':'Training plan','training-history':'Training history','training-report':'Training Report','training-plan-report':'Training plan report'};
 Object.assign(titles,{events:'Events','event-detail':'Event details','event-edit':'Event',privacy:'Privacy Policy',terms:'Terms of Service'});
 const pet=()=>state.pets.find(p=>p.id===state.selected)||state.pets[0]||null;
 const petName=id=>(state.pets.find(p=>p.id===id)||{}).name||'Unlinked';
@@ -679,18 +679,18 @@ function healthData(){if(needPet())return needPet();const p=pet(),tab=view.hdTab
  return `${petStrip(false,false)}${tabs}${lead}${content}${analysis}${healthGenetic(p)}`;}
 
 /* ===== Health top pet card (2026-12-14) ===== */
-const HB_BREED_CN={'Golden Retriever':'金毛犬','Labrador Retriever':'拉布拉多犬','Dachshund':'腊肠犬','Samoyed':'萨摩耶','Siberian Husky':'哈士奇'};
-function hbAgeCN(p){if(!p||!p.birth)return '';const b=new Date(p.birth),n=new Date();let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;if(m<0){y--;m+=12;}return `${y}岁${Math.max(0,m)}个月`;}
+const HB_BREED_CN={'Golden Retriever':'Golden Retriever','Labrador Retriever':'Labrador Retriever','Dachshund':'Dachshund','Samoyed':'Samoyed','Siberian Husky':'Siberian Husky'};
+function hbAgeCN(p){if(!p||!p.birth)return '';const b=new Date(p.birth),n=new Date();let y=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;if(m<0){y--;m+=12;}return `${y} yr ${Math.max(0,m)} mo`;}
 function hbPetCard(p){
  const breed=HB_BREED_CN[p.breed]||p.breed||'';
  const devs=(state.devices||[]).filter(d=>d&&d.pet===p.id).sort((a,b)=>(a.type==='house'?0:1)-(b.type==='house'?0:1));
- const sel=`<select aria-label="切换宠物" data-change="select-pet">${petOptions().map(([v,tx])=>`<option value="${esc(v)}" ${v===p.id?'selected':''}>${esc(tx)}</option>`).join('')}</select>${icon('back')}`;
- const reportIcons=`<span class="hb-pet-reports"><button type="button" class="hb-pet-report-ic" data-go="report-history" aria-label="报告历史" title="报告历史">${icon('file')}</button></span>`;
+ const sel=`<select aria-label="Switch pet" data-change="select-pet">${petOptions().map(([v,tx])=>`<option value="${esc(v)}" ${v===p.id?'selected':''}>${esc(tx)}</option>`).join('')}</select>${icon('back')}`;
+ const reportIcons=`<span class="hb-pet-reports"><button type="button" class="hb-pet-report-ic" data-go="report-history" aria-label="Report History" title="Report History">${icon('file')}</button></span>`;
  const devHtml=devs.length?devs.map(d=>{
-  const name=d.type==='house'?'狗窝':'背带';
+  const name=d.type==='house'?'Smart House':'Smart Harness';
   return `<span class="hb-pet-dev"><span class="hb-pet-dev-ic">${icon(d.type==='house'?'home':'device')}</span><span class="hb-pet-dev-copy"><b>${esc(name)}</b></span></span>`;
- }).join(''):`<span class="hb-pet-dev empty"><span class="hb-pet-dev-ic">${icon('device')}</span><span class="hb-pet-dev-copy"><b>未绑定设备</b></span></span>`;
- return `<div class="hb-pet-card">${img(p.photo,'hb-pet-ava',p.name)}<div class="grow"><div class="hb-pet-name">${sel}</div><small>${esc(breed)} · ${esc(hbAgeCN(p))}</small></div>${reportIcons}<div class="hb-pet-devs">${devHtml}</div></div>`;
+ }).join(''):`<span class="hb-pet-dev empty"><span class="hb-pet-dev-ic">${icon('device')}</span><span class="hb-pet-dev-copy"><b>No device linked</b></span></span>`;
+ return `<div class="hb-pet-card">${img(p.photo,'hb-pet-ava',p.name)}<div class="grow"><div class="hb-pet-name">${sel}</div></div>${reportIcons}</div>`;
 }
 /* ===== Sleep-first health pages (2026-12-14) ===== */
 const HB_SLEEP_VALUES=[88,87,85,79,85,88,88],HB_DAYS=['1/14','1/15','1/16','1/17','1/18','1/19','1/20'];
@@ -712,11 +712,11 @@ function hbWeekTrendCard(){
  const lx=px(cur.length-1),ly=py(cur[cur.length-1]);
  const bubble=`<rect x="${(lx-13).toFixed(1)}" y="${(ly-23).toFixed(1)}" width="26" height="15" rx="7.5" fill="#e69035"/><text x="${lx.toFixed(1)}" y="${(ly-12.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${cur[cur.length-1]}</text>`;
  const xs=labels.map((l,i)=>`<text x="${px(i).toFixed(1)}" y="${h-6}" text-anchor="middle" font-size="7.5" fill="#9aa4b0">${l}</text>`).join('');
- return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>睡眠评分趋势</b><span class="hb-week-legend"><i class="cur"></i>本周<i class="prev"></i>上周</span></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="近7天睡眠评分趋势，本周与上周对比">${grid}${line(prev,'#c3cad3','4 3',1.4)}${dots(prev,'#c3cad3')}${line(cur,'#e69035','',2)}${dots(cur,'#e69035')}${bubble}${xs}</svg></div>`;
+ return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>Sleep Trends</b><span class="hb-week-legend"><i class="cur"></i>This week<i class="prev"></i>Last week</span></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Last 7 days Sleep trend, this week vs. last week">${grid}${line(prev,'#c3cad3','4 3',1.4)}${dots(prev,'#c3cad3')}${line(cur,'#e69035','',2)}${dots(cur,'#e69035')}${bubble}${xs}</svg></div>`;
 }
 function hbScoreRing(score,size=88){
  const c=2*Math.PI*38,on=Math.round(c*Math.min(100,Math.max(0,score))/100);
- return `<svg class="hb-score-ring" viewBox="0 0 100 100" role="img" aria-label="Sleep score ${score} out of 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#f3e7d8" stroke-width="6"/><circle cx="50" cy="50" r="38" fill="none" stroke="#f29d3e" stroke-width="6" stroke-linecap="round" stroke-dasharray="${on} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="49" text-anchor="middle" font-size="27" font-weight="600" fill="#253447">${score}</text><text x="50" y="63" text-anchor="middle" font-size="9" fill="#8490a0">/ 100</text></svg>`;}
+ return `<svg class="hb-score-ring" viewBox="0 0 100 100" role="img" aria-label="Sleep ${score} out of 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#f3e7d8" stroke-width="6"/><circle cx="50" cy="50" r="38" fill="none" stroke="#f29d3e" stroke-width="6" stroke-linecap="round" stroke-dasharray="${on} ${c.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="49" text-anchor="middle" font-size="27" font-weight="600" fill="#253447">${score}</text><text x="50" y="63" text-anchor="middle" font-size="9" fill="#8490a0">/ 100</text></svg>`;}
 function hbMiniLine(label,value,unit,tone='moon',note=''){
  return `<div class="hb-mini"><span class="hb-mini-ic ${tone}">${icon(tone==='heart'?'heart':tone==='breath'?'breath':'moon')}</span><span class="grow"><small>${esc(label)}</small><b>${esc(value)} <em>${esc(unit)}</em></b></span>${note?`<span class="hb-mini-note">${esc(note)}</span>`:''}</div>`;}
 function hbMiniRow(items){return `<div class="hb-mini-row">${items.map(x=>hbMiniRowItem(x)).join('')}</div>`;}
@@ -725,30 +725,30 @@ function hbSection(title,body,extra=''){return `<section class="hb-section${extr
 function hbNav(title,sub,route,ico='arrow',tone=''){
  return `<button class="hb-nav ${tone}" data-go="${esc(route)}">${icon(ico)}<span class="grow"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${icon('arrow')}</button>`;}
 function hbDateNav(){
- return `<div class="hb-date-nav"><button data-action="hb-day" data-value="-1" aria-label="Previous day">${icon('back')}</button><b>1月20日（周一）<small> ▾</small></b><button data-action="hb-day" data-value="1" aria-label="Next day">${icon('arrow')}</button></div>`;}
+ return `<div class="hb-date-nav"><button data-action="hb-day" data-value="-1" aria-label="Previous day">${icon('back')}</button><b>Jan 20 (Mon)<small> ▾</small></b><button data-action="hb-day" data-value="1" aria-label="Next day">${icon('arrow')}</button></div>`;}
 function hbBars(){
  return `<div class="hb-bars">${Array.from({length:24},(_,i)=>`<i class="${i>=22||i<7?'sleep':i>=7&&i<9?'wake':''}" style="--i:${i}"></i>`).join('')}</div><div class="hb-bars-axis"><span>22:00</span><span>00:00</span><span>02:00</span><span>04:00</span><span>06:00</span><span>07:00</span></div>`;}
-/* ===== 硬件组合健康映射（2026-12-16） ===== */
+/* ===== Hardware-combination health mapping (2026-12-16) ===== */
 const HB_COMBOS=[
- {k:'house',        n:'仅狗屋',            dev:'house',           dims:['inHome','sleep','heart','breath','hrv','stress'], out:['在窝时长','独处时长','睡眠与中断','静息心率','呼吸率','HRV','压力指数'], no:['活动量','热量','血氧','位置','语音','训练'], form:'居家健康为主的轻报告'},
- {k:'harness',      n:'仅胸背',            dev:'harness',         dims:['steps','active','spo2'], out:['步数','活动时长','估算热量','静息血氧','双向对讲'], no:['心率','呼吸率','HRV','睡眠分期','边界判定'], form:'活动与体重管理为主的轻报告'},
- {k:'house+harness',n:'狗屋 + 胸背',        dev:'house+harness',   dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2'], out:['居家与活动全部指标','活动耐受','心肺恢复','血氧联合评估'], no:['位置','围栏','区域训练','刺激干预'], form:'完整健康报告（缺安全与训练）'},
- {k:'house+harness+gps',n:'狗屋 + 胸背 + GPS',dev:'house+harness+gps',dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2','fence','area'], out:['除刺激干预外的健康六维','围栏告警','语音提醒'], no:['震动升级','电击升级'], form:'完整健康报告，训练仅语音级'},
- {k:'all',          n:'四设备全配',         dev:'all',             dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2','fence','area'], out:['完整六维：活力 / 睡眠 / 心肺 / 情绪 / 安全 / 区域训练'], no:['体重','体脂','体温','环境数据'], form:'完整日报告与周报'},
- {k:'none',         n:'无兼容设备',         dev:'none',            dims:[], out:[], no:['全部健康指标'], form:'空状态并引导绑定设备'}
+ {k:'house',        n:'Smart House only',            dev:'house',           dims:['inHome','sleep','heart','breath','hrv','stress'], out:['Time in House','Alone Time','Sleep & Wakings','Resting HR','Breathing Rate','HRV','Stress Index'], no:['Activity','Calories','SpO2','Location','Voice','Training'], form:'Light report focused on home health'},
+ {k:'harness',      n:'Smart Harness only',            dev:'harness',         dims:['steps','active','spo2'], out:['Steps','Active Time','Est. Calories','Resting SpO2','Two-way Talk'], no:['Heart Rate','Breathing Rate','HRV','Sleep Stages','Boundary Detection'], form:'Light report focused on activity and weight'},
+ {k:'house+harness',n:'Smart House + Harness',        dev:'house+harness',   dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2'], out:['All home & activity metrics','Activity Tolerance','Cardio Recovery','Combined SpO2 Assessment'], no:['Location','Geofence','Area Training','Stimulus Intervention'], form:'Full health report (no safety or training)'},
+ {k:'house+harness+gps',n:'Smart House + Harness + GPS',dev:'house+harness+gps',dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2','fence','area'], out:['Six health dimensions except stimulus intervention','Geofence Alerts','Voice Reminders'], no:['Vibration Escalation','Shock Escalation'], form:'Full health report, voice-only training'},
+ {k:'all',          n:'All four devices',         dev:'all',             dims:['inHome','sleep','heart','breath','hrv','stress','steps','active','spo2','fence','area'], out:['Full six dimensions: Vitality / Sleep / Cardio / Mood / Safety / Area Training'], no:['Weight','Body Fat','Temperature','Environment'], form:'Full daily and weekly reports'},
+ {k:'none',         n:'No compatible device',         dev:'none',            dims:[], out:[], no:['All health metrics'], form:'Empty state with device pairing prompt'}
 ];
 const HB_DIMENSIONS=[
- {k:'inHome',n:'在窝',   w:10,v:88,unit:'h', ft:'在窝 11.0 小时'},
- {k:'sleep', n:'睡眠',   w:20,v:88,unit:'h', ft:'12 小时 40 分'},
- {k:'heart', n:'心肺',   w:25,v:80,unit:'',  ft:'静息 78 次/分'},
- {k:'breath',n:'呼吸',   w:0, v:86,unit:'',  ft:'18–22 次/分'},
+ {k:'inHome',n:'In House',   w:10,v:88,unit:'h', ft:'In house 11.0 h'},
+ {k:'sleep', n:'Sleep',   w:20,v:88,unit:'h', ft:'12 h 40 min'},
+ {k:'heart', n:'Cardio',   w:25,v:80,unit:'',  ft:'Resting 78 bpm'},
+ {k:'breath',n:'Breathing',   w:0, v:86,unit:'',  ft:'18–22 bpm'},
  {k:'hrv',   n:'HRV',    w:0, v:76,unit:'ms',ft:'46 ms'},
- {k:'stress',n:'情绪',   w:15,v:76,unit:'',  ft:'压力指数 34'},
- {k:'steps', n:'活力',   w:25,v:84,unit:'',  ft:'9,240 步'},
- {k:'active',n:'活动',   w:0, v:82,unit:'',  ft:'96 分钟'},
- {k:'spo2',  n:'血氧',   w:0, v:94,unit:'',  ft:'97%'},
- {k:'fence', n:'安全',   w:10,v:92,unit:'',  ft:'越界 2 次'},
- {k:'area',  n:'区域训练',w:5, v:94,unit:'',  ft:'停留率 94%'}
+ {k:'stress',n:'Mood',   w:15,v:76,unit:'',  ft:'Stress Index 34'},
+ {k:'steps', n:'Vitality',   w:25,v:84,unit:'',  ft:'9,240 steps'},
+ {k:'active',n:'Activity',   w:0, v:82,unit:'',  ft:'96 min'},
+ {k:'spo2',  n:'SpO2',   w:0, v:94,unit:'',  ft:'97%'},
+ {k:'fence', n:'Safety',   w:10,v:92,unit:'',  ft:'2 boundary crossings'},
+ {k:'area',  n:'Area Training',w:5, v:94,unit:'',  ft:'Stay rate 94%'}
 ];
 function hbComboOf(p){
  const override=view.hbCombo;
@@ -762,7 +762,7 @@ function hbComboOf(p){
  return 'none';
 }
 function hbComboMeta(k){return HB_COMBOS.find(c=>c.k===k)||HB_COMBOS[HB_COMBOS.length-1];}
-/* 设备能力（2026-12-18）：狗屋侧 = 居家/睡眠/心肺；胸背侧 = 活动/血氧/围栏/训练 */
+/* Device capabilities (2026-12-18): House side = home/sleep/cardio; Harness side = activity/SpO2/geofence/training */
 function hbCap(p,combo){
  combo=combo||hbComboOf(p);
  const meta=hbComboMeta(combo),dims=meta.dims,has=k=>dims.includes(k);
@@ -779,9 +779,9 @@ function hbScoreFor(k){
  return wsum?Math.round(sum/wsum):0;
 }
 function hbComboPicker(){
- const opts=[['auto','跟随设备'],['house','狗屋'],['harness','胸背'],['house+harness','狗屋+胸背'],['house+harness+gps','+ GPS'],['all','四设备全配'],['none','无设备']];
+ const opts=[['auto','Follow device'],['house','House'],['harness','Harness'],['house+harness','House + Harness'],['house+harness+gps','+ GPS'],['all','All four'],['none','No device']];
  const active=view.hbCombo||'auto';
- return `<div class="hb-combo"><div class="hb-combo-title">${icon('device')} 硬件组合 <span>组合演示</span></div><div class="hb-combo-sw">${opts.map(([v,l])=>`<button class="${v===active?'active':''}" data-action="hb-combo" data-value="${v}" aria-pressed="${v===active}">${l}</button>`).join('')}</div><p class="hb-combo-note">默认取当前宠物实际绑定的设备；切换可预览不同硬件下的健康数据降级。</p></div>`;
+ return `<div class="hb-combo"><div class="hb-combo-title">${icon('device')} Hardware Combo <span>Combo Demo</span></div><div class="hb-combo-sw">${opts.map(([v,l])=>`<button class="${v===active?'active':''}" data-action="hb-combo" data-value="${v}" aria-pressed="${v===active}">${l}</button>`).join('')}</div><p class="hb-combo-note">Defaults to the devices actually paired with the current pet; switch to preview health data degradation under different hardware.</p></div>`;
 }
 function hbSyncDocCombo(){
  const active=view.hbCombo||'auto';
@@ -795,28 +795,28 @@ function hbCoverageCard(k){
  const meta=hbComboMeta(k),score=hbScoreFor(k);
  const dims=HB_DIMENSIONS.map(d=>{
    const on=meta.dims.includes(d.k);
-   return `<div class="hb-cdim${on?'':' off'}"><span>${esc(d.n)}</span><b>${on?d.v:'--'}</b><i><em style="width:${on?d.v+'%':'0%'}"></em></i><small>${on?esc(d.ft):'未评估'}</small></div>`;
+   return `<div class="hb-cdim${on?'':' off'}"><span>${esc(d.n)}</span><b>${on?d.v:'--'}</b><i><em style="width:${on?d.v+'%':'0%'}"></em></i><small>${on?esc(d.ft):'Not assessed'}</small></div>`;
  }).join('');
- return `<section class="hb-section hb-cov"><h3>按硬件的健康覆盖</h3>
-  <div class="hb-cov-head"><div><span class="hb-cov-score num">${score}</span><small>/100 · 综合</small></div><div class="hb-cov-meta"><b>${esc(meta.n)}</b><small>${esc(meta.form)}</small></div></div>
+ return `<section class="hb-section hb-cov"><h3>Health Coverage by Hardware</h3>
+  <div class="hb-cov-head"><div><span class="hb-cov-score num">${score}</span><small>/100 · Overall</small></div><div class="hb-cov-meta"><b>${esc(meta.n)}</b><small>${esc(meta.form)}</small></div></div>
   <div class="hb-cov-dims">${dims}</div>
-  <div class="hb-cov-lists"><div><b>可输出</b><p>${meta.out.map(esc).join(' · ')}</p></div><div><b>无法输出</b><p>${meta.no.map(esc).join(' · ')}</p></div></div>
-  <p class="hb-cov-note">缺失维度标记为未评估，并按剩余维度重新计算权重；置信度 C 的数据不进入心肺评分。</p>
+  <div class="hb-cov-lists"><div><b>Available</b><p>${meta.out.map(esc).join(' · ')}</p></div><div><b>Unavailable</b><p>${meta.no.map(esc).join(' · ')}</p></div></div>
+  <p class="hb-cov-note">Missing dimensions are marked Not assessed and weights are recalculated from the remaining dimensions; confidence-C data is excluded from the Cardio rating.</p>
  </section>`;
 }
 const HB_TODAY={
- lucky:{steps:9240,active:96,kcal:1180,sleep:'12小时40分',deep:38,cut:2,hr:78,hrMin:62,resp:'18–22',hrv:46,spo2:97,alone:'8小时20分',stress:34},
- milo:{steps:3210,active:58,kcal:760,sleep:'12小时12分',deep:34,cut:3,hr:125,hrMin:98,resp:'22–26',hrv:38,spo2:96,alone:'5小时10分',stress:52},
- coco:{steps:4820,active:72,kcal:520,sleep:'9小时06分',deep:41,cut:1,hr:105,hrMin:84,resp:'20–24',hrv:45,spo2:98,alone:'4小时30分',stress:28},
- bobo:{steps:3860,active:64,kcal:680,sleep:'10小时18分',deep:36,cut:2,hr:88,hrMin:68,resp:'19–23',hrv:44,spo2:97,alone:'6小时05分',stress:31},
- hamm:{steps:5120,active:81,kcal:920,sleep:'11小时30分',deep:35,cut:2,hr:92,hrMin:71,resp:'20–24',hrv:43,spo2:97,alone:'7小时20分',stress:38}
+ lucky:{steps:9240,active:96,kcal:1180,sleep:'12 h 40 min',deep:38,cut:2,hr:78,hrMin:62,resp:'18–22',hrv:46,spo2:97,alone:'8 h 20 min',stress:34},
+ milo:{steps:3210,active:58,kcal:760,sleep:'12 h 12 min',deep:34,cut:3,hr:125,hrMin:98,resp:'22–26',hrv:38,spo2:96,alone:'5 h 10 min',stress:52},
+ coco:{steps:4820,active:72,kcal:520,sleep:'9 h 06 min',deep:41,cut:1,hr:105,hrMin:84,resp:'20–24',hrv:45,spo2:98,alone:'4 h 30 min',stress:28},
+ bobo:{steps:3860,active:64,kcal:680,sleep:'10 h 18 min',deep:36,cut:2,hr:88,hrMin:68,resp:'19–23',hrv:44,spo2:97,alone:'6 h 05 min',stress:31},
+ hamm:{steps:5120,active:81,kcal:920,sleep:'11 h 30 min',deep:35,cut:2,hr:92,hrMin:71,resp:'20–24',hrv:43,spo2:97,alone:'7 h 20 min',stress:38}
 };
 const HB_PREV={
- lucky:{alone:'7小时45分',sleep:'13小时10分'},
- milo:{alone:'5小时40分',sleep:'11小时48分'},
- coco:{alone:'4小时05分',sleep:'9小时30分'},
- bobo:{alone:'6小时20分',sleep:'10小时00分'},
- hamm:{alone:'7小时00分',sleep:'11小时54分'}
+ lucky:{alone:'7 h 45 min',sleep:'13 h 10 min'},
+ milo:{alone:'5 h 40 min',sleep:'11 h 48 min'},
+ coco:{alone:'4 h 05 min',sleep:'9 h 30 min'},
+ bobo:{alone:'6 h 20 min',sleep:'10 h 00 min'},
+ hamm:{alone:'7 h 00 min',sleep:'11 h 54 min'}
 };
 function hbHeroInsightCards(p,combo){
  const d=HB_TODAY[p.id]||HB_TODAY.lucky,meta=hbComboMeta(combo),has=k=>meta.dims.includes(k);
@@ -824,10 +824,10 @@ function hbHeroInsightCards(p,combo){
  const pips=canSleep?Array.from({length:4},(_,i)=>`<i class="${i<d.cut?'on':''}"></i>`).join(''):'';
  const item=(cls,ic,label,val,unit,visual)=>`<div class="hb-hx-item ${cls}"><span class="hb-hx-ic">${icon(ic)}</span><span class="hb-hx-copy"><small>${label}</small><b>${esc(val)}${unit?`<em>${unit}</em>`:''}</b></span>${visual}</div>`;
  return `<section class="hb-section hb-hx hb-hero-insights"><div class="hb-hx-grid">
-  ${item('hx-deep','moon','深睡占比',canSleep?d.deep+'%':'未评估','',canSleep?`<span class="hx-ring" style="--p:${d.deep}%"></span>`:'')}
-  ${item('hx-cut','clock','夜间中断',canSleep?d.cut+' 次':'未评估','',canSleep?`<span class="hx-pips">${pips}</span>`:'')}
-  ${item('hx-stress','health','压力指数',canStress?d.stress:'--',canStress?'/100':'',canStress?`<span class="hx-gauge" style="--p:${d.stress}%"></span>`:'')}
-  ${item('hx-lowhr','heart','夜间最低心率',canHeart?d.hrMin+' bpm':'未评估','',canHeart?`<span class="hx-trend">${icon('chart')}</span>`:'')}
+  ${item('hx-deep','moon','Deep Sleep',canSleep?d.deep+'%':'Not assessed','',canSleep?`<span class="hx-ring" style="--p:${d.deep}%"></span>`:'')}
+  ${item('hx-cut','clock','Night Wakings',canSleep?d.cut+' times':'Not assessed','',canSleep?`<span class="hx-pips">${pips}</span>`:'')}
+  ${item('hx-stress','health','Stress Index',canStress?d.stress:'--',canStress?'/100':'',canStress?`<span class="hx-gauge" style="--p:${d.stress}%"></span>`:'')}
+  ${item('hx-lowhr','heart','Lowest Night HR',canHeart?d.hrMin+' bpm':'Not assessed','',canHeart?`<span class="hx-trend">${icon('chart')}</span>`:'')}
  </div></section>`;
 }
 function hbHarnessCard(p,combo,mode='today'){
@@ -839,78 +839,584 @@ function hbHarnessCard(p,combo,mode='today'){
  const pct=Math.min(100,Math.round(d.steps/10000*100));
  const bars=[62,76,54,88,70,94,80].map((v,i)=>`<i style="height:${Math.round(v*d.active/96)}%"></i>`).join('');
  const body=on?`<div class="hb-hx-grid">
-  <div class="hb-hx-item hx-steps"><span class="hb-hx-ic">${icon('paw')}</span><div class="hb-hx-copy"><small>${wk?'日均步数':'当日步数'}</small><b>${esc(steps)}<em>步</em></b></div><span class="hx-ring" style="--p:${pct}%"></span></div>
-  <div class="hb-hx-item hx-active"><span class="hb-hx-ic">${icon('clock')}</span><div class="hb-hx-copy"><small>${wk?'日均活动':'活动时长'}</small><b>${esc(active)}<em>分钟</em></b></div><span class="hx-bars">${bars}</span></div>
-  <div class="hb-hx-item hx-kcal"><span class="hb-hx-ic">${icon('zap')}</span><div class="hb-hx-copy"><small>${wk?'日均估算热量':'估算热量'}</small><b>${esc(kcal)}<em>kcal</em></b></div><span class="hx-chip">估算</span></div>
-  <div class="hb-hx-item hx-spo2"><span class="hb-hx-ic">${icon('heart')}</span><div class="hb-hx-copy"><small>静息血氧</small><b>${esc(spo2)}<em>%</em></b></div><span class="hx-gauge" style="--p:${d.spo2}%"></span></div>
- </div>`:`<div class="hb-hx-empty">未评估 · 暂无活动与血氧数据</div>`;
+  <div class="hb-hx-item hx-steps"><span class="hb-hx-ic">${icon('paw')}</span><div class="hb-hx-copy"><small>${wk?'Daily Avg Steps':'Steps Today'}</small><b>${esc(steps)}<em>steps</em></b></div><span class="hx-ring" style="--p:${pct}%"></span></div>
+  <div class="hb-hx-item hx-active"><span class="hb-hx-ic">${icon('clock')}</span><div class="hb-hx-copy"><small>${wk?'Daily Avg Active':'Active Time'}</small><b>${esc(active)}<em>min</em></b></div><span class="hx-bars">${bars}</span></div>
+  <div class="hb-hx-item hx-kcal"><span class="hb-hx-ic">${icon('zap')}</span><div class="hb-hx-copy"><small>${wk?'Daily Avg Calories':'Est. Calories'}</small><b>${esc(kcal)}<em>kcal</em></b></div><span class="hx-chip">Est.</span></div>
+  <div class="hb-hx-item hx-spo2"><span class="hb-hx-ic">${icon('heart')}</span><div class="hb-hx-copy"><small>Resting SpO2</small><b>${esc(spo2)}<em>%</em></b></div><span class="hx-gauge" style="--p:${d.spo2}%"></span></div>
+ </div>`:`<div class="hb-hx-empty">Not assessed · No activity or SpO2 data</div>`;
  return `<section class="hb-section hb-hx">${body}</section>`;
 }
+function hbRecoveryModel(p,cap){
+ const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky;
+ const sleep=88,act=Math.min(99,Math.round(d.steps/10000*100));
+ const hrv=p.id==='milo'?76:72,hr=p.abnormal?125:62,resp=p.id==='milo'?22:18;
+ const loadHarness=Math.max(55,Math.min(92,Math.round(55+d.steps/10000*40)));
+ const full=[
+  {id:'hrv',ic:'chart',name:'HRV',val:String(hrv),unit:'ms',delta:'↑ +6 ms',tone:'good',score:p.abnormal?68:92,w:30},
+  {id:'resting-hr',ic:'heart',name:'Resting HR',val:String(hr),unit:'bpm',delta:p.abnormal?'↑ +63':'↓ −2',tone:p.abnormal?'bad':'good',score:p.abnormal?45:90,w:20},
+  {id:'sleep-score',ic:'moon',name:'Sleep',val:'88',unit:'/100',delta:'↑ +4',tone:'good',score:88,w:20},
+  {id:'breathing-stability',ic:'health',name:'Breathing Stability',val:String(resp),unit:'bpm',delta:'→ Flat',tone:'flat',score:p.abnormal?78:92,w:15},
+  {id:'load-spo2',ic:'zap',name:'Load & SpO2',val:d.spo2+'% · 6 min',unit:'',delta:'↓ −1 pt',tone:'good',score:p.abnormal?76:88,w:15}
+ ];
+ const house=[
+  {id:'hrv',ic:'chart',name:'HRV',val:String(hrv),unit:'ms',delta:'↑ +6 ms',tone:'good',score:p.abnormal?68:88,w:30},
+  {id:'resting-hr',ic:'heart',name:'Resting HR',val:String(hr),unit:'bpm',delta:p.abnormal?'↑ +63':'↓ −2',tone:p.abnormal?'bad':'good',score:p.abnormal?45:84,w:20},
+  {id:'sleep-score',ic:'moon',name:'Sleep',val:'88',unit:'/100',delta:'↑ +4',tone:'good',score:88,w:20},
+  {id:'breathing-stability',ic:'health',name:'Breathing Stability',val:String(resp),unit:'bpm',delta:'→ Flat',tone:'flat',score:p.abnormal?78:90,w:15}
+ ];
+ const harness=[
+  {id:'resting-spo2',ic:'heart',name:'Resting SpO2',val:String(d.spo2),unit:'%',delta:'→ Flat',tone:'flat',score:d.spo2>=97?86:d.spo2>=95?78:62,w:45},
+  {id:'activity-load',ic:'paw',name:'Activity Load',val:d.steps.toLocaleString('en-US')+' steps',unit:'',delta:d.steps>=8000?'↑ +8%':'→ Flat',tone:d.steps>=8000?'good':'flat',score:loadHarness,w:35},
+  {id:'spo2-recovery',ic:'clock',name:'SpO2 Recovery',val:'6 min',unit:'',delta:'↓ −1 pt',tone:'good',score:76,w:20}
+ ];
+ const tier=c.house&&c.harness?'full':(c.house?'house':'harness');
+ const parts=tier==='full'?full:tier==='house'?house:harness;
+ const wsum=parts.reduce((s,x)=>s+x.w,0);
+ const score=Math.round(parts.reduce((s,x)=>s+x.score*x.w,0)/wsum);
+ const meta={
+  full:{badge:'High confidence',label:'Physiological Readiness',sub:'Weighted from HRV, Resting HR, Sleep, Breathing Stability, and Load & SpO2 Recovery; reflects today’s recovery and activity readiness.'},
+  house:{badge:'Resting reference',label:'Resting Readiness',sub:'Weighted from HRV, Resting HR, Sleep, and Breathing Stability; no harness connected, so Activity Load & SpO2 are excluded.'},
+  harness:{badge:'Reference',label:'Activity Readiness',sub:'Weighted from Resting SpO2 and Activity Load & SpO2 Recovery; no house connected, so heart rate, HRV, and sleep are not assessed.'}
+ }[tier];
+ return {c,d,sleep,act,tier,parts,score,meta};
+}
+function hbMoodModel(p,cap){
+ const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky;
+ const hr=p.abnormal?125:62,hrv=p.id==='milo'?76:72;
+ const stressIdx=Math.max(30,Math.min(96,100-Math.round(d.stress*.9)));
+ const vol=Math.round(Math.max(35,Math.min(96,88-(p.abnormal?26:0)-(d.cut-1)*4-(hrv<70?6:0))));
+ const hsr=p.abnormal?18:Math.max(2,Math.round(d.stress*.28));
+ const hsrScore=Math.max(40,Math.min(98,100-hsr*2));
+ const vit=Math.min(99,Math.round(d.steps/10000*100));
+ const parts=[
+  {id:'stress-index',ic:'health',name:'Stress Index',score:stressIdx,delta:p.abnormal?'↑ +14':'↓ −3',tone:p.abnormal?'bad':'good',col:'#c95353',avail:!!(c.heart||c.breath||c.stress),w:25},
+  {id:'mood-volatility',ic:'chart',name:'Mood Volatility',score:vol,delta:p.abnormal?'↑ +11':'↓ −2',tone:p.abnormal?'bad':'good',col:'#8b6fc4',avail:!!(c.heart&&c.hrv),w:30},
+  {id:'high-stress-ratio',ic:'alert',name:'High Stress Ratio',score:hsrScore,delta:p.abnormal?'↑ +6':'→ Flat',tone:p.abnormal?'bad':'flat',col:'#e9771f',avail:!!(c.stress||c.heart),w:20},
+  {id:'vitality',ic:'zap',name:'Vitality',score:vit,delta:d.steps>=8000?'↑ +8%':'→ Flat',tone:d.steps>=8000?'good':'flat',col:'#2e9b8e',avail:!!c.steps,w:25}
+ ];
+ const avail=parts.filter(x=>x.avail),wsum=avail.reduce((s,x)=>s+x.w,0);
+ const score=wsum?Math.round(avail.reduce((s,x)=>s+x.score*x.w,0)/wsum):0;
+ const badge=avail.length===4?'High confidence':(avail.length?'Reference':'');
+ return {c,d,hr,hrv,hsr,parts,avail,score,badge};
+}
+function hbStatusVals(p,cap){
+ const m=hbRecoveryModel(p,cap);
+ const mm=hbMoodModel(p,cap);
+ return {c:m.c,d:m.d,sleep:m.sleep,act:m.act,rec:m.score,tier:m.tier,parts:m.parts,meta:m.meta,mood:mm.score,mm};
+}
+function hbStatusRing(k,label,val,tag){
+ return `<button type="button" class="hb-ring ${k}" data-go="status-detail?type=${k}" aria-label="${esc(label)} ${val} /100, view analysis"><span class="hb-ring-dial" style="--p:${val}"><span><b>${val}</b><em>/100</em></span>${tag?`<i class="hb-ring-tag">${esc(tag)}</i>`:''}</span><span class="hb-ring-name">${esc(label)}${icon('arrow')}</span></button>`;
+}
 function hbStatusSummary(p,cap){
- const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky,score=88,act=Math.min(99,Math.round(d.steps/10000*100));
- const m=(ic,label,val,pct)=>`<div class="hb-status-metric"><span class="hb-status-ic">${icon(ic)}</span><small>${label}</small><b>${val}<em>/100</em></b><i><em style="width:${pct}%"></em></i></div>`;
- const mc=(ic,label,val,pct)=>`<div class="hb-status-metric compact"><span class="hb-status-ic">${icon(ic)}</span><div class="hb-status-mc-copy"><small>${label}</small><b>${val}<em>/100</em></b></div><i><em style="width:${pct}%"></em></i></div>`;
- const harnessOnly=!c.house&&c.harness,both=c.house&&c.harness;
- const recVal=both?Math.round(score*0.5+act*0.5):(c.house?score:act);
- const rec=`<div class="hb-status-rec"><div class="hb-status-rec-ring" style="--p:${recVal}%"><span><b>${recVal}<em>/100</em></b></span></div><b class="hb-status-rec-name">Recovery</b><small>当日总分值</small></div>`;
- const stack=`<div class="hb-status-stack">${c.house?mc('moon','睡眠评分',score,score):''}${c.harness?mc('paw','运动指数',act,act):''}</div>`;
- const line=act<50?'今日活动量低于个人基线，建议适当增加日常活动。':act>=85?'今日活动达标，血氧与围栏表现正常。':'今日活动量平稳，整体状态良好。';
- const metrics=both?rec+stack:(harnessOnly?`<div class="hb-status-line"><span class="hb-status-line-ic">${icon('ai')}</span><b>${esc(line)}</b></div>${m('paw','运动指数',act,act)}`:(c.house?m('moon','睡眠评分',score,score):'')+(c.harness?m('paw','运动指数',act,act):''));
- const bad=c.house&&p.abnormal,warn=bad?'心率持续偏高 · 建议观察':'今日无预警 · 状态平稳';
- const cls=both?' recovery':(harnessOnly?' summary':(c.house&&c.harness?'':' one'));
+ const {c,d,sleep,act,rec,mood}=hbStatusVals(p,cap);
+ const both=c.house&&c.harness,harnessOnly=!c.house&&c.harness;
+ const line=act<50?'Today’s activity is below your pet’s baseline — consider adding some daily activity.':act>=85?'Activity is On Target today; SpO2 and geofence performance are normal.':'Today’s activity is steady and overall status is Good.';
+ let metrics='',cls='';
+ if(both){metrics=hbStatusRing('recovery','Readiness',rec)+hbStatusRing('sleep','Sleep',sleep)+hbStatusRing('activity','Activity',act)+hbStatusRing('mood','Mood',mood);cls=' rings four';}
+ else if(c.house){metrics=hbStatusRing('recovery','Readiness',rec)+hbStatusRing('sleep','Sleep',sleep)+hbStatusRing('mood','Mood',mood);cls=' rings';}
+ else if(harnessOnly){metrics=hbStatusRing('recovery','Readiness',rec,'Reference')+hbStatusRing('activity','Activity',act)+hbStatusRing('mood','Mood',mood,'Reference');cls=' rings';}
+ const bad=c.house&&p.abnormal,warn=bad?'Elevated heart rate · Monitor':'No alerts today · Status is stable';
  return `<section class="hb-status">
-  <div class="hb-status-top"><span>${icon('health')} 今日状态总结</span></div>
+  <div class="hb-status-top"><span>${icon('health')} Today’s Status Summary</span></div>
   <div class="hb-status-metrics${cls}">${metrics}</div>
-  <div class="hb-status-alert ${bad?'warn':'ok'}"><span class="hb-status-alert-ic">${icon(bad?'alert':'check')}</span><div><small>预警提示</small><b>${esc(warn)}</b></div>${icon('arrow')}</div>
+  <div class="hb-status-alert ${bad?'warn':'ok'}"><span class="hb-status-alert-ic">${icon(bad?'alert':'check')}</span><div><small>Alerts</small><b>${esc(warn)}</b></div>${icon('arrow')}</div>
+ </section>`;
+}
+/* ===== Metric help buttons & dialogs (2026-12-26) ===== */
+const HB_METRIC_HELP={
+ 'duration-target':{t:'Duration Target',d:'Share of your pet’s nightly sleep need that was met. 100% means total sleep reached or exceeded the recommended duration for its profile.\nStatus bands: Poor (below goal) · On Target · Excellent (≥100%).'},
+ 'sleep-consistency':{t:'Sleep Consistency',d:'How regular bed and wake times are across the week. A higher percentage means your pet falls asleep and wakes up at similar times each day.\nCalculated from the variation in sleep onset and wake time over the last 7 nights.'},
+ 'sleep-efficiency':{t:'Sleep Efficiency',d:'Percentage of time in bed actually spent asleep, calculated as total sleep time ÷ total time in bed.\nReadings above 90% are considered healthy; 97% indicates very little time awake after falling asleep.'},
+ 'mood-score':{t:'Mood',d:'An overall 0–100 mood and wellbeing score combining Stress Index, Mood Volatility, High Stress Ratio, and Vitality; weights are adjusted to the connected devices. Higher is better; 85+ is excellent.'},
+ 'stress-index':{t:'Stress Index',d:'A 0–100 score reflecting physiological stress from resting heart rate, breathing, and overnight stress signals; a lower stress level gives a higher score.\nCompared with the 30-day personal baseline. Higher is better; 85+ is excellent.'},
+ 'mood-volatility':{t:'Mood Volatility',d:'A 0–100 stability score calculated from Heart Rate, HRV, and overnight restlessness. A steadier heart rate, higher HRV, and calmer rest produce a higher score.\nLarge swings or elevated restlessness lower the score.'},
+ 'high-stress-ratio':{t:'High Stress Ratio',d:'Share of the night spent in elevated physiological stress. A lower ratio means calmer rest and contributes more to Mood.\n0% means no high-stress periods were detected overnight.'},
+ 'vitality':{t:'Vitality',d:'A 0–100 score calculated from today’s step count relative to the 10,000-step daily goal; more movement gives a higher score.\nOnly available when a Smart Harness is connected.'},
+ 'sleep-stress':{t:'High Sleep Stress',d:'Share of the night spent in elevated physiological stress, based on heart rate and breathing variability during sleep.\n0% means no high-stress periods were detected overnight.'},
+ 'sleep-duration':{t:'Sleep Duration',d:'Total time spent asleep during the main overnight rest period, including light, deep, and REM sleep.\nThe dashed band on each stage bar marks the typical range for your pet. Use the arrow to switch between stage shares and the night timeline.'},
+ 'hours-vs-needed':{t:'Hours vs. Needed',d:'Compares actual sleep (HOURS OF SLEEP) with the estimated amount your pet needs (SLEEP NEEDED), based on age, breed size, and recent activity.\n100% means the sleep need was fully met; the vertical marker shows where the need sits on the scale.'},
+ 'sleep-performance':{t:'Sleep Performance',d:'A nightly 0–100 rating combining sleep duration, consistency, efficiency, and restfulness.\nBars show the last 7 nights with today highlighted; 85+ indicates excellent sleep.'},
+ 'hours-needed-trend':{t:'Hours vs. Needed (Hours)',d:'The last 7 nights of actual sleep (blue line) compared with the sleep need for each night (green line).\nWhere the blue line meets or rises above the green line, the nightly need was met.'},
+ 'sleep-score':{t:'Sleep',d:'Overall sleep quality for the night, rated 0–100 from sleep duration, continuity, restlessness, and regularity.\nIt contributes 20% of Readiness when the Smart House is connected.'},
+ 'recovery':{t:'Readiness',d:'An overall readiness rating (0–100) showing how well your pet has recovered and how ready it is for activity today.\nIt is a weighted average of the contributing metrics, with weights adjusted to the connected devices. Higher is better; 85+ is excellent.'},
+ 'hrv':{t:'HRV (Heart Rate Variability)',d:'The variation in time between heartbeats during sleep. Higher HRV generally indicates better autonomic recovery and lower stress.\nCompared with the 30-day personal baseline; an upward change is positive.'},
+ 'resting-hr':{t:'Resting HR',d:'Heart rate during sleep and rest, in beats per minute. A lower, stable resting heart rate usually means better cardiovascular recovery.\nAn increase above the personal baseline lowers Readiness.'},
+ 'breathing-stability':{t:'Breathing Stability',d:'How steady breathing rate is during sleep, in breaths per minute. Stable breathing within the personal range indicates relaxed sleep.\nLarge swings or a rise above baseline can lower Readiness.'},
+ 'load-spo2':{t:'Load & SpO2',d:'Combines today’s activity load with how quickly blood oxygen returned to normal after activity.\nLighter load and faster SpO2 recovery support higher Readiness.'},
+ 'resting-spo2':{t:'Resting SpO2',d:'Blood oxygen saturation while resting, shown as a percentage. 95–100% is the typical healthy range.\nIn harness-only mode it carries the largest weight in Readiness.'},
+ 'activity-load':{t:'Activity Load',d:'How much activity your pet accumulated today relative to its 7-day personal activity baseline.\nHigher load can be positive, but excessive load lowers next-day recovery.'},
+ 'spo2-recovery':{t:'SpO2 Recovery',d:'Time needed for blood oxygen to return to the resting level after activity; around 6 minutes is typical.\nFaster recovery suggests better cardiovascular fitness and supports Readiness.'},
+ 'steps-goal':{t:'Steps Goal',d:'Progress toward the daily step target of 10,000 steps. The value is the percentage of the goal attained, capped at 100.\nThe arrow shows the change versus the previous period.'},
+ 'active-time-goal':{t:'Active Time Goal',d:'Progress toward the 60-minute daily active-time target, based on minutes spent moving at moderate or higher intensity.\nThe arrow shows the change versus the previous period.'},
+ 'calories-goal':{t:'Calories Goal',d:'Estimated calories burned through activity today compared with the 1,200 kcal daily target.\nEstimates come from body weight and activity intensity and are intended for trends only.'},
+ 'joint-health':{t:'Joint Health',d:'A 0–100 rating of joint load and mobility, estimated from today’s activity volume, step impact, and outdoor distance relative to the personal baseline.\nSteady, moderate movement supports joint health; sudden spikes in load or distance lower the score.'},
+ 'distance-goal':{t:'Distance Goal',d:'Outdoor distance covered today (GPS-tracked) compared with the 2.0 km daily goal.'},
+ 'resting-spo2-goal':{t:'Resting SpO2 Goal',d:'Resting blood oxygen saturation compared with the ≥95% goal. Readings below 95% reduce the attainment level.'},
+ 'activity-performance':{t:'Activity Performance',d:'A daily 0–100 rating for how well your pet’s activity met its goals, combining steps, active time, calories, and outdoor distance.\nBars show the last 7 days with today highlighted; 85+ is On Target.'},
+ 'active-minutes-goal':{t:'Active Minutes vs. Goal',d:'Daily active minutes (blue line) compared with the 60-minute goal (green line) over the last 7 days.'}
+};
+function hbHelp(id){const h=HB_METRIC_HELP[id];return `<button type="button" class="hb-help" data-action="hb-metric-help" data-value="${esc(id)}" aria-label="About ${esc(h?h.t:'this metric')}" title="What does this mean?">${icon('help')}</button>`;}
+function openMetricHelp(id){
+ const h=HB_METRIC_HELP[id];if(!h)return;
+ modal(h.t,'',null,null,`<p class="hb-help-text">${esc(h.d)}</p><div class="hb-help-note">${icon('info')}<span>Definitions are illustrative for this demo and not medical advice.</span></div>`,'Got it');
+ const mm=$('#modal-layer .modal');if(mm)mm.classList.add('hb-help-modal');
+}
+function hbSleepHoursCard(){
+ const pts=Array.from({length:96},(_,i)=>{
+  const t=i/95;
+  const base=62+10*Math.sin(t*7.4)+6*Math.sin(t*19.3+1.2)+4*Math.sin(t*53);
+  const spike=[.13,.27,.38,.55,.68,.79,.9].some(s=>Math.abs(t-s)<.0055)?34:0;
+  return `${(14+t*240).toFixed(1)},${(86-(Math.max(32,Math.min(108,base+spike))-30)/80*72).toFixed(1)}`;
+ }).join(' ');
+ const grid=[30,50,70,90,110].map(v=>{
+  const y=(86-(v-30)/80*72).toFixed(1);
+  return `<path d="M14 ${y}H254" stroke="#eef1f4" stroke-width="1"/><text x="2" y="${(+y+3).toFixed(1)}" font-size="7" fill="#a2abb6">${v}</text>`;
+ }).join('');
+ const marks=[14,254].map(x=>`<path d="M${x} 12V86" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="3 3"/>`).join('');
+ const chart=`<svg class="hb-sd-sh-line" viewBox="0 0 268 98" role="img" aria-label="Last night’s sleep waveform, 22:18 to 07:00">${grid}${marks}<polyline points="${pts}" fill="none" stroke="#5f9fc4" stroke-width="1.2" stroke-linejoin="round"/><text x="14" y="96" font-size="7.5" fill="#8c97a3">22:18</text><text x="254" y="96" text-anchor="end" font-size="7.5" fill="#8c97a3">07:00</text></svg>`;
+ const stages=[
+  ['awake','Awake','3%','0:16',3,4,4],
+  ['light','Light','40%','3:24',40,35,8],
+  ['deep','Deep','38%','3:12',38,24,8],
+  ['rem','REM','22%','1:50',22,26,8]
+ ];
+ const seq=[['light',0,3.6],['deep',3.6,9.7],['light',13.3,2.9],['awake',16.2,1],['light',17.2,2.9],['deep',20,8.7],['light',28.8,2.2],['rem',30.9,2.7],['light',33.6,3.6],['deep',37.2,7.8],['light',45,2.2],['light',47.1,2.9],['rem',50,3.6],['light',53.6,2.2],['deep',55.7,5.8],['light',61.5,2.2],['rem',63.7,3.6],['light',67.3,2.9],['awake',70.1,1],['light',71.1,2.9],['rem',74,3.6],['light',77.5,2.2],['deep',79.7,4.9],['light',84.5,2.2],['rem',86.7,2.7],['light',89.4,2.2],['awake',91.5,1],['rem',92.5,2.7],['light',95.2,2.2],['rem',97.3,2.7]];
+ const segs=k=>seq.filter(s=>s[0]===k).map(([,l,w])=>`<b style="left:${l}%;width:${w}%"></b>`).join('');
+ const rows=stages.map(([k,n,pct,dur,w,typL,typW])=>`<div class="hb-sd-sh-stage"><div class="hb-sd-sh-stage-top"><span class="hb-sd-sh-ring ${k}"></span><span class="hb-sd-sh-label">${n}<em>${pct}</em></span><b>${dur}</b></div><div class="hb-sd-sh-bar"><i class="${k}" style="width:${w}%"></i><span class="segs ${k}">${segs(k)}</span><span class="typ" style="left:${typL}%;width:${typW}%"></span></div></div>`).join('');
+ return `<section class="hb-sd-sh" data-sh-card><div class="hb-sd-sh-head"><b>Sleep Duration</b><span class="hb-sd-sh-head-r"><button type="button" class="hb-sd-sh-drag" data-action="sh-toggle" title="Drag right to view sleep stage distribution" aria-label="View stage distribution">${icon('arrow')}</button></span></div><div class="hb-sd-sh-big">8 h 42 min<i>▲</i></div><div class="hb-sd-sh-prev">30-day average 8 h 14 min</div>${chart}<div class="hb-sd-sh-meta"><span>${icon('clock')}Typical range</span><b>Duration 8 h 42 min</b></div><div class="hb-sd-sh-stages">${rows}</div></section>`;
+}
+function hbSleepMetrics(){
+ const items=[
+  ['moon','Duration Target',100,'optimal'],
+  ['moon','Sleep Consistency',93,'optimal'],
+  ['chart','Sleep Efficiency',97,'optimal'],
+  ['health','High Sleep Stress',0,'optimal']
+ ];
+ const bars=t=>{const k=t==='poor'?0:t==='sufficient'?1:2;return [0,1,2].map(i=>`<i class="${i===k?t:''}"></i>`).join('');};
+ return `<section class="hb-sd-metrics">${items.map(([ic,name,val,t])=>`<div class="hb-sd-metric"><span class="hb-sd-metric-ic">${icon(ic)}</span><span class="hb-sd-metric-name">${esc(name)}</span><span class="hb-sd-metric-bars">${bars(t)}</span><b class="hb-sd-metric-val">${val}%</b></div>`).join('')}<div class="hb-sd-metric-legend"><span><i class="poor"></i>Poor</span><span><i class="sufficient"></i>On Target</span><span><i class="optimal"></i>Excellent</span></div></section>`;
+}
+function hbSleepNeedCard(){
+ const fmt=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+ const sleepMin=8*60+42,needMin=7*60+39,scaleMax=9*60;
+ const fill=(sleepMin/scaleMax*100).toFixed(1),mark=(needMin/scaleMax*100).toFixed(1);
+ return `<section class="hb-sd-need"><div class="hb-sd-need-head"><b>HOURS VS. NEEDED</b>${hbHelp('hours-vs-needed')}</div><div class="hb-sd-need-score"><b>100%</b><i>▲</i></div><div class="hb-sd-need-sub">100%</div><div class="hb-sd-need-row"><span>HOURS OF SLEEP</span><b>${fmt(sleepMin)}</b></div><div class="hb-sd-need-track" role="img" aria-label="Sleep duration ${fmt(sleepMin)}, sleep needed ${fmt(needMin)}"><span class="hb-sd-need-fill" style="width:${fill}%"></span><span class="hb-sd-need-mark" style="left:${mark}%"></span></div><div class="hb-sd-need-row need"><span>SLEEP NEEDED</span><b>${fmt(needMin)}</b></div></section>`;
+}
+function hbSleepConsistencyCard(){
+ const top=24,bottom=120,left=28,right=272;
+ const yOf=m=>top+m/960*(bottom-top);
+ const ticks=[[0,'20:00'],[240,'00:00'],[480,'04:00'],[720,'08:00'],[960,'12:00']];
+ const grid=ticks.map(([m,t])=>`<path d="M${left} ${yOf(m).toFixed(1)}H${right}" stroke="#eef1f4" stroke-width="1"/><text x="${left-6}" y="${(yOf(m)+2.5).toFixed(1)}" text-anchor="end" font-size="7" fill="#a2abb6">${t}</text>`).join('');
+ const optTop=yOf(210).toFixed(1),optBot=yOf(690).toFixed(1);
+ const opt=`<path d="M${left} ${optTop}H${right}" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="2 3"/><path d="M${left} ${optBot}H${right}" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="2 3"/><text x="${right}" y="12" text-anchor="end" font-size="6.5" font-weight="700" letter-spacing=".4" fill="#8c97a3">OPTIMAL BED/WAKETIME</text>`;
+ const days=[['Mon',160,670],['Tue',170,685],['Wed',200,675],['Thu',190,665],['Fri',260,764]];
+ const xs=[70,112,154,196,238];
+ const bars=days.map(([d,s,e],i)=>{const x=xs[i],y1=yOf(s),y2=yOf(e),today=d==='Fri';return `<rect x="${x-5}" y="${y1.toFixed(1)}" width="10" height="${(y2-y1).toFixed(1)}" rx="2.5" fill="${today?'#5aa5cf':'#9aa4b0'}"/>`+(today?`<text x="${x}" y="${(y1-4).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#33414f">0:20</text><text x="${x}" y="${(y2+10).toFixed(1)}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#33414f">8:44</text>`:'');}).join('');
+ const xl=xs.map((x,i)=>`<text x="${x}" y="142" text-anchor="middle" font-size="7.5" font-weight="${i===4?'700':'400'}" fill="${i===4?'#3b82b8':'#9aa4b0'}">${days[i][0]}</text>`).join('');
+ const svg=`<svg class="hb-sd-mini-svg" viewBox="0 0 280 150" role="img" aria-label="Weekly sleep consistency chart of bed and wake times">${grid}${opt}${bars}${xl}</svg>`;
+ return `<section class="hb-sd-mini"><div class="hb-sd-mini-head"><b>SLEEP CONSISTENCY</b>${hbHelp('sleep-consistency')}</div><div class="hb-sd-mini-score"><b>93%</b><i>▲</i></div><div class="hb-sd-mini-sub">83%</div>${svg}</section>`;
+}
+function hbSleepEfficiencyCard(){
+ const segs=[[11,'#7bb8da'],[16,'#5aa5cf'],[13,'#8cc4e2'],[18,'#4e96ba'],[14,'#6faed4'],[12,'#93c8e4'],[16,'#5aa5cf']];
+ const bar=segs.map(([w,c])=>`<i style="flex:${w};background:${c}"></i>`).join('');
+ return `<section class="hb-sd-mini"><div class="hb-sd-mini-head"><b>SLEEP EFFICIENCY</b>${hbHelp('sleep-efficiency')}</div><div class="hb-sd-mini-score"><b>97%</b><i class="flat">•</i></div><div class="hb-sd-mini-sub">97%</div><div class="hb-sd-ef-row"><span>ASLEEP</span><b>8:42</b></div><div class="hb-sd-ef-bar" role="img" aria-label="Asleep to awake 8:42">${bar}</div></section>`;
+}
+function hbSleepStressCard(){
+ const left=28,right=272,top=16,bottom=92,span=234;
+ const xOf=min=>left+4+(min/621)*span;
+ const yOf=v=>bottom-v/3*(bottom-top);
+ const ticks=[[3,'3.0'],[2,'2.0'],[1,'1.0'],[0,'0.0']];
+ const grid=ticks.map(([v,t])=>`<path d="M${left} ${yOf(v).toFixed(1)}H${right}" stroke="#eef1f4" stroke-width="1"/><text x="${left-6}" y="${(yOf(v)+2.5).toFixed(1)}" text-anchor="end" font-size="7" fill="#a2abb6">${t}</text>`).join('');
+ const pts=Array.from({length:72},(_,i)=>{
+  const t=i/71;
+  let v=0.42+0.22*Math.sin(t*23)+0.12*Math.sin(t*57+1.1);
+  if(t<0.18)v+=0.55+0.75*Math.sin(t/0.18*Math.PI)*Math.abs(Math.sin(t*60));
+  if(t>0.88)v+=(t-0.88)/0.12*1.7*(0.72+0.28*Math.abs(Math.sin(t*110)));
+  v=Math.max(0.15,Math.min(2.55,v));
+  return [xOf(t*621),yOf(v)];
+ });
+ const line=pts.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+ const last=pts[pts.length-1];
+ const svg=`<svg class="hb-sd-mini-svg" viewBox="0 0 280 118" role="img" aria-label="Sleep stress curve, 23:20 to 09:41">${grid}<path d="M${left} ${yOf(3).toFixed(1)}H${last[0].toFixed(1)}" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="3 3"/><line x1="${last[0].toFixed(1)}" y1="${top}" x2="${last[0].toFixed(1)}" y2="${bottom}" stroke="#b8c2cc" stroke-width="1" stroke-dasharray="2 3"/><polyline points="${line}" fill="none" stroke="#2e9b8e" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.4" fill="#fff" stroke="#e0b93f" stroke-width="1.6"/><circle cx="${last[0].toFixed(1)}" cy="${bottom}" r="2.2" fill="#fff" stroke="#a2abb6" stroke-width="1.4"/><text x="${xOf(0).toFixed(1)}" y="110" font-size="7" fill="#8c97a3">23:20</text><text x="${xOf(220).toFixed(1)}" y="110" text-anchor="middle" font-size="7" fill="#8c97a3">03:00</text><text x="${xOf(400).toFixed(1)}" y="110" text-anchor="middle" font-size="7" fill="#8c97a3">06:00</text><text x="${last[0].toFixed(1)}" y="110" text-anchor="end" font-size="7" font-weight="700" fill="#33414f">09:41</text></svg>`;
+ return `<section class="hb-sd-mini"><div class="hb-sd-mini-head"><b>SLEEP STRESS</b>${hbHelp('sleep-stress')}</div><div class="hb-sd-mini-score"><b>0%</b><i class="flat">•</i></div><div class="hb-sd-mini-sub">0%</div>${svg}<div class="hb-sd-st-row"><span><b>HIGH</b><em class="hi">0%</em></span><b>0:00</b></div><div class="hb-sd-st-bar"><i style="width:0%"></i></div><div class="hb-sd-st-row"><span><b>MEDIUM</b><em class="md">17%</em></span><b>1:25</b></div><div class="hb-sd-st-bar"><i class="md" style="width:17%"></i></div></section>`;
+}
+function hbSleepWeeklyTrends(){
+ const days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],dd=['19','20','21','22','23','24','25'];
+ const cx=i=>20+i*(240/6);
+ const perf=[98,81,85,89,94,98,100];
+ const bTop=20,bBot=94;
+ const bGrid=[0,.33,.66,1].map(r=>`<path d="M10 ${(bTop+r*(bBot-bTop)).toFixed(1)}H270" stroke="#eef1f4" stroke-width="1"/>`).join('');
+ const bars=perf.map((v,i)=>{
+  const x=cx(i)-7,y=bBot-v/100*(bBot-bTop),h=bBot-y,today=i===6;
+  return `${today?`<rect x="${cx(i)-14}" y="10" width="28" height="126" rx="6" fill="#f2f5f7"/>`:''}<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="14" height="${h.toFixed(1)}" rx="2.5" fill="${today?'#5c8fb3':'#7ea5c2'}"/><text x="${cx(i)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${today?'#3b82b8':'#4e86ad'}">${v}%</text>`;
+ }).join('');
+ const bXl=days.map((d,i)=>`<text x="${cx(i)}" y="118" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${d}</text><text x="${cx(i)}" y="131" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#a2abb6'}">${dd[i]}</text>`).join('');
+ const barSvg=`<svg class="hb-sd-wt-svg" viewBox="0 0 280 140" role="img" aria-label="Weekly Sleep Performance bar chart: 98%, 81%, 85%, 89%, 94%, 98%, 100%">${bGrid}${bars}${bXl}</svg>`;
+ const sVals=[486,463,526,493,484,505,489],nVals=[459,418,480,458,459,460,459];
+ const fmt=v=>`${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`;
+ const lTop=22,lBot=100;
+ const yOf=v=>lBot-(v-400)/140*(lBot-lTop);
+ const lBand=`<rect x="${cx(6)-14}" y="6" width="28" height="140" rx="6" fill="#f2f5f7"/>`;
+ const lGrid=[0,.5,1].map(r=>`<path d="M10 ${(lTop+r*(lBot-lTop)).toFixed(1)}H270" stroke="#eef1f4" stroke-width="1"/>`).join('');
+ const sPts=sVals.map((v,i)=>`${cx(i)},${yOf(v).toFixed(1)}`).join(' ');
+ const nPts=nVals.map((v,i)=>`${cx(i)},${yOf(v).toFixed(1)}`).join(' ');
+ const sDots=sVals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yOf(v).toFixed(1)}" r="2.8" fill="#fff" stroke="#6fa6c8" stroke-width="1.6"/><text x="${cx(i)}" y="${(yOf(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="#4e86ad">${fmt(v)}</text>`).join('');
+ const nDots=nVals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yOf(v).toFixed(1)}" r="2.8" fill="#fff" stroke="#2e9b8e" stroke-width="1.6"/><text x="${cx(i)}" y="${(yOf(v)+11).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="#2e9b8e">${fmt(v)}</text>`).join('');
+ const lXl=days.map((d,i)=>`<text x="${cx(i)}" y="122" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${d}</text><text x="${cx(i)}" y="134" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#a2abb6'}">${dd[i]}</text>`).join('');
+ const lineSvg=`<svg class="hb-sd-wt-svg" viewBox="0 0 280 146" role="img" aria-label="Weekly Sleep Duration vs. sleep needed line chart">${lBand}${lGrid}<polyline points="${nPts}" fill="none" stroke="#2e9b8e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${sPts}" fill="none" stroke="#6fa6c8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${nDots}${sDots}${lXl}</svg>`;
+ return `<div class="hb-sd-wt"><div class="hb-sd-wt-title">Weekly Trends</div><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>SLEEP PERFORMANCE</b><span class="hb-sd-wt-head-r">${hbHelp('sleep-performance')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div>${barSvg}</section><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>HOURS VS. NEEDED (HOURS)</b><span class="hb-sd-wt-head-r">${hbHelp('hours-needed-trend')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i class="sleep"></i>HOURS OF SLEEP</span><span><i class="need"></i>SLEEP NEEDED</span></div>${lineSvg}</section></div>`;
+}
+function hbActivityWeeklyTrends(){
+ const days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],dd=['19','20','21','22','23','24','25'];
+ const cx=i=>20+i*(240/6);
+ const perf=[82,76,91,79,88,96,92];
+ const bTop=20,bBot=94;
+ const bGrid=[0,.33,.66,1].map(r=>`<path d="M10 ${(bTop+r*(bBot-bTop)).toFixed(1)}H270" stroke="#eef1f4" stroke-width="1"/>`).join('');
+ const bars=perf.map((v,i)=>{
+  const x=cx(i)-7,y=bBot-v/100*(bBot-bTop),h=bBot-y,today=i===6;
+  return `${today?`<rect x="${cx(i)-14}" y="10" width="28" height="126" rx="6" fill="#f2f5f7"/>`:''}<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="14" height="${h.toFixed(1)}" rx="2.5" fill="${today?'#5c8fb3':'#7ea5c2'}"/><text x="${cx(i)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${today?'#3b82b8':'#4e86ad'}">${v}%</text>`;
+ }).join('');
+ const bXl=days.map((d,i)=>`<text x="${cx(i)}" y="118" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${d}</text><text x="${cx(i)}" y="131" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#a2abb6'}">${dd[i]}</text>`).join('');
+ const barSvg=`<svg class="hb-sd-wt-svg" viewBox="0 0 280 140" role="img" aria-label="Weekly Activity Performance bar chart: 82%, 76%, 91%, 79%, 88%, 96%, 92%">${bGrid}${bars}${bXl}</svg>`;
+ const aVals=[82,68,90,76,88,101,96],gVals=[60,60,60,60,60,60,60];
+ const lTop=22,lBot=100;
+ const yOf=v=>lBot-(v-50)/60*(lBot-lTop);
+ const lBand=`<rect x="${cx(6)-14}" y="6" width="28" height="140" rx="6" fill="#f2f5f7"/>`;
+ const lGrid=[0,.5,1].map(r=>`<path d="M10 ${(lTop+r*(lBot-lTop)).toFixed(1)}H270" stroke="#eef1f4" stroke-width="1"/>`).join('');
+ const aPts=aVals.map((v,i)=>`${cx(i)},${yOf(v).toFixed(1)}`).join(' ');
+ const gPts=gVals.map((v,i)=>`${cx(i)},${yOf(v).toFixed(1)}`).join(' ');
+ const aDots=aVals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yOf(v).toFixed(1)}" r="2.8" fill="#fff" stroke="#6fa6c8" stroke-width="1.6"/><text x="${cx(i)}" y="${(yOf(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="#4e86ad">${v}</text>`).join('');
+ const gDots=gVals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yOf(v).toFixed(1)}" r="2.8" fill="#fff" stroke="#2e9b8e" stroke-width="1.6"/><text x="${cx(i)}" y="${(yOf(v)+11).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="#2e9b8e">${v}</text>`).join('');
+ const lXl=days.map((d,i)=>`<text x="${cx(i)}" y="122" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${d}</text><text x="${cx(i)}" y="134" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#a2abb6'}">${dd[i]}</text>`).join('');
+ const lineSvg=`<svg class="hb-sd-wt-svg" viewBox="0 0 280 146" role="img" aria-label="Weekly active minutes vs. goal line chart">${lBand}${lGrid}<polyline points="${gPts}" fill="none" stroke="#2e9b8e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${aPts}" fill="none" stroke="#6fa6c8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${gDots}${aDots}${lXl}</svg>`;
+ const trendCard=(hid,title,la,lb,vals,goal,color,fmt)=>{
+  const all=vals.concat([goal]),mn=Math.min.apply(null,all),mx=Math.max.apply(null,all),pad=(mx-mn)*.3||1,lo=mn-pad,hi=mx+pad;
+  const yOf=v=>lBot-(v-lo)/(hi-lo)*(lBot-lTop);
+  const vPts=vals.map((v,i)=>`${cx(i)},${yOf(v).toFixed(1)}`).join(' ');
+  const gPts=vals.map((v,i)=>`${cx(i)},${yOf(goal).toFixed(1)}`).join(' ');
+  const gDots=vals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yOf(goal).toFixed(1)}" r="2.8" fill="#fff" stroke="#2e9b8e" stroke-width="1.6"/><text x="${cx(i)}" y="${(yOf(goal)+(v>=goal?11:-6)).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="#2e9b8e">${fmt(goal)}</text>`).join('');
+  const vDots=vals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yOf(v).toFixed(1)}" r="2.8" fill="#fff" stroke="${color}" stroke-width="1.6"/><text x="${cx(i)}" y="${(yOf(v)+(v>=goal?-7:11)).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="${color}">${fmt(v)}</text>`).join('');
+  const svg=`<svg class="hb-sd-wt-svg" viewBox="0 0 280 146" role="img" aria-label="${title} weekly trend line chart">${lBand}${lGrid}<polyline points="${gPts}" fill="none" stroke="#2e9b8e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${vPts}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${gDots}${vDots}${lXl}</svg>`;
+  return `<section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>${title}</b><span class="hb-sd-wt-head-r">${hbHelp(hid)}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i style="border-color:${color}"></i>${la}</span><span><i class="need"></i>${lb}</span></div>${svg}</section>`;
+ };
+ const stepsCard=trendCard('steps-goal','STEPS VS. GOAL (STEPS)','STEPS','STEP GOAL',[6240,5480,7920,6860,8340,10320,9240],10000,'#3b82b8',v=>v.toLocaleString('en-US'));
+ const kcalCard=trendCard('calories-goal','CALORIES VS. GOAL (KCAL)','CALORIES','CALORIE GOAL',[980,860,1110,940,1090,1230,1180],1200,'#e9771f',v=>String(v));
+ const distCard=trendCard('distance-goal','OUTDOOR DISTANCE VS. GOAL (KM)','OUTDOOR DISTANCE','DISTANCE GOAL',[1.3,1.1,1.5,1.2,1.4,1.8,1.6],2.0,'#8b6fc4',v=>v.toFixed(1));
+ const jVals=[82,80,84,81,86,87,88],jCol='#c06c84',jLo=Math.min(...jVals)-4,jHi=Math.max(...jVals)+4,jY=v=>lBot-(v-jLo)/(jHi-jLo)*(lBot-lTop);
+ const jPts=jVals.map((v,i)=>`${cx(i)},${jY(v).toFixed(1)}`).join(' ');
+ const jDots=jVals.map((v,i)=>`<circle cx="${cx(i)}" cy="${jY(v).toFixed(1)}" r="2.8" fill="#fff" stroke="${jCol}" stroke-width="1.6"/><text x="${cx(i)}" y="${(jY(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="${jCol}">${v}</text>`).join('');
+ const jointCard=`<section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>JOINT HEALTH (SCORE)</b><span class="hb-sd-wt-head-r">${hbHelp('joint-health')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i style="border-color:${jCol}"></i>JOINT HEALTH</span></div><svg class="hb-sd-wt-svg" viewBox="0 0 280 146" role="img" aria-label="Joint Health weekly trend line chart">${lBand}${lGrid}<polyline points="${jPts}" fill="none" stroke="${jCol}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${jDots}${lXl}</svg></section>`;
+ const spo2Card=trendCard('resting-spo2-goal','RESTING SpO2 VS. GOAL (%)','RESTING SpO2','SpO2 GOAL',[97,96,97,96,97,98,97],95,'#c95353',v=>v+'%');
+ return `<div class="hb-sd-wt"><div class="hb-sd-wt-title">Weekly Trends</div><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>ACTIVITY PERFORMANCE</b><span class="hb-sd-wt-head-r">${hbHelp('activity-performance')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div>${barSvg}</section>${stepsCard}<section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>ACTIVE MINUTES VS. GOAL (MIN)</b><span class="hb-sd-wt-head-r">${hbHelp('active-minutes-goal')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i class="sleep"></i>ACTIVE MINUTES</span><span><i class="need"></i>MINUTES GOAL</span></div>${lineSvg}</section>${kcalCard}${distCard}${jointCard}${spo2Card}</div>`;
+}
+function hbRecoveryTrend(p,cap){
+ const m=hbRecoveryModel(p,cap);
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],dd=['20','21','22','23','24','25','26'];
+ const off=[-5,-2,-4,-1,-3,-2,0],rec=off.map(o=>Math.max(40,Math.min(100,m.score+o)));
+ const GREEN='#4c9a6b',ORANGE='#e9771f';
+ const COLORS={'HRV':'#8b6fc4','Resting HR':'#c95353','Sleep':'#e9771f','Breathing Stability':'#3b82b8','Load & SpO2':'#2e9b8e','Resting SpO2':'#3b82b8','Activity Load':'#e9771f','SpO2 Recovery':'#8b6fc4'};
+ const colorOf=name=>COLORS[name]||'#4e96ba';
+ const axes=(cx,top,bottom)=>`<rect x="${(cx(6)-15).toFixed(1)}" y="${top}" width="30" height="${bottom-top}" rx="5" fill="#f2f5f7"/>`+wd.map((s,i)=>`<text x="${cx(i).toFixed(1)}" y="${bottom+14}" text-anchor="middle" font-size="8" fill="${i===6?'#33414f':'#9aa4b0'}">${s}</text><text x="${cx(i).toFixed(1)}" y="${bottom+24}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${dd[i]}</text>`).join('');
+ const cx=i=>18+i*(232/6);
+ const barTop=18,barBottom=94,py=v=>barBottom-(v-50)/50*(barBottom-barTop);
+ const bars=rec.map((v,i)=>{
+  const col=v<70?ORANGE:GREEN,x=cx(i)-9,y=py(v),h=barBottom-y;
+  return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="18" height="${h.toFixed(1)}" rx="4" fill="${col}"/><text x="${cx(i).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${v}</text>`;
+ }).join('');
+ const barChart=`<section class="hb-sd-chart"><div class="hb-sd-chart-head"><span class="hb-sd-ic">${icon('health')}</span><b>Readiness</b><span class="hb-sd-chart-r"><span class="hb-sd-chart-arrow">${icon('arrow')}</span></span></div><svg class="hb-sd-chart-svg" viewBox="0 0 268 124" role="img" aria-label="Weekly Readiness bar chart">${axes(cx,10,barBottom)}${bars}</svg></section>`;
+ const lineChart=(x,i)=>{
+  const ser=off.map((o,k)=>Math.max(40,Math.min(100,x.score+o+(i%2&&k%2?2:0))));
+  const min=Math.min(...ser)-4,max=Math.max(...ser)+4;
+  const y0=20,y1=76,ly=v=>y1-(v-min)/(max-min||1)*(y1-y0);
+  const pts=ser.map((v,k)=>`${cx(k).toFixed(1)},${ly(v).toFixed(1)}`).join(' ');
+  const grid=[0.25,0.5,0.75].map(r=>`<path d="M12 ${(y0+r*(y1-y0)).toFixed(1)}H256" stroke="#eef1f4" stroke-width="1"/>`).join('');
+  const col=colorOf(x.name);
+  const dots=ser.map((v,k)=>`<circle cx="${cx(k).toFixed(1)}" cy="${ly(v).toFixed(1)}" r="2.8" fill="#fff" stroke="${col}" stroke-width="1.5"/><text x="${cx(k).toFixed(1)}" y="${(ly(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="600" fill="${col}">${v}</text>`).join('');
+  return `<section class="hb-sd-chart"><div class="hb-sd-chart-head"><span class="hb-sd-ic" style="color:${col};background:${col}1a">${icon(x.ic)}</span><b>${esc(x.name)}</b><span class="hb-sd-chart-r">${hbHelp(x.id)}<span class="hb-sd-chart-arrow">${icon('arrow')}</span></span></div><svg class="hb-sd-chart-svg" viewBox="0 0 268 104" role="img" aria-label="${esc(x.name)} weekly line chart">${axes(cx,10,y1+4)}${grid}<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg></section>`;
+ };
+ return barChart;
+}
+function hbReadinessGroups(p,cap){
+ const m=hbRecoveryModel(p,cap),d=m.d,hr=p.abnormal?125:62,hrv=p.id==='milo'?76:72,resp=p.id==='milo'?22:18;
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],dd=['20','21','22','23','24','25','26'];
+ const cx=i=>18+i*(232/6);
+ const xAxis=(top,bottom)=>`<rect x="${(cx(6)-15).toFixed(1)}" y="${top}" width="30" height="${bottom-top}" rx="5" fill="#f2f5f7"/>`+wd.map((s,i)=>`<text x="${cx(i).toFixed(1)}" y="${bottom+14}" text-anchor="middle" font-size="8" fill="${i===6?'#33414f':'#9aa4b0'}">${s}</text><text x="${cx(i).toFixed(1)}" y="${bottom+24}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${dd[i]}</text>`).join('');
+ const lineSvg=(vals,col,fmt)=>{
+  const mn=Math.min(...vals),mx=Math.max(...vals),pad=Math.max((mx-mn)*.35,1),lo=mn-pad,hi=mx+pad;
+  const y0=20,y1=74,ly=v=>y1-(v-lo)/(hi-lo||1)*(y1-y0);
+  const pts=vals.map((v,k)=>`${cx(k).toFixed(1)},${ly(v).toFixed(1)}`).join(' ');
+  const grid=[.25,.5,.75].map(r=>`<path d="M12 ${(y0+r*(y1-y0)).toFixed(1)}H256" stroke="#eef1f4" stroke-width="1"/>`).join('');
+  const dots=vals.map((v,k)=>`<circle cx="${cx(k).toFixed(1)}" cy="${ly(v).toFixed(1)}" r="2.6" fill="#fff" stroke="${col}" stroke-width="1.5"/><text x="${cx(k).toFixed(1)}" y="${(ly(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${k===6?'700':'600'}" fill="${col}">${fmt(v)}</text>`).join('');
+  return `<svg class="hb-rd-svg" viewBox="0 0 268 104" role="img">${xAxis(10,y1+4)}${grid}<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+ };
+ const barSvg=(vals,col,fmt)=>{
+  const mx=Math.max(...vals)*1.18||1,y0=18,y1=76,by=v=>y1-v/mx*(y1-y0);
+  const bars=vals.map((v,k)=>{const y=by(v);return `<rect x="${(cx(k)-8).toFixed(1)}" y="${y.toFixed(1)}" width="16" height="${(y1-y).toFixed(1)}" rx="3.5" fill="${k===6?col:col+'aa'}"/><text x="${cx(k).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${k===6?'700':'600'}" fill="${col}">${fmt(v)}</text>`;}).join('');
+  return `<svg class="hb-rd-svg" viewBox="0 0 268 104" role="img">${xAxis(10,y1+4)}${bars}</svg>`;
+ };
+ const nightSvg=(col)=>{
+  const left=28,right=256,top=14,bottom=88,span=228;
+  const xOf=t=>left+t*span,yOf=v=>bottom-(v-50)/60*(bottom-top);
+  const grid=[55,65,75,85,95].map(v=>`<path d="M${left} ${yOf(v).toFixed(1)}H${right}" stroke="#eef1f4" stroke-width="1"/><text x="${left-5}" y="${(yOf(v)+2.5).toFixed(1)}" text-anchor="end" font-size="7" fill="#a2abb6">${v}</text>`).join('');
+  const base=hr>90?hr-8:Math.max(55,d.hrMin-6);
+  const pts=Array.from({length:64},(_,i)=>{const t=i/63;let v=base+13*Math.exp(-t*7)+6*Math.exp(-(1-t)*9)+2.2*Math.sin(t*27)+1.1*Math.sin(t*61+.8);if(t>.06&&t<.16)v+=3*Math.sin((t-.06)/.1*Math.PI);return [xOf(t),yOf(Math.max(50,Math.min(105,v)))];});
+  const line=pts.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+  const xl=[['22:18',0],['01:00',.28],['04:00',.58],['07:00',1]].map(([s,t])=>`<text x="${xOf(t).toFixed(1)}" y="100" text-anchor="${t===0?'start':t===1?'end':'middle'}" font-size="7.5" fill="#8c97a3">${s}</text>`).join('');
+  return `<svg class="hb-rd-svg" viewBox="0 0 268 106" role="img">${grid}<polyline points="${line}" fill="none" stroke="${col}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>${xl}</svg>`;
+ };
+ const metric=(ic,name,val,unit,col,svg,hid)=>`<div class="hb-rd-metric"><div class="hb-rd-metric-head"><span class="hb-rd-metric-ic" style="color:${col};background:${col}1a">${icon(ic)}</span><b>${esc(name)}</b><span class="hb-rd-lv lv3">L3</span><span class="hb-rd-metric-val">${esc(val)}<em>${esc(unit)}</em></span>${hid?hbHelp(hid):''}</div>${svg}</div>`;
+ const art={
+  heart:`<svg class="hb-rd-hero-art" viewBox="0 0 120 116" role="img" aria-label="Heart illustration"><defs><radialGradient id="rdHrt" cx="36%" cy="28%" r="76%"><stop offset="0%" stop-color="#ffe0d9"/><stop offset="26%" stop-color="#ff9d94"/><stop offset="62%" stop-color="#e86363"/><stop offset="100%" stop-color="#b8373f"/></radialGradient><radialGradient id="rdHrtHi" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".8"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="104" rx="30" ry="5" fill="#c95353" opacity=".18"/><path d="M60 98 C60 98 16 70 16 41 C16 25 28 14 42 14 C51 14 57 19 60 26 C63 19 69 14 78 14 C92 14 104 25 104 41 C104 70 60 98 60 98 Z" fill="url(#rdHrt)" stroke="#f7c4bc" stroke-width="1.2"/><ellipse cx="42" cy="34" rx="14" ry="9" transform="rotate(-28 42 34)" fill="url(#rdHrtHi)"/><path d="M34 32 C38 23 48 20 56 24" stroke="#fff" stroke-opacity=".72" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`,
+  breath:`<svg class="hb-rd-hero-art" viewBox="0 0 120 116" role="img" aria-label="Breathing illustration"><defs><radialGradient id="rdLng" cx="34%" cy="26%" r="78%"><stop offset="0%" stop-color="#e6f4ff"/><stop offset="30%" stop-color="#9ed0f2"/><stop offset="68%" stop-color="#4c9ad4"/><stop offset="100%" stop-color="#2b6ea8"/></radialGradient><radialGradient id="rdLngHi" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".8"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="104" rx="30" ry="5" fill="#3b82b8" opacity=".16"/><path d="M60 12 V48" stroke="#63aee0" stroke-width="9" stroke-linecap="round"/><path d="M60 40 C52 40 44 44 40 52 M60 40 C68 40 76 44 80 52" stroke="#63aee0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 48 C40 44 26 56 24 78 C22 95 31 104 43 102 C53 100 56 87 56 72 Z" fill="url(#rdLng)" stroke="#c6e6fb" stroke-width="1.1"/><path d="M64 48 C80 44 94 56 96 78 C98 95 89 104 77 102 C67 100 64 87 64 72 Z" fill="url(#rdLng)" stroke="#c6e6fb" stroke-width="1.1"/><ellipse cx="37" cy="66" rx="7" ry="13" transform="rotate(-18 37 66)" fill="url(#rdLngHi)"/><ellipse cx="83" cy="66" rx="7" ry="13" transform="rotate(18 83 66)" fill="url(#rdLngHi)"/></svg>`,
+  sleep:`<svg class="hb-rd-hero-art" viewBox="0 0 120 116" role="img" aria-label="Sleep illustration"><defs><radialGradient id="rdMoon" cx="32%" cy="30%" r="74%"><stop offset="0%" stop-color="#fff0d6"/><stop offset="32%" stop-color="#ffd286"/><stop offset="70%" stop-color="#f5a34a"/><stop offset="100%" stop-color="#d9762b"/></radialGradient><mask id="rdMoonMask"><rect width="120" height="116" fill="#fff"/><circle cx="80" cy="40" r="32" fill="#000"/></mask></defs><ellipse cx="60" cy="104" rx="28" ry="5" fill="#e9771f" opacity=".15"/><circle cx="60" cy="58" r="41" fill="url(#rdMoon)" mask="url(#rdMoonMask)"/><circle cx="94" cy="36" r="3.4" fill="#f6b45e"/><circle cx="104" cy="56" r="2.2" fill="#f6b45e" opacity=".8"/><circle cx="88" cy="22" r="2" fill="#f6b45e" opacity=".7"/><path d="M40 34 C42 28 48 24 54 24" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+  paw:`<svg class="hb-rd-hero-art" viewBox="0 0 120 116" role="img" aria-label="Activity illustration"><defs><radialGradient id="rdPaw" cx="34%" cy="28%" r="76%"><stop offset="0%" stop-color="#d6f5ec"/><stop offset="30%" stop-color="#7bd6c2"/><stop offset="70%" stop-color="#36aa94"/><stop offset="100%" stop-color="#1f7c6a"/></radialGradient><radialGradient id="rdPawHi" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".8"/><stop offset="100%" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="60" cy="104" rx="30" ry="5" fill="#2e9b8e" opacity=".16"/><path d="M60 60 C77 60 88 74 86 89 C84 102 72 106 60 104 C48 106 36 102 34 89 C32 74 43 60 60 60 Z" fill="url(#rdPaw)" stroke="#b6ece0" stroke-width="1.1"/><ellipse cx="34" cy="58" rx="9" ry="12" transform="rotate(-22 34 58)" fill="url(#rdPaw)" stroke="#b6ece0" stroke-width="1"/><ellipse cx="51" cy="42" rx="9" ry="13" transform="rotate(-8 51 42)" fill="url(#rdPaw)" stroke="#b6ece0" stroke-width="1"/><ellipse cx="69" cy="42" rx="9" ry="13" transform="rotate(8 69 42)" fill="url(#rdPaw)" stroke="#b6ece0" stroke-width="1"/><ellipse cx="86" cy="58" rx="9" ry="12" transform="rotate(22 86 58)" fill="url(#rdPaw)" stroke="#b6ece0" stroke-width="1"/><ellipse cx="49" cy="76" rx="10" ry="6" transform="rotate(-28 49 76)" fill="url(#rdPawHi)"/></svg>`
+ };
+ const hero=(dim,artKey,val,unit,phrase,summary)=>`<section class="hb-rd-hero" style="--dc:${dim.col};--hbg:${dim.heroBg}"><div class="hb-rd-hero-top"><div class="hb-rd-hero-art-wrap">${art[artKey]}</div><div class="hb-rd-hero-metric">${esc(val)}<em>${esc(unit)}</em></div><div class="hb-rd-hero-phrase">${esc(phrase)}</div></div><div class="hb-rd-hero-ai"><span class="hb-rd-hero-ai-ic" style="color:${dim.col};background:${dim.heroBg}">${icon(dim.ic)}</span><div class="hb-rd-hero-ai-name"><b>${esc(dim.name)}</b><span class="hb-rd-lv lv2">L2</span></div><p>${esc(summary)}</p><span class="hb-rd-hero-ai-chev">${icon('arrow')}</span></div></section>`;
+ const dims=[
+  {name:'Heart Health',ic:'heart',col:'#c95353',heroBg:'#fdeae7',metrics:[
+   metric('heart','Heart Rate',String(hr),'bpm','#c95353',lineSvg([hr+3,hr+1,hr-1,hr+2,hr,hr-2,hr],'#c95353',v=>String(v)),'resting-hr'),
+   metric('chart','HRV',String(hrv),'ms','#8b6fc4',lineSvg([hrv-6,hrv-3,hrv-8,hrv+2,hrv,hrv+4,hrv],'#8b6fc4',v=>String(v)),'hrv'),
+   metric('moon','Night Heart Rate Trend',String(Math.max(55,d.hrMin-6)),'bpm min','#c95353',nightSvg('#c95353'),'')
+  ]},
+  {name:'Breathing',ic:'health',col:'#3b82b8',heroBg:'#e8f3fb',metrics:[
+   metric('health','Breathing Rate',String(resp),'br/min','#3b82b8',lineSvg([resp,resp+1,resp,resp+2,resp+1,resp,resp],'#3b82b8',v=>String(v)),''),
+   metric('chart','Breathing Stability','92','%','#2e9b8e',lineSvg([88,90,87,92,91,90,92],'#2e9b8e',v=>v+'%'),'breathing-stability'),
+   metric('heart','SpO₂',String(d.spo2),'%','#c95353',lineSvg([97,96,97,96,97,98,d.spo2],'#c95353',v=>v+'%'),'resting-spo2')
+  ]},
+  {name:'Sleep Quality',ic:'moon',col:'#e9771f',heroBg:'#fdf0e4',metrics:[
+   metric('moon','Sleep Duration','8:42','h','#3b82b8',lineSvg([486,463,526,493,484,505,522],'#3b82b8',v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0')),'sleep-duration'),
+   metric('chart','Continuity','93','%','#e9771f',lineSvg([88,90,92,89,91,93,93],'#e9771f',v=>v+'%'),'sleep-consistency'),
+   metric('paw','Night Restlessness','3','%','#8b6fc4',lineSvg([8,6,7,5,6,4,3],'#8b6fc4',v=>v+'%'),'sleep-stress')
+  ]},
+  {name:'Recent Activity',ic:'paw',col:'#2e9b8e',heroBg:'#e6f5f1',metrics:[
+   metric('paw','Recent Activity',d.steps.toLocaleString('en-US'),'steps','#2e9b8e',barSvg([6240,5480,7920,6860,8340,10320,d.steps],'#2e9b8e',v=>v>=1000?(v/1000).toFixed(1)+'k':String(v)),'steps-goal'),
+   metric('zap','Activity Load','82','/100','#e9771f',lineSvg([58,54,72,64,78,92,82],'#e9771f',v=>String(v)),'activity-load')
+  ]}
+ ];
+ const heroData={
+  'Heart Health':['heart',String(hr),'bpm',p.abnormal?'A pulse under strain.':'Composure found a rhythm.',p.abnormal?`Resting heart rate rose to ${hr} bpm while HRV held near ${hrv} ms — a restless duet worth watching. Daytime heart rate stayed elevated, suggesting the heart is working harder than its usual calm baseline.`:`Resting heart rate at ${hr} bpm and HRV at ${hrv} ms form a rather charming duet — efficient, unbothered. Daytime heart rate stayed low despite movement, suggesting a heart at ease.`],
+  'Breathing':['breath',String(resp),'br/min','A calm, even tide.',`Breathing rate settled at ${resp} breaths per minute with 92% stability and SpO₂ at ${d.spo2}%. Smooth, consistent airflow through the night points to easy, unlabored breathing and steady oxygen intake.`],
+  'Sleep Quality':['sleep','8:42','h','Rest found its rhythm.',`Total sleep of 8 hours 42 minutes with 93% continuity and just 3% night restlessness. A steady, restorative night that stayed close to the personal baseline, leaving the body well recovered.`],
+  'Recent Activity':['paw',d.steps.toLocaleString('en-US'),'steps','Steady steps, gentle load.',`${d.steps.toLocaleString('en-US')} steps today with an activity load of 82 out of 100. Movement stayed balanced — enough to support circulation and joint health without pushing into overexertion.`]
+ };
+ const groups=dims.map(dim=>{const h=heroData[dim.name];return `<section class="hb-rd-dim" style="--dc:${dim.col}">${hero(dim,h[0],h[1],h[2],h[3],h[4])}<div class="hb-rd-metrics">${dim.metrics.join('')}</div></section>`;}).join('');
+ return `<div class="hb-rd-groups">${groups}</div>`;
+}
+function hbMoodTrend(p,cap){
+ const m=hbMoodModel(p,cap);
+ const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],dd=['20','21','22','23','24','25','26'];
+ const off=[-5,-2,-4,-1,-3,-2,0],cx=i=>18+i*(232/6);
+ const axes=(top,bottom)=>`<rect x="${(cx(6)-15).toFixed(1)}" y="${top}" width="30" height="${bottom-top}" rx="5" fill="#f2f5f7"/>`+wd.map((s,i)=>`<text x="${cx(i).toFixed(1)}" y="${bottom+14}" text-anchor="middle" font-size="8" fill="${i===6?'#33414f':'#9aa4b0'}">${s}</text><text x="${cx(i).toFixed(1)}" y="${bottom+24}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${dd[i]}</text>`).join('');
+ const card=x=>{
+  if(!x.avail)return '';
+  const ser=off.map((o,k)=>Math.max(30,Math.min(100,x.score+o+(k%2&&x.score%2?3:0))));
+  const mn=Math.min(...ser)-4,mx=Math.max(...ser)+4,y0=20,y1=76,ly=v=>y1-(v-mn)/(mx-mn||1)*(y1-y0);
+  const pts=ser.map((v,k)=>`${cx(k).toFixed(1)},${ly(v).toFixed(1)}`).join(' ');
+  const grid=[.25,.5,.75].map(r=>`<path d="M12 ${(y0+r*(y1-y0)).toFixed(1)}H256" stroke="#eef1f4" stroke-width="1"/>`).join('');
+  const dots=ser.map((v,k)=>`<circle cx="${cx(k).toFixed(1)}" cy="${ly(v).toFixed(1)}" r="2.6" fill="#fff" stroke="${x.col}" stroke-width="1.5"/><text x="${cx(k).toFixed(1)}" y="${(ly(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${k===6?'700':'600'}" fill="${x.col}">${v}</text>`).join('');
+  return `<section class="hb-sd-chart card"><div class="hb-sd-chart-head"><span class="hb-sd-ic" style="color:${x.col};background:${x.col}1a">${icon(x.ic)}</span><b>${esc(x.name)}</b><span class="hb-sd-chart-r">${hbHelp(x.id)}<span class="hb-sd-chart-arrow">${icon('arrow')}</span></span></div><svg class="hb-sd-chart-svg" viewBox="0 0 268 104" role="img" aria-label="${esc(x.name)} weekly line chart">${axes(10,y1+4)}${grid}<polyline points="${pts}" fill="none" stroke="${x.col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg></section>`;
+ };
+ const moodVals=off.map((o,k)=>Math.max(40,Math.min(100,m.score+o+(k%2&&m.score%2?2:0))));
+ const PURPLE='#8b6fc4',ORANGE='#e9771f',barTop=18,barBottom=94,py=v=>barBottom-(v-50)/50*(barBottom-barTop);
+ const moodBars=moodVals.map((v,i)=>{const col=v<70?ORANGE:PURPLE,x=cx(i)-9,y=py(v),h=barBottom-y;return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="18" height="${h.toFixed(1)}" rx="4" fill="${col}"/><text x="${cx(i).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${v}</text>`;}).join('');
+ const moodChart=`<section class="hb-sd-chart card"><div class="hb-sd-chart-head"><span class="hb-sd-ic" style="color:${PURPLE};background:${PURPLE}1a">${icon('health')}</span><b>Mood</b><span class="hb-sd-chart-r">${hbHelp('mood-score')}<span class="hb-sd-chart-arrow">${icon('arrow')}</span></span></div><svg class="hb-sd-chart-svg" viewBox="0 0 268 124" role="img" aria-label="Weekly Mood bar chart">${axes(10,barBottom)}${moodBars}</svg></section>`;
+ return `<div class="hb-sd-wt"><div class="hb-sd-wt-title">Weekly Trends</div>${moodChart}${m.parts.map(card).join('')}</div>`;
+}
+function hbStatusDetail(){
+ if(needPet())return needPet();
+ const p=pet(),cap=hbCap(p),{c,d,sleep,act,rec,mood,mm}=hbStatusVals(p,cap);
+ if(!c.house&&!c.harness)return hbHeader('Today · Status Analysis')+`<div class="hb-page">${empty('No compatible device linked','Link a Smart Harness or Smart House to view status analysis.','devices','Add device')}</div>`;
+ let key=param('type');
+ if(!['sleep','recovery','activity','mood'].includes(key))key='recovery';
+ if(key==='sleep'&&!c.house)key='activity';
+ if(key==='activity'&&!c.harness)key='recovery';
+ const m=hbRecoveryModel(p,c),hr=p.abnormal?125:62,hrv=p.id==='milo'?76:72,resp=p.id==='milo'?22:18;
+ const scoreRow=x=>`<div class="hb-sd-score-row${x.score<70?' low':''}"><div class="hb-sd-score-top"><span class="hb-sd-ic">${icon(x.ic)}</span><b class="hb-sd-sname">${esc(x.name)}</b><span class="hb-sd-bar"><i style="width:${x.score}%"></i></span><span class="hb-sd-sc"><b>${x.score}</b><em>/100</em></span></div><div class="hb-sd-score-side"><small><i class="${x.tone}">${esc(x.delta)}</i></small></div></div>`;
+ const moodRow=x=>x.avail?`<div class="hb-sd-score-row${x.score<70?' low':''}"><div class="hb-sd-score-top"><span class="hb-sd-ic" style="color:${x.col};background:${x.col}1a">${icon(x.ic)}</span><b class="hb-sd-sname">${esc(x.name)}</b><span class="hb-sd-bar"><i style="width:${x.score}%;background:${x.col}"></i></span><span class="hb-sd-sc"><b>${x.score}</b><em>/100</em></span></div><div class="hb-sd-score-side"><small><i class="${x.tone}">${esc(x.delta)}</i></small></div></div>`:`<div class="hb-sd-score-row low"><div class="hb-sd-score-top"><span class="hb-sd-ic" style="color:#b8c2cc;background:#f2f4f6">${icon(x.ic)}</span><b class="hb-sd-sname">${esc(x.name)}</b><span class="hb-sd-bar"><i style="width:0%"></i></span><span class="hb-sd-sc"><b>--</b><em>/100</em></span></div><div class="hb-sd-score-side"><small>Not assessed</small></div></div>`;
+ const actScoreRow=(hid,ic,name,score,actual,target,delta,tone,col)=>`<div class="hb-sd-score-row${score<70?' low':''}"><div class="hb-sd-score-top"><span class="hb-sd-ic" style="color:${col};background:${col}1a">${icon(ic)}</span><b class="hb-sd-sname">${esc(name)}</b><span class="hb-sd-bar"><i style="width:${score}%;background:${col}"></i></span><span class="hb-sd-sc"><b>${score}</b><em>/100</em></span></div><div class="hb-sd-score-side act"><small class="cmp"><i class="${tone}">${esc(delta)}</i></small></div></div>`;
+ const defs={
+  sleep:{label:'Sleep',val:sleep,rows:[]},
+  recovery:{label:'Readiness',val:rec,scoreRows:m.parts.map(scoreRow),badge:m.meta.badge},
+  mood:{label:'Mood',val:mood,scoreRows:mm.parts.map(moodRow),badge:mm.badge,sub:'Combined result from Stress Index, Mood Volatility, High Stress Ratio, and Vitality.'},
+  activity:{label:'Activity',sub:'Combined result based on goal attainment for steps, active time, calories, outdoor distance, and Resting SpO2, with Joint Health as an additional indicator.',val:act,scoreRows:[
+   actScoreRow('steps-goal','paw','Steps Goal',92,d.steps.toLocaleString('en-US'),'/ goal 10,000 steps','↑ +8%','up','#3b82b8'),
+   actScoreRow('active-time-goal','clock','Active Time Goal',100,String(d.active),'/ goal 60 min','↑ +12%','up','#2e9b8e'),
+   actScoreRow('calories-goal','zap','Calories Goal',98,d.kcal.toLocaleString('en-US'),'/ goal 1,200 kcal','↑ +15%','up','#e9771f'),
+   actScoreRow('distance-goal','pin','Distance Goal',80,'1.6','/ goal 2.0 km','→ Flat','flat','#8b6fc4'),
+   actScoreRow('joint-health','paw','Joint Health',88,'88','/100','↑ +3','up','#c06c84'),
+   actScoreRow('resting-spo2-goal','heart','Resting SpO2 Goal',100,d.spo2+'%','/ goal ≥95%','→ Flat','flat','#c95353')
+  ]}
+ };
+ const def=defs[key];
+ view.sdAiKey=key;
+ const grade=key==='activity'?(def.val>=85?'On Target':'Needs Work'):(def.val>=86?'Excellent':def.val>=80?'Good':'Needs Attention');
+ const gradeCls=def.val>=80?'ok':'warn';
+ return hbHeader('Today · '+def.label)+`<div class="hb-page hb-sd">
+  <section class="hb-sd-hero">
+   <div class="hb-sd-ring ${key}" style="--p:${def.val}"><span><b>${def.val}</b><em>/100</em></span></div>
+   <div class="hb-sd-name">${esc(def.label)}<span class="hb-pill ${gradeCls}">${grade}</span>${def.badge?`<span class="hb-sd-tier">${esc(def.badge)}</span>`:''}</div>
+   ${def.sub?`<p class="hb-sd-sub">${esc(def.sub)}</p>`:''}
+  </section>
+  ${key==='sleep'?hbSleepMetrics():''}
+  ${key==='sleep'?hbSleepHoursCard():''}
+  ${key==='sleep'?hbSleepNeedCard():''}
+  ${key==='sleep'?hbSleepConsistencyCard():''}
+  ${key==='sleep'?hbSleepEfficiencyCard():''}
+  ${key==='sleep'?hbSleepStressCard():''}
+  ${(key==='activity'||key==='mood')?`<section class="hb-sd-rows scores">${def.scoreRows.join('')}</section>`:''}
+  ${key==='recovery'?hbRecoveryTrend(p,c):''}
+  ${key==='recovery'?hbReadinessGroups(p,c):''}
+  ${key==='mood'?hbMoodTrend(p,c):''}
+  ${key==='sleep'?hbSleepWeeklyTrends():''}
+  ${key==='activity'?hbActivityWeeklyTrends():''}
+  ${key==='recovery'?'':`<div class="hb-sd-foot">${icon('info')}<span>Compared with 30-day personal baseline · Sample data, not medical advice</span></div>`}
+  ${hbSection('',hbNav('Today’s Health Report',key==='activity'?'View the full report for today’s activity, SpO2, and geofence':'View the full report for today’s sleep, activity, and cardio','daily-sleep','file'),'hb-links')}
+ </div>`;
+}
+function hbStatusAiReply(q,key,tier){
+ const s=String(q||'');
+ const isLite=tier==='harness';
+ const rules={
+  sleep:[
+   [['how','score','calculat'],'Sleep is a weighted combination of total Sleep Duration, continuity, restlessness, and regularity; a change in any factor is reflected in the overall result.'],
+   [['deep sleep','deep'],'Deep Sleep is within the typical range and mainly relates to repair and physical recovery; track the 7-day trend rather than a single night.'],
+   [['waking','wake','interrupt'],'Night Wakings are mild; keep a consistent bedtime, reduce stimulating play and bright light before bed, and monitor for changes.']
+  ],
+  recovery:isLite?[
+   [['how','recovery score','calculat'],'With harness only, Readiness weights Resting SpO2 45%, Activity Load 35%, and SpO2 Recovery 20% as an activity recovery reference; no house is connected, so heart rate, HRV, and sleep are not assessed.'],
+   [['activity','exercise','workout'],'Today’s Activity Load is scaled against the 7-day personal activity baseline; excessive load lowers recovery, so schedule a 20 min walk in the morning and evening based on recovery.'],
+   [['spo2','oxygen','recover'],'Resting SpO2 and post-exercise SpO2 recovery speed are the only physiological recovery signals in harness-only mode; track the 7-day trend, as single readings are affected by fur and fit.']
+  ]:[
+   [['how','recovery score','calculat'],'Readiness is calculated by mapping HRV, Resting HR, Sleep, Breathing Stability, and Load & SpO2 Recovery to 0–100 against the 28-day personal baseline, then weighting them 30% / 20% / 20% / 15% / 15%.'],
+   [['activity','exercise','workout'],'Load & SpO2 is a deduction factor in Readiness: when today’s Activity Load exceeds the personal baseline, next-day recovery drops accordingly, so adjust exercise intensity.'],
+   [['hrv'],'HRV is +6 ms vs. the 30-day baseline, indicating good autonomic recovery; only persistent Low readings need to be reviewed alongside heart rate and sleep.']
+  ],
+  mood:[
+   [['how','score','calculat'],'Mood is a weighted combination of Stress Index 25%, Mood Volatility 30%, High Stress Ratio 20%, and Vitality 25%; weights are recalculated from the available indices when a device is missing.'],
+   [['stress','volatil'],'Stress Index uses resting heart rate and breathing; Mood Volatility combines Heart Rate, HRV, and overnight restlessness; High Stress Ratio is the share of the night in elevated stress.'],
+   [['vital','step','activ'],'Vitality is derived from today’s step count against the 10,000-step goal; keep a steady walk routine to support mood and energy.']
+  ],
+  activity:[
+   [['how','score','calculat'],'Activity is a composite of steps attainment, active time, and calorie estimate, reflecting today’s Activity Load.'],
+   [['activity','enough','exercise'],'Today: 9,240 steps and 96 min active; activity is On Target. Keep the 20 min morning and evening walks, and avoid long outings in the afternoon heat.'],
+   [['calorie','kcal'],'Calorie estimates are derived from weight and activity intensity; use them as trend reference only, not as precise energy expenditure.']
+  ]
+ };
+ for(const [ks,ans] of (rules[key]||rules.recovery))if(ks.some(k=>s.includes(k)))return ans;
+ return 'Got your question. This is an offline demo; AI gives general suggestions based on today’s sleep, activity, and cardio data and is not medical advice.';
+}
+function hbStatusAi(p,cap,key){
+ const {c,d,sleep,act,rec,tier,mood,mm}=hbStatusVals(p,cap);
+ const hrv=p.id==='milo'?76:72,hr=p.abnormal?125:62;
+ const cfg={
+  sleep:{
+   q:`${esc(p.name)}’s Sleep last night was ${sleep}. Want to understand Sleep Performance?`,
+   hello:`${esc(p.name)}’s Sleep last night was ${sleep} — total sleep 8 h 42 min, Deep Sleep ${d.deep}%, Night Wakings ${d.cut}. Sleep Regularity is stable. What would you like to explore?`,
+   chips:['How is Sleep calculated?','Is Deep Sleep normal?','What can I do about Night Wakings?']
+  },
+  recovery:tier==='harness'?{
+   q:`${esc(p.name)}’s Readiness today is ${rec} (activity recovery reference). Want to understand recovery status?`,
+   hello:`${esc(p.name)}’s Readiness today is ${rec} (reference value), weighted from Resting SpO2 ${d.spo2}% and Activity Load & SpO2 recovery speed; no house is connected, so heart rate, HRV, and sleep are not assessed. What would you like to explore?`,
+   chips:['How is Readiness calculated?','How much activity is suitable today?','What does SpO2 recovery mean?']
+  }:{
+   q:`${esc(p.name)}’s Readiness today is ${rec}. Want to understand recovery status?`,
+   hello:`${esc(p.name)}’s Readiness today is ${rec}, weighted from HRV ${hrv} ms, Resting HR ${hr} bpm, Sleep ${sleep}, Breathing Stability, and Load & SpO2 Recovery against the personal baseline. What would you like to explore?`,
+   chips:['How is Readiness calculated?','How much activity is suitable today?','What does the HRV change mean?']
+  },
+  mood:{
+   q:`${esc(p.name)}’s Mood today is ${mood}. Want to understand Mood?`,
+   hello:`${esc(p.name)}’s Mood today is ${mood}, combining Stress Index ${mm.parts[0].score}, Mood Volatility ${mm.parts[1].score}, High Stress Ratio ${mm.parts[2].score}, and Vitality ${mm.parts[3].score} from ${d.steps.toLocaleString('en-US')} steps. What would you like to explore?`,
+   chips:['How is Mood calculated?','What drives Mood Volatility?','How does activity affect Mood?']
+  },
+  activity:{
+   q:`${esc(p.name)}’s Activity today is ${act}. Want to understand Activity Load?`,
+   hello:`${esc(p.name)}’s Activity today is ${act} — ${d.steps.toLocaleString('en-US')} steps, ${d.active} min active, est. ${d.kcal.toLocaleString('en-US')} kcal; activity is On Target. What would you like to explore?`,
+   chips:['How is Activity calculated?','Is today’s activity enough?','Are calorie estimates accurate?']
+  }
+ }[key];
+ if(!cfg)return '';
+ return `<section class="hb-sd-ai" id="hbSdAi" data-key="${esc(key)}" data-tier="${esc(tier||'full')}">
+  <button type="button" class="hb-sd-ai-bar" data-action="sd-ai-toggle" aria-expanded="false">
+   <span class="hb-sd-ai-ava">${icon('ai')}</span>
+   <span class="hb-sd-ai-q">${cfg.q}</span>
+   <span class="hb-sd-ai-caret"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span>
+  </button>
+  <div class="hb-sd-ai-body" hidden>
+   <div class="hb-sd-ai-log"><div class="hb-sd-ai-msg ai">${cfg.hello}</div></div>
+   <div class="hb-sd-ai-chips">
+    ${cfg.chips.map(x=>`<button type="button" class="hb-sd-ai-chip" data-action="sd-ai-ask" data-q="${esc(x)}">${esc(x)}</button>`).join('')}
+   </div>
+   <form class="hb-sd-ai-form" data-action="sd-ai-send">
+    <input type="text" placeholder="Ask AI a follow-up…" aria-label="Ask AI a question">
+    <button type="submit">Send</button>
+   </form>
+  </div>
+ </section>`;
+}
+function hbHealthInsight(p,cap){
+ const {c,d,sleep,act,rec,mood}=hbStatusVals(p,cap);
+ const prev=HB_PREV[p.id]||HB_PREV.lucky;
+ const mins=s=>{const m=String(s||'').match(/(\d+)\s*h\s*(\d+)/);return m?+m[1]*60+(+m[2]):0;};
+ const aloneD=mins(d.alone)-mins(prev.alone),sleepD=mins(d.sleep)-mins(prev.sleep);
+ const diff=v=>`${v>=0?'+':'−'}${Math.abs(v)} min`;
+ const sleepTx=String(d.sleep);
+ const sum=`${esc(p.name)} is doing well overall today: Readiness ${rec}, Sleep ${sleep}, Activity ${act}, and Mood ${mood} are all in the Good range. Time in house was 11.0 h (48% of the day), total sleep ${esc(sleepTx)}, ${d.steps.toLocaleString('en-US')} steps, and ${d.active} min active. Alone time is ${diff(aloneD)} vs. 2 days ago, sleep is ${diff(sleepD)} vs. 2 days ago, and there are no health alerts.`;
+ const tip=(cls,tx)=>`<div class="hb-insight-tip ${cls}"><i></i><span>${esc(tx)}</span></div>`;
+ return `<section class="hb-insight">
+  <p class="hb-insight-sum">${sum}</p>
+  <div class="hb-insight-tips">
+   ${tip('g',`Keep up the current activity level — schedule a 20 min outdoor walk in the morning and evening to maintain Activity at ${act}.`)}
+   ${tip('o',`Alone time is ${diff(aloneD)} vs. 2 days ago; add interactive toys or split up companionship to avoid long periods alone.`)}
+   ${tip('b',`Sleep is ${diff(sleepD)} vs. 2 days ago; keep a fixed lights-out time and reduce exciting play before bed.`)}
+  </div>
  </section>`;
 }
 function hbSenseStats(p){
  const d=HB_TODAY[p.id]||HB_TODAY.lucky,prev=HB_PREV[p.id]||HB_PREV.lucky;
- const hhmm=s=>String(s||'').replace('小时','h').replace('分','');
- const mins=s=>{const m=String(s||'').match(/(\d+)小时(\d+)分/);return m?+m[1]*60+(+m[2]):0;};
+ const hhmm=s=>{const m=mins(s);return m?Math.floor(m/60)+'h'+String(m%60).padStart(2,'0'):String(s||'');};
+ const mins=s=>{const m=String(s||'').match(/(\d+)\s*h\s*(\d+)/);return m?+m[1]*60+(+m[2]):0;};
  const pct=v=>Math.min(100,Math.round(v/24*100));
- const delta=(now,before)=>{const v=mins(now)-mins(before);return `<span class="hb-sense-delta ${v>=0?'up':'down'}"><i>${v>=0?'↑':'↓'}</i> 较前天 ${v>=0?'+':'−'}${Math.abs(v)} 分</span>`;};
+ const delta=(now,before)=>{const v=mins(now)-mins(before);return `<span class="hb-sense-delta ${v>=0?'up':'down'}"><i>${v>=0?'↑':'↓'}</i> ${v>=0?'+':'−'}${Math.abs(v)} min vs. 2 days ago</span>`;};
  return `<section class="hb-sense">
   <div class="hb-sense-live">
-   <div class="hb-sense-live-card s-in"><span class="hb-sense-ic">${icon('home')}</span><b>11.0<em>h</em></b><small>在窝时长</small><span class="hb-sense-viz s-track"><i style="width:${pct(11)}%"></i></span><span class="hb-sense-cap">全天占比 ${pct(11)}%</span></div>
-   <div class="hb-sense-live-card s-away"><span class="hb-sense-ic">${icon('paw')}</span><b>${esc(hhmm(d.alone))}</b><small>离窝 / 独处时长</small>${delta(d.alone,prev.alone)}</div>
-   <div class="hb-sense-live-card s-sleep"><span class="hb-sense-ic">${icon('moon')}</span><b>${esc(hhmm(d.sleep))}</b><small>睡眠时长统计</small>${delta(d.sleep,prev.sleep)}</div>
+   <div class="hb-sense-live-card s-in"><span class="hb-sense-ic">${icon('home')}</span><b>11.0<em>h</em></b><small>Time in House</small><span class="hb-sense-viz s-track"><i style="width:${pct(11)}%"></i></span><span class="hb-sense-cap">Share of day ${pct(11)}%</span></div>
+   <div class="hb-sense-live-card s-away"><span class="hb-sense-ic">${icon('paw')}</span><b>${esc(hhmm(d.alone))}</b><small>Away / Alone Time</small>${delta(d.alone,prev.alone)}</div>
+   <div class="hb-sense-live-card s-sleep"><span class="hb-sense-ic">${icon('moon')}</span><b>${esc(hhmm(d.sleep))}</b><small>Sleep Duration</small>${delta(d.sleep,prev.sleep)}</div>
   </div>
  </section>`;
 }
 const HB_FENCE_DAY={
- lucky:{opens:3,dur:'6h20',rate:96,summary:'昨日围栏整体平稳，越界 2 次均及时召回，在栏率高于近 7 日均值。'},
- milo:{opens:2,dur:'4h50',rate:93,summary:'昨日开启 2 次、无越界预警，在栏率略低于近 7 日均值，建议缩短单次离栏时间。'},
- coco:{opens:1,dur:'3h10',rate:97,summary:'昨日仅开启 1 次，在栏率稳定，无越界预警。'},
- bobo:{opens:0,dur:'--',rate:0,summary:'未绑定定位设备，暂无围栏使用记录。'},
- hamm:{opens:0,dur:'--',rate:0,summary:'未绑定定位设备，暂无围栏使用记录。'}
+ lucky:{opens:3,dur:'6h20',rate:96,summary:'Geofence use was stable yesterday; both boundary crossings were recalled promptly, and the stay-in rate is above the 7-day average.'},
+ milo:{opens:2,dur:'4h50',rate:93,summary:'Opened 2 times yesterday with no boundary alerts; the stay-in rate is slightly below the 7-day average — consider shortening each time outside the fence.'},
+ coco:{opens:1,dur:'3h10',rate:97,summary:'Opened only once yesterday; the stay-in rate is stable with no boundary alerts.'},
+ bobo:{opens:0,dur:'--',rate:0,summary:'No GPS device linked; no geofence usage records yet.'},
+ hamm:{opens:0,dur:'--',rate:0,summary:'No GPS device linked; no geofence usage records yet.'}
 };
 const HB_TRAIN_CN={
- ts1:{summary:'首次语音提示响应 8/12，召回全部完成；边界靠近集中在前 10 分钟，之后明显减少。',tip:'接下来 3 次保持 20 分钟时长，每次召回后立即奖励。'},
- ts2:{summary:'多数召回需要第二次提示，且后半段靠近边界更频繁，按时结束。',tip:'把时长缩短到 15 分钟，每次成功返回后加一步奖励。'},
- ts3:{summary:'主人离开训练区后提前暂停，对震动有反应但对首次语音提示不稳定。',tip:'主人全程在场，先从 12 分钟的短时段恢复训练。'}
+ ts1:{summary:'First voice prompt response 8/12, all recalls completed; boundary approaches concentrated in the first 10 min, then dropped significantly.',tip:'Keep 20 min sessions for the next 3 sessions and reward immediately after each recall.'},
+ ts2:{summary:'Most recalls required a second prompt, and boundary approaches were more frequent in the second half; ended on time.',tip:'Shorten sessions to 15 min and add one extra reward step after each successful return.'},
+ ts3:{summary:'Paused early after the owner left the training area; responds to vibration but is inconsistent with the first voice prompt.',tip:'Keep the owner present throughout and resume with short 12 min sessions.'}
 };
 function hbFenceCard(p){
  const list=gfFor(p.id),alerts=GF_ALERTS.filter(a=>list.some(g=>g.name===a.fence));
  const d=HB_FENCE_DAY[p.id]||HB_FENCE_DAY.lucky;
  const cell=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
  return `<section class="hb-card hb-sum-card">
-  <div class="hb-card-head">${icon('geofence')} <b>电子围栏使用情况</b><small>昨日</small></div>
-  <div class="hb-sum-stats four">${cell(d.opens+' 次','昨日开启次数')}${cell(esc(d.dur),'昨日时长')}${cell(d.rate+'%','在栏率')}${cell(alerts.length+' 次','被预警次数')}</div>
-  <div class="hb-sum-note"><span>${icon('ai')}</span><div><b>总结</b><p>${esc(d.summary)}</p></div></div>
+  <div class="hb-card-head">${icon('geofence')} <b>Geofence Usage</b><small>Yesterday</small></div>
+  <div class="hb-sum-stats four">${cell(d.opens+' times','Opens yesterday')}${cell(esc(d.dur),'Duration yesterday')}${cell(d.rate+'%','Stay-in rate')}${cell(alerts.length+' times','Alerts triggered')}</div>
+  <div class="hb-sum-note"><span>${icon('ai')}</span><div><b>Summary</b><p>${esc(d.summary)}</p></div></div>
  </section>`;
 }
 function hbTrainCard(p){
  const ss=TRAINING_SESSIONS.filter(s=>s.pet===p.name),s=ss[0]||null,cn=s?(HB_TRAIN_CN[s.id]||null):null;
  const cell=(v,l)=>`<div><b>${v}</b><small>${l}</small></div>`;
  return `<section class="hb-card hb-sum-card">
-  <div class="hb-card-head">${icon('paw')} <b>训练事项总结</b><small>最近一次</small></div>
-  <div class="hb-sum-stats two">${cell(s?esc(s.duration):'--','训练时长')}${cell(s?s.score:'--','训练评分')}</div>
-  <div class="hb-sum-note"><span>${icon('ai')}</span><div><b>总结</b><p>${cn?esc(cn.summary):'完成一次训练后自动生成总结。'}</p></div></div>
-  <div class="hb-sum-note"><span>${icon('check')}</span><div><b>下一步建议</b><p>${cn?esc(cn.tip):'先完成一次训练，系统会给出下一步建议。'}</p></div></div>
+  <div class="hb-card-head">${icon('paw')} <b>Training Summary</b><small>Latest session</small></div>
+  <div class="hb-sum-stats two">${cell(s?esc(s.duration):'--','Training Duration')}${cell(s?s.score:'--','Training Result')}</div>
+  <div class="hb-sum-note"><span>${icon('ai')}</span><div><b>Summary</b><p>${cn?esc(cn.summary):'A summary is generated automatically after a training session.'}</p></div></div>
+  <div class="hb-sum-note"><span>${icon('check')}</span><div><b>Next Steps</b><p>${cn?esc(cn.tip):'Complete a training session first, and the system will suggest next steps.'}</p></div></div>
  </section>`;
 }
-/* ===== 仅狗屋 · 睡眠优先版式（2026-12-18） ===== */
+/* ===== Smart House only · Sleep-first layout (2026-12-18) ===== */
 function hbSleepDog(){
  return `<svg class="hb-hs-dog" viewBox="0 0 120 86" aria-hidden="true">
   <g fill="#fff6ea" stroke="#e3a55f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -926,107 +1432,104 @@ function hbSleepDog(){
   <g fill="#e3a55f" font-family="Georgia,serif" font-weight="700"><text x="93" y="30" font-size="10">z</text><text x="104" y="18" font-size="12">Z</text><text x="113" y="6" font-size="14">Z</text></g>
  </svg>`;
 }
-const HB_HOUSE_NOTE='Coco 昨晚睡眠整体稳定，睡眠评分较近 7 天平均值提升了 4 分，心率与呼吸均处于个人正常范围。';
+const HB_HOUSE_NOTE='Coco slept well overall last night; Sleep is up 4 points vs. the 7-day average, and heart rate and breathing are within the personal normal range.';
 function hbHouseHome(p){
  const ico=(k)=>icon(k==='bed'?'bed':k==='moon'?'moon':'health');
- const trio=[['bed','睡眠时长','8小时42分钟'],['moon','夜间醒来','3 次'],['health','夜间躁动','低']]
+ const trio=[['bed','Sleep Duration','8 h 42 min'],['moon','Night Wakings','3 times'],['health','Night Restlessness','Low']]
   .map(x=>`<div><span class="hb-hs-ic">${ico(x[0])}</span><small>${x[1]}</small><b>${x[2]}</b></div>`).join('');
- const vit=[['heart','心率','62 次/分'],['breath','呼吸频率','18 次/分'],['chart','HRV','72 ms']]
+ const vit=[['heart','Heart Rate','62 bpm'],['breath','Breathing Rate','18 bpm'],['chart','HRV','72 ms']]
   .map(x=>`<div class="hb-hs-v"><span class="hb-hs-vic">${icon(x[0])}</span><small>${x[1]}</small><b>${x[2]}</b></div>`).join('');
- const links=[['今日健康报告','查看睡眠评分、睡眠表现与生命体征','daily-sleep','file'],
-  ['本周健康报告','查看七天睡眠趋势与关键指标','weekly-report','calcheck']];
+ const links=[['Today’s Health Report','View Sleep, Sleep Performance, and vitals','daily-sleep','file'],
+  ['This Week’s Health Report','View 7-day sleep trends and key metrics','weekly-report','calcheck']];
  return `<div class="hb-home">${hbPetCard(p)}
-  <section class="hb-hs-hero"><div class="hb-hs-hero-txt"><div class="hb-hs-hero-title">昨晚睡眠评分 <span class="hb-i">ⓘ</span></div><div class="hb-hs-hero-score">88<small>/100</small></div><span class="hb-pill ok">优秀</span></div>${hbSleepDog()}</section>
+  <section class="hb-hs-hero"><div class="hb-hs-hero-txt"><div class="hb-hs-hero-title">Last Night’s Sleep <span class="hb-i">ⓘ</span></div><div class="hb-hs-hero-score">88<small>/100</small></div><span class="hb-pill ok">Excellent</span></div>${hbSleepDog()}</section>
   <div class="hb-hs-trio">${trio}</div>
-  <section class="hb-card hb-hs-vitals"><div class="hb-card-head"><b>生命体征</b><small>（静息/睡眠期均值）</small>${icon('arrow')}</div><div class="hb-hs-vgrid">${vit}</div></section>
-  <button class="hb-card hb-hs-ai" data-go="daily-sleep"><b>${icon('ai')} AI 健康洞察</b><p>${esc(HB_HOUSE_NOTE.replace('Coco',p.name))}</p>${icon('arrow')}</button>
+  <section class="hb-card hb-hs-vitals"><div class="hb-card-head"><b>Vitals</b><small>(resting / sleep-period average)</small>${icon('arrow')}</div><div class="hb-hs-vgrid">${vit}</div></section>
+  <button class="hb-card hb-hs-ai" data-go="daily-sleep"><b>${icon('ai')} AI Health Insights</b><p>${esc(HB_HOUSE_NOTE.replace('Coco',p.name))}</p>${icon('arrow')}</button>
   ${hbSection('',links.map(x=>hbNav(x[0],x[1],x[2],x[3])).join(''),'hb-links')}
  </div>`;
 }
 function hbHouseDaily(p){
  const ring=hbScoreRing(88);
- const perf=[['bed','睡眠时长','8小时42分钟','高于个人平均 +24 分钟',88],
-  ['check','睡眠连续性','良好','夜间醒来 3 次 / 近 7 天平均 5 次',78],
-  ['health','夜间躁动','低','体温偏离 7 天 ↓ 26%',32],
-  ['clock','睡眠规律性','良好','入睡 23:17 · 离床 7:12',82]]
+ const perf=[['bed','Sleep Duration','8 h 42 min','+24 min above personal average',88],
+  ['check','Sleep Continuity','Good','3 wakings / 7-day average 5',78],
+  ['health','Night Restlessness','Low','Temperature deviation 7-day ↓ 26%',32],
+  ['clock','Sleep Regularity','Good','Bedtime 23:17 · Out of bed 7:12',82]]
   .map(x=>`<div class="hb-hd-row"><span class="hb-mini-ic ${x[0]==='bed'?'moon':x[0]}">${icon(x[0])}</span><span class="hb-hd-name">${x[1]}</span><span class="hb-hd-bar"><i style="width:${x[4]}%"></i></span><span class="hb-hd-val"><b>${x[2]}</b><small>${x[3]}</small></span></div>`).join('');
- const vit=[['heart','心率','62 次/分','参考范围 54–66'],['breath','呼吸频率','18 次/分','参考范围 16–20'],['chart','HRV','72 ms','近 7 天 +6']]
+ const vit=[['heart','Heart Rate','62 bpm','Reference range 54–66'],['breath','Breathing Rate','18 bpm','Reference range 16–20'],['chart','HRV','72 ms','Last 7 days +6']]
   .map(x=>`<div class="hb-hs-v"><span class="hb-hs-vic">${icon(x[0])}</span><small>${x[1]}</small><b>${x[2]}</b><em>${x[3]}</em></div>`).join('');
- const good=['睡眠时长充足且连续性提升','夜间躁动较少，休息更安稳','心率与呼吸稳定在个人区间'].map(t=>`<li>${icon('check')}${t}</li>`).join('');
- const tips=['继续保持舒适的休息环境','如近期有活动量变化，建议持续观察睡眠状态'].map(t=>`<li>${icon('info')}${t}</li>`).join('');
- return hbHeader('今日健康报告')+`<div class="hb-page">${hbDateNav()}
-  <div class="hb-card hb-hd-hero"><div class="hb-hd-hero-txt"><div class="hb-ai-chip">${icon('ai')} AI 睡眠报告</div><h2>一夜安稳的好睡眠</h2><p class="hb-muted">较近 7 天，睡眠质量提升 4 分，夜间更连贯、躁动更少。</p></div>${hbSleepDog()}</div>
-  <div class="hb-card hb-hd-score">${ring}<div class="hb-hd-score-txt"><div>睡眠评分 <span class="hb-i">ⓘ</span></div><span class="hb-pill ok">优秀</span><b>较近 7 天 ↑ +4</b></div></div>
-  <section class="hb-card"><div class="hb-card-head"><b>睡眠表现</b></div>${perf}</section>
-  <section class="hb-card"><div class="hb-card-head"><b>生命体征</b><span class="hb-i">ⓘ</span></div><div class="hb-hs-vgrid">${vit}</div></section>
-  <div class="hb-card hb-ai-card hb-hd-ai"><div><b>${icon('ai')} AI 分析与建议</b><div class="hb-hd-sub">表现良好</div><ul class="hb-hd-list">${good}</ul><div class="hb-hd-sub">今日建议</div><ul class="hb-hd-list">${tips}</ul></div></div>
+ const good=['Sleep Duration sufficient with improved continuity','Less Night Restlessness for more restful sleep','Heart rate and breathing stable within personal range'].map(t=>`<li>${icon('check')}${t}</li>`).join('');
+ const tips=['Keep the resting environment comfortable','If activity changes recently, keep monitoring sleep'].map(t=>`<li>${icon('info')}${t}</li>`).join('');
+ return hbHeader('Today’s Health Report')+`<div class="hb-page">${hbDateNav()}
+  <div class="hb-card hb-hd-hero"><div class="hb-hd-hero-txt"><div class="hb-ai-chip">${icon('ai')} AI Sleep Report</div><h2>A Restful Night’s Sleep</h2><p class="hb-muted">vs. last 7 days: sleep quality is up 4 points, with more continuity and less restlessness overnight.</p></div>${hbSleepDog()}</div>
+  <div class="hb-card hb-hd-score">${ring}<div class="hb-hd-score-txt"><div>Sleep <span class="hb-i">ⓘ</span></div><span class="hb-pill ok">Excellent</span><b>vs. last 7 days ↑ +4</b></div></div>
+  <section class="hb-card"><div class="hb-card-head"><b>Sleep Performance</b></div>${perf}</section>
+  <section class="hb-card"><div class="hb-card-head"><b>Vitals</b><span class="hb-i">ⓘ</span></div><div class="hb-hs-vgrid">${vit}</div></section>
+  <div class="hb-card hb-ai-card hb-hd-ai"><div><b>${icon('ai')} AI Analysis & Advice</b><div class="hb-hd-sub">Performance: Good</div><ul class="hb-hd-list">${good}</ul><div class="hb-hd-sub">Today’s Advice</div><ul class="hb-hd-list">${tips}</ul></div></div>
  </div>`;
 }
 function hbHealthHome(){
  if(needPet())return needPet();
  const p=pet(),c=hbCap(p),combo=c.combo,meta=c.meta;
  if(c.house&&!c.harness)return hbHouseHome(p);
- const links=[['今日健康报告',c.house&&c.harness?'查看今日睡眠、活动与心肺数据':c.house?'查看今日睡眠与心肺数据':'查看今日活动与血氧数据','daily-sleep','file'],
-  ['本周健康报告',c.house&&c.harness?'查看七天平均值、关键指标与本周洞察':c.house?'查看七天睡眠与心肺趋势':'查看七天活动与血氧趋势','weekly-report','calcheck']];
+ const links=[['Today’s Health Report',c.house&&c.harness?'View today’s sleep, activity, and cardio data':c.house?'View today’s sleep and cardio data':'View today’s activity and SpO2 data','daily-sleep','file'],
+  ['This Week’s Health Report',c.house&&c.harness?'View 7-day averages, key metrics, and weekly insights':c.house?'View 7-day sleep and cardio trends':'View 7-day activity and SpO2 trends','weekly-report','calcheck']];
  const parts=[hbPetCard(p)];
  if(combo==='none')parts.push(empty('No compatible device linked',meta.form+'. Link a Smart Harness or Smart House to start collecting health data.','devices','Add device'));
  else{
   parts.push(hbStatusSummary(p,c));
-  if(c.house)parts.push(hbSenseStats(p));
-  if(c.harness)parts.push(hbHarnessCard(p,combo));
+  parts.push(hbHealthInsight(p,c));
  }
- if(c.fence)parts.push(hbFenceCard(p));
- if(c.train)parts.push(hbTrainCard(p));
  if(combo!=='none')parts.push(hbSection('',links.map(x=>hbNav(x[0],x[1],x[2],x[3])).join(''),'hb-links'));
  return `<div class="hb-home">${parts.join('')}</div>`;
 }
-function hbHeader(title,share=true){return `<div class="hb-page-head"><span class="hb-back" data-action="back">${icon('back')}</span><b>${esc(title)}</b>${share?`<span class="hb-share" data-go="vets" role="button" aria-label="分享给兽医">${icon('send')}</span>`:'<span class="hb-share" aria-hidden="true"></span>'}</div>`;}
+function hbHeader(title,share=true){return `<div class="hb-page-head"><span class="hb-back" data-action="back">${icon('back')}</span><b>${esc(title)}</b>${share?`<span class="hb-share" data-go="vets" role="button" aria-label="Share with vet">${icon('send')}</span>`:'<span class="hb-share" aria-hidden="true"></span>'}</div>`;}
 function hbScoreCard(cap){
  const p=pet(),score=88,c=cap||hbCap(p);
  const d=HB_TODAY[p.id]||HB_TODAY.lucky;
  const actIdx=c.steps?Math.min(99,Math.round(d.steps/10000*100)):0;
  const idx=(name,val,unit,tag,tagCls,desc,pct,cls)=>`<div class="hb-idx"><div class="hb-idx-top"><b>${name}</b><span class="hb-pill ${tagCls}">${tag}</span><em>${val}<small>${unit}</small></em></div><i class="hb-idx-bar ${cls}"><em style="width:${Math.min(100,pct)}%"></em></i><small>${desc}</small></div>`;
  const list=[
-  c.house?idx('睡眠评分',score,'/100','优秀','ok',`较近 7 日平均 ↑ 4 · 总睡眠 ${d.sleep} · 深睡 ${d.deep}%`,score,'moon'):'',
-  c.harness?idx('运动指数',actIdx,'/100',actIdx>=85?'达标':'待提升',actIdx>=85?'ok':'warn',`步数达成 ${actIdx}% · 活动 ${d.active} 分钟 · 血氧 ${c.spo2?d.spo2+'%':'未评估'}`,actIdx,'paw'):''
+  c.house?idx('Sleep',score,'/100','Excellent','ok',`vs. 7-day average ↑ 4 · Total sleep ${d.sleep} · Deep sleep ${d.deep}%`,score,'moon'):'',
+  c.harness?idx('Activity',actIdx,'/100',actIdx>=85?'On Target':'Needs Work',actIdx>=85?'ok':'warn',`Steps ${actIdx}% · Active ${d.active} min · SpO2 ${c.spo2?d.spo2+'%':'Not assessed'}`,actIdx,'paw'):''
  ].filter(Boolean).join('');
- const title=c.house?(p.abnormal?'今日心率偏高':'今日状态平稳'):'今日活动平稳';
- const summary=c.house?(p.abnormal?'睡眠与活动基本稳定，但心率偏高，建议减少剧烈活动并持续观察。':(c.harness?'睡眠充足，活动达标，血氧与围栏平稳，训练表现正常，整体状态良好。':'睡眠充足，心率与呼吸平稳，居家状态稳定，整体状态良好。')):'活动达标，血氧平稳，围栏与训练表现正常，整体状态良好。';
- const ring=c.house?`<div class="hb-score-ring-col">${hbScoreRing(score)}<b class="hb-score-ring-label">Recovery</b></div>`:'';
- return `<div class="hb-card hb-report-hero"><div class="hb-ai-chip">${icon('ai')} AI 健康总结</div><h2>${title}</h2><p class="hb-muted">${summary}</p><div class="hb-score-row">${ring}<div class="hb-idx-list">${list}</div></div></div>`;
+ const title=c.house?(p.abnormal?'Elevated Heart Rate Today':'Stable Status Today'):'Steady Activity Today';
+ const summary=c.house?(p.abnormal?'Sleep and activity are mostly stable, but heart rate is elevated; reduce strenuous activity and keep monitoring.':(c.harness?'Sleep is sufficient, activity is On Target, SpO2 and geofence are stable, training performance is normal, and overall status is Good.':'Sleep is sufficient, heart rate and breathing are stable, home status is steady, and overall status is Good.')):'Activity is On Target, SpO2 is stable, geofence and training performance are normal, and overall status is Good.';
+ const ring=c.house?`<div class="hb-score-ring-col">${hbScoreRing(score)}<b class="hb-score-ring-label">Readiness</b></div>`:'';
+ return `<div class="hb-card hb-report-hero"><div class="hb-ai-chip">${icon('ai')} AI Health Summary</div><h2>${title}</h2><p class="hb-muted">${summary}</p><div class="hb-score-row">${ring}<div class="hb-idx-list">${list}</div></div></div>`;
 }
 function hbDeepRow(name,val,status='ok',dir='',delta=''){
- const text=status==='bad'?'异常':status==='na'?'未评估':'正常';
+ const text=status==='bad'?'Abnormal':status==='na'?'Not assessed':'Normal';
  const trend=dir?`<span class="hb-deep-trend ${dir}"><i>${dir==='up'?'↑':dir==='down'?'↓':'→'}</i>${esc(delta)}</span>`:'';
  return `<div class="hb-deep-row${status==='bad'?' bad':''}"><b>${esc(name)}</b><em class="hb-status-pill ${status}">${text}</em>${trend}<strong>${esc(val)}</strong></div>`;
 }
 function hbDeepHarness(p,cap){
  const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky;
- const pct=Math.min(100,Math.round(d.steps/10000*100)),na=(ok,v)=>ok?esc(v):'未评估';
+ const pct=Math.min(100,Math.round(d.steps/10000*100)),na=(ok,v)=>ok?esc(v):'Not assessed';
  const sleepHr=p.abnormal?125:62,sleepResp=p?.id==='milo'?22:18,sleepHrv=p?.id==='milo'?76:72;
  const aStat=c.steps?'ok':'na',hrStat=!c.heart?'na':(p.abnormal?'bad':'ok'),hrvStat=c.heart?'ok':'na',sStat=!c.spo2?'na':(d.spo2<92?'bad':'ok');
- const demoBad=p.id==='lucky'?['估算热量','夜间最低心率']:[];
+ const demoBad=p.id==='lucky'?['Est. Calories','Lowest Night HR']:[];
  const st=(base,name)=>demoBad.includes(name)?'bad':base;
  const act=[
-  hbDeepRow('当日步数',na(c.steps,d.steps.toLocaleString('en-US')+' 步 · 达成 '+pct+'%'),st(aStat,'当日步数'),'up','8%'),
-  hbDeepRow('活动时长',na(c.steps,d.active+' 分钟 · 中高强度 31 分钟'),st(aStat,'活动时长'),'up','12%'),
-  hbDeepRow('GPS 里程',na(c.steps,'1.6 km'),st(aStat,'GPS 里程'),'flat','持平'),
-  hbDeepRow('估算热量',na(c.steps,d.kcal.toLocaleString('en-US')+' kcal'),st(aStat,'估算热量'),'up','15%')
+  hbDeepRow('Steps Today',na(c.steps,d.steps.toLocaleString('en-US')+' steps · '+pct+'% of goal'),st(aStat,'Steps Today'),'up','8%'),
+  hbDeepRow('Active Time',na(c.steps,d.active+' min · 31 min moderate-to-vigorous'),st(aStat,'Active Time'),'up','12%'),
+  hbDeepRow('GPS Distance',na(c.steps,'1.6 km'),st(aStat,'GPS Distance'),'flat','Flat'),
+  hbDeepRow('Est. Calories',na(c.steps,d.kcal.toLocaleString('en-US')+' kcal'),st(aStat,'Est. Calories'),'up','15%')
  ].join('');
  const carHouse=[
-  hbDeepRow('静息心率',na(c.heart,sleepHr+' 次/分'),st(hrStat,'静息心率'),'down','2'),
-  hbDeepRow('夜间最低心率',na(c.heart,d.hrMin+' bpm'),st(hrStat,'夜间最低心率'),'down','8'),
-  hbDeepRow('呼吸频率',na(c.heart,sleepResp+' 次/分'),st(hrStat,'呼吸频率'),'flat','持平'),
+  hbDeepRow('Resting HR',na(c.heart,sleepHr+' bpm'),st(hrStat,'Resting HR'),'down','2'),
+  hbDeepRow('Lowest Night HR',na(c.heart,d.hrMin+' bpm'),st(hrStat,'Lowest Night HR'),'down','8'),
+  hbDeepRow('Breathing Rate',na(c.heart,sleepResp+' bpm'),st(hrStat,'Breathing Rate'),'flat','Flat'),
   hbDeepRow('HRV',na(c.heart,sleepHrv+' ms'),st(hrvStat,'HRV'),'up','6 ms')
  ].join('');
  const carSpo2=[
-  hbDeepRow('静息血氧',na(c.spo2,d.spo2+'%'),st(sStat,'静息血氧'),'flat','持平'),
-  hbDeepRow('血氧恢复时长',na(c.spo2,'6 分钟'),st(sStat,'血氧恢复时长'),'down','1 分')
+  hbDeepRow('Resting SpO2',na(c.spo2,d.spo2+'%'),st(sStat,'Resting SpO2'),'flat','Flat'),
+  hbDeepRow('SpO2 Recovery Time',na(c.spo2,'6 min'),st(sStat,'SpO2 Recovery Time'),'down','1 pt')
  ].join('');
  const cards=[];
- if(c.harness)cards.push(`<section class="hb-card hb-deep"><div class="hb-card-head">${icon('paw')} <b>活力卡</b><small>今日</small></div>${act}</section>`);
+ if(c.harness)cards.push(`<section class="hb-card hb-deep"><div class="hb-card-head">${icon('paw')} <b>Vitality Card</b><small>Today</small></div>${act}</section>`);
  const carRows=(c.heart?carHouse:'')+(c.spo2?carSpo2:'');
- if(carRows)cards.push(`<section class="hb-card hb-deep"><div class="hb-card-head">${icon('heart')} <b>${c.heart?'心肺卡':'血氧卡'}</b><small>${c.heart?'睡眠期平均':'今日'}</small></div>${carRows}</section>`);
+ if(carRows)cards.push(`<section class="hb-card hb-deep"><div class="hb-card-head">${icon('heart')} <b>${c.heart?'Cardio Card':'SpO2 Card'}</b><small>${c.heart?'Sleep-period avg':'Today'}</small></div>${carRows}</section>`);
  return cards.join('');
 }
 function hbDeepFenceTrain(p){
@@ -1034,21 +1537,21 @@ function hbDeepFenceTrain(p){
  const fd=HB_FENCE_DAY[p.id]||HB_FENCE_DAY.lucky;
  const ss=TRAINING_SESSIONS.filter(x=>x.pet===p.name),s=ss[0]||null,cn=s?(HB_TRAIN_CN[s.id]||null):null;
  const kpi=(v,l)=>`<span><b>${esc(v)}</b><small>${esc(l)}</small></span>`;
- const tags=[['一级语音','5 次'],['二级震动','2 次'],['电击','未使用'],['平均返回','38 秒']].map(t=>`<span class="hb-deep-tag"><b>${t[0]}</b>${t[1]}</span>`).join('');
+ const tags=[['L1 Voice','5 times'],['L2 Vibration','2 times'],['Shock','Not used'],['Avg Return','38 s']].map(t=>`<span class="hb-deep-tag"><b>${t[0]}</b>${t[1]}</span>`).join('');
  const stages=s?s.stages.map(([n,v,w])=>`<div class="hb-deep-stage"><span>${esc(n)}</span><i><em style="width:${w}%"></em></i><b>${v}</b></div>`).join(''):'';
  return `<section class="hb-card hb-deep">
-  <div class="hb-card-head">${icon('geofence')} <b>电子围栏记录</b><small>PRD 6.1 安全卡</small></div>
-  <div class="hb-dist-kpis">${kpi(fd.opens+' 次','昨日开启次数')}${kpi(fd.dur,'昨日时长')}${kpi(fd.rate+'%','在栏率')}</div>
-  <div class="hb-dist-kpis">${kpi(alerts.length+' 次','被预警次数')}${kpi('320 m','最远离家')}${kpi('3 小时','在外时长')}</div>
-  <p class="hb-deep-note">${esc(fd.summary)}越界事件按防抖规则确认，事件本身即告警（W10）；最远 320 米与在外 3 小时来自 GPS 轨迹，提醒执行分布为一级语音 5 次、二级震动 2 次、未使用电击。</p>
+  <div class="hb-card-head">${icon('geofence')} <b>Geofence Records</b><small>PRD 6.1 Safety Card</small></div>
+  <div class="hb-dist-kpis">${kpi(fd.opens+' times','Opens yesterday')}${kpi(fd.dur,'Duration yesterday')}${kpi(fd.rate+'%','Stay-in rate')}</div>
+  <div class="hb-dist-kpis">${kpi(alerts.length+' times','Alerts triggered')}${kpi('320 m','Farthest from home')}${kpi('3 h','Time outside')}</div>
+  <p class="hb-deep-note">${esc(fd.summary)} Boundary events are confirmed by the debounce rule; the event itself is the alert (W10). The 320 m maximum distance and 3 h outside come from the GPS track. Alert execution: L1 voice 5 times, L2 vibration 2 times, no shock used.</p>
   <div class="hb-deep-tags">${tags}</div>
  </section>
  <section class="hb-card hb-deep">
-  <div class="hb-card-head">${icon('paw')} <b>训练记录</b><small>PRD 5.5</small></div>
-  <div class="hb-dist-kpis">${kpi(s?s.duration:'--','训练时长')}${kpi(s?s.score:'--','训练评分')}${kpi('94%','区域停留率')}</div>
-  <p class="hb-deep-note">区域停留率按 PRD 6.2 户外口径计算（区域内时长 ÷ 户外总时长），与首页整体在栏率区分；平均返回 38 秒，低于 90 秒异常阈值。${s?`最近一次「${esc(s.plan)}」：${esc(s.date)}，边界事件 ${esc(s.metrics[1])} 次、召回 ${esc(s.metrics[2])} 次、响应率 ${esc(s.metrics[3])}。`:'暂无训练记录。'}</p>
+  <div class="hb-card-head">${icon('paw')} <b>Training Records</b><small>PRD 5.5</small></div>
+  <div class="hb-dist-kpis">${kpi(s?s.duration:'--','Training Duration')}${kpi(s?s.score:'--','Training Result')}${kpi('94%','Area Stay Rate')}</div>
+  <p class="hb-deep-note">The area stay rate uses the PRD 6.2 outdoor definition (time in area ÷ total outdoor time) and differs from the overall stay-in rate on the home page; average return time is 38 s, below the 90 s abnormal threshold. ${s?`Latest “${esc(s.plan)}”: ${esc(s.date)}, boundary events ${esc(s.metrics[1])}, recalls ${esc(s.metrics[2])}, response rate ${esc(s.metrics[3])}.`:'No training records yet.'}</p>
   ${stages?`<div class="hb-deep-stages">${stages}</div>`:''}
-  ${cn?`<p class="hb-deep-note"><b>下一步建议</b> · ${esc(cn.tip)}</p>`:''}
+  ${cn?`<p class="hb-deep-note"><b>Next Steps</b> · ${esc(cn.tip)}</p>`:''}
  </section>`;
 }
 function hbDeepInsight(p,cap){
@@ -1056,32 +1559,32 @@ function hbDeepInsight(p,cap){
  const score=hbScoreFor(c.combo),act=Math.min(99,Math.round(d.steps/10000*100));
  const alerts=GF_ALERTS.filter(a=>gfFor(p.id).some(g=>g.name===a.fence)).length;
  const cause=c.house&&c.harness
-  ? `首页状态总结的睡眠评分 88 与运动指数 ${act} 相互印证：总睡眠 ${d.sleep}、深睡 ${d.deep}%、中断 ${d.cut} 次，步数达成 ${act}%、活动 ${d.active} 分钟，活力与睡眠两维均无下滑。静息心率 ${d.hr} bpm、呼吸率 ${d.resp} 次/分、HRV ${d.hrv} ms 同处个人基线，未见「心率与呼吸同步升高 + 血氧下降」的多指标联动，因此本次不升级为高优先级预警。安全维度因越界 ${alerts} 次按扣分制计入，与生理指标无关；在栏率 ${fd.rate}% 属正常区间。`
+  ? `The home status summary’s Sleep 88 and Activity ${act} corroborate each other: total sleep ${d.sleep}, deep sleep ${d.deep}%, ${d.cut} wakings, ${act}% step attainment, and ${d.active} min active — neither Vitality nor Sleep is declining. Resting HR ${d.hr} bpm, breathing rate ${d.resp} bpm, and HRV ${d.hrv} ms are all at the personal baseline, with no multi-metric pattern of simultaneously elevated heart rate and breathing plus falling SpO2, so this is not escalated to a high-priority alert. The safety dimension deducts for ${alerts} boundary crossings and is unrelated to physiological metrics; the stay-in rate of ${fd.rate}% is in the normal range.`
   : c.house
-   ? `首页状态总结的睡眠评分 88 与心肺卡相互印证：总睡眠 ${d.sleep}、深睡 ${d.deep}%、中断 ${d.cut} 次，静息心率 ${d.hr} bpm、呼吸率 ${d.resp} 次/分、HRV ${d.hrv} ms 同处个人基线，未见「心率与呼吸同步升高」的多指标联动，因此本次不升级为高优先级预警。居家维度按在窝与独处时长计入。`
-   : `运动指数 ${act} 与活力卡相互印证：当日步数 ${d.steps.toLocaleString('en-US')} 步、活动 ${d.active} 分钟、估算热量 ${d.kcal.toLocaleString('en-US')} kcal，静息血氧 ${d.spo2}% 处于个人基线，未见「活动骤降 + 血氧下降」的多指标联动。安全维度因越界 ${alerts} 次按扣分制计入，在栏率 ${fd.rate}% 属正常区间，训练响应正常。`;
+   ? `The home status summary’s Sleep 88 corroborates the Cardio Card: total sleep ${d.sleep}, deep sleep ${d.deep}%, ${d.cut} wakings, Resting HR ${d.hr} bpm, breathing rate ${d.resp} bpm, and HRV ${d.hrv} ms are all at the personal baseline, with no multi-metric pattern of simultaneously elevated heart rate and breathing, so this is not escalated to a high-priority alert. The home dimension is based on time in house and alone time.`
+   : `Activity ${act} corroborates the Vitality Card: ${d.steps.toLocaleString('en-US')} steps, ${d.active} min active, and est. ${d.kcal.toLocaleString('en-US')} kcal today; Resting SpO2 ${d.spo2}% is at the personal baseline, with no multi-metric pattern of a sharp activity drop plus falling SpO2. The safety dimension deducts for ${alerts} boundary crossings; the stay-in rate of ${fd.rate}% is in the normal range, and training responses are normal.`;
  const advice=c.house&&c.harness?[
-  `保持日步数 ${d.steps.toLocaleString('en-US')} 步，下周目标提升到 10,000 步（当前达成 ${act}%）`,
-  `把独处时长从 ${d.alone} 压到 7 小时以内，重点观察下午时段`,
-  '区域越界由 2 次降到 ≤1 次，可把预警线外移 20 米'
+  `Keep daily steps at ${d.steps.toLocaleString('en-US')}; raise next week’s goal to 10,000 steps (currently ${act}% attained)`,
+  `Bring alone time down from ${d.alone} to under 7 h, focusing on the afternoon`,
+  'Reduce boundary crossings from 2 to ≤1; consider moving the alert line outward by 20 m'
  ]:c.house?[
-  `把独处时长从 ${d.alone} 压到 7 小时以内，重点观察下午时段`,
-  `保持总睡眠 ${d.sleep} 与深睡占比 ${d.deep}%，夜间中断控制在 ≤1 次`,
-  '静息心率与呼吸率维持个人基线，出现连续两天同步升高时再观察'
+  `Bring alone time down from ${d.alone} to under 7 h, focusing on the afternoon`,
+  `Maintain total sleep ${d.sleep} and Deep Sleep ${d.deep}%, and keep Night Wakings at ≤1`,
+  'Keep Resting HR and breathing rate at the personal baseline; watch if both rise together for two consecutive days'
  ]:[
-  `保持日步数 ${d.steps.toLocaleString('en-US')} 步，下周目标提升到 10,000 步（当前达成 ${act}%）`,
-  '区域越界由 2 次降到 ≤1 次，可把预警线外移 20 米',
-  `维持静息血氧 ${d.spo2}% 与活动时长 ${d.active} 分钟，训练响应率稳定在 85% 以上`
+  `Keep daily steps at ${d.steps.toLocaleString('en-US')}; raise next week’s goal to 10,000 steps (currently ${act}% attained)`,
+  'Reduce boundary crossings from 2 to ≤1; consider moving the alert line outward by 20 m',
+  `Maintain Resting SpO2 ${d.spo2}% and ${d.active} min active time, and keep training response rate above 85%`
  ];
- const scope=c.house&&c.harness?'PRD 6.3 六维聚合':c.house?'居家与心肺聚合':'活动与安全聚合';
+ const scope=c.house&&c.harness?'PRD 6.3 Six-dimension aggregation':c.house?'Home & Cardio aggregation':'Activity & Safety aggregation';
  return `<section class="hb-card hb-deep hb-deep-insight">
-  <div class="hb-card-head">${icon('ai')} <b>深度分析与总结</b><small>${scope}</small></div>
-  <div class="hb-deep-score"><b>${score}</b><span>/100</span><em>综合评分 · 较昨天 +5（7 日平滑）</em></div>
-  <div class="hb-deep-sub">归因判断</div>
+  <div class="hb-card-head">${icon('ai')} <b>In-Depth Analysis & Summary</b><small>${scope}</small></div>
+  <div class="hb-deep-score"><b>${score}</b><span>/100</span><em>Overall rating · +5 vs. yesterday (7-day smoothed)</em></div>
+  <div class="hb-deep-sub">Attribution</div>
   <p class="hb-deep-note">${cause}</p>
-  <div class="hb-deep-sub">可执行建议（≤3 条，含目标值）</div>
+  <div class="hb-deep-sub">Actionable Advice (≤3 items, with targets)</div>
   <ul class="hb-deep-advice">${advice.map((t,i)=>`<li><i>${i+1}</i>${esc(t)}</li>`).join('')}</ul>
-  <p class="hb-deep-disc">这是趋势提示，不是诊断。数据为示例，不代表真实检测或医疗判断。</p>
+  <p class="hb-deep-disc">This is a trend insight, not a diagnosis. Data is illustrative and does not represent real measurements or medical judgment.</p>
  </section>`;
 }
 function hbDailySleep(){
@@ -1094,65 +1597,65 @@ function hbDailySleep(){
  const trs=TRAINING_SESSIONS.filter(x=>x.pet===p.name),tr=trs[0]||null;
  const ovRow=(ic,cls,label,val,sub)=>`<div class="hb-ov-row"><span class="hb-ov-ic ${cls}">${icon(ic)}</span><span class="grow"><b>${esc(label)}</b><small>${esc(sub)}</small></span><strong>${esc(val)}</strong></div>`;
  const ovList=[
-  c.harness?ovRow('paw','q-move','运动',d.steps.toLocaleString('en-US')+' 步',`活动 ${d.active} 分钟 · ${d.kcal.toLocaleString('en-US')} kcal`):'',
-  c.harness?ovRow('heart','q-oxygen','血氧',d.spo2+'%','静息 B 级读数 · 恢复 6 分钟'):'',
-  c.fence?ovRow('geofence','q-fence','电子围栏',fenceOn?fd.rate+'%':'未评估',fenceOn?`昨日开启 ${fd.opens} 次 · 越界 ${alerts.length} 次`:'未接入 GPS，围栏数据未评估'):'',
-  c.train?ovRow('calcheck','q-train','训练记录',tr?tr.score+' 分':'未评估',tr?`${tr.duration} · 响应率 ${tr.metrics[3]}`:'暂无训练记录'):''
+  c.harness?ovRow('paw','q-move','Activity',d.steps.toLocaleString('en-US')+' steps',`Active ${d.active} min · ${d.kcal.toLocaleString('en-US')} kcal`):'',
+  c.harness?ovRow('heart','q-oxygen','SpO2',d.spo2+'%','Resting grade-B reading · 6 min recovery'):'',
+  c.fence?ovRow('geofence','q-fence','Geofence',fenceOn?fd.rate+'%':'Not assessed',fenceOn?`Opened ${fd.opens} times yesterday · ${alerts.length} boundary crossings`:'No GPS connected; geofence data Not assessed'):'',
+  c.train?ovRow('calcheck','q-train','Training Records',tr?tr.score+' pts':'Not assessed',tr?`${tr.duration} · Response rate ${tr.metrics[3]}`:'No training records yet'):''
  ].filter(Boolean).join('');
- const sleepKpis=c.house?`<div class="hb-kpis"><span><b>${sleep}小时42分</b><small>总睡眠时长</small></span><span><b>22:18 – 07:00</b><small>主要休息时段</small></span></div><button class="hb-sub-row" data-go="weekly-report">白天小睡 ${rest}小时28分（2次）${icon('arrow')}</button>`:'';
+ const sleepKpis=c.house?`<div class="hb-kpis"><span><b>${sleep} h 42 min</b><small>Total Sleep Duration</small></span><span><b>22:18 – 07:00</b><small>Main Rest Period</small></span></div><button class="hb-sub-row" data-go="weekly-report">Daytime naps ${rest} h 28 min (2 naps)${icon('arrow')}</button>`:'';
  const ovBlock=ovList?`<div class="hb-ov-list"${c.house?'':' style="margin-top:0;padding-top:0;border-top:0"'}>${ovList}</div>`:'';
- const overview=(sleepKpis||ovList)?`<div class="hb-card"><div class="hb-card-head">${icon(c.house?'bed':'health')} <b>今日健康概览</b></div>${sleepKpis}${ovBlock}</div>`:'';
+ const overview=(sleepKpis||ovList)?`<div class="hb-card"><div class="hb-card-head">${icon(c.house?'bed':'health')} <b>Today’s Health Overview</b></div>${sleepKpis}${ovBlock}</div>`:'';
  const perfRows=[
-  ['睡眠连续性','优秀','check'],['夜间躁动','较低','zap'],['睡眠规律性','稳定','info']
+  ['Sleep Continuity','Excellent','check'],['Night Restlessness','Low','zap'],['Sleep Regularity','Stable','info']
  ].map(x=>`<div class="hb-perf"><span class="hb-mini-ic ${x[2]}">${icon(x[2])}</span><span class="grow">${x[0]}</span><b class="hb-pill ok">${x[1]}</b></div>`).join('');
  const deltaStrip=`<div class="hb-delta-strip">
-  <span><b>+28 分</b><small>睡眠时长</small></span>
-  <span><b>-1 次</b><small>中断次数</small></span>
-  <span><b>-18% ↓</b><small>夜间躁动</small></span>
+  <span><b>+28 min</b><small>Sleep Duration</small></span>
+  <span><b>-1</b><small>Wakings</small></span>
+  <span><b>-18% ↓</b><small>Night Restlessness</small></span>
  </div>`;
- const sleepPerf=c.house?hbSection('睡眠表现',`${hbHeroInsightCards(p,c.combo)}${perfRows}
-  <div class="hb-perf-sub">睡眠分布与中断</div>
+ const sleepPerf=c.house?hbSection('Sleep Performance',`${hbHeroInsightCards(p,c.combo)}${perfRows}
+  <div class="hb-perf-sub">Sleep Distribution & Wakings</div>
   ${deltaStrip}
   <div class="hb-dist">${hbBars()}</div>
-  <div class="hb-dist-kpis"><span><b>2次</b><small>夜间中断</small></span><span><b>16分</b><small>清醒总时长</small></span><span><b>4时12分</b><small>最长连续睡眠</small></span></div>`):'';
+  <div class="hb-dist-kpis"><span><b>2×</b><small>Night Wakings</small></span><span><b>16 min</b><small>Total Awake Time</small></span><span><b>4 h 12 min</b><small>Longest Sleep Streak</small></span></div>`):'';
  const ai=c.house
-  ?`<div class="hb-card hb-ai-card">${icon('ai')}<div><b>AI 分析与建议</b><p>昨晚的睡眠时长较近7日平均增加了28分，夜间躁动更少，睡眠更连续。心率和呼吸也保持在个人正常范围内。</p></div></div>`
-  :`<div class="hb-card hb-ai-card">${icon('ai')}<div><b>AI 分析与建议</b><p>今日步数与活动时长较近7日平均有所提升，静息血氧保持在个人正常范围，围栏与训练响应稳定。</p></div></div>`;
- return hbHeader('今日健康报告')+`<div class="hb-page">${hbDateNav()}${hbScoreCard(c)}${overview}${sleepPerf}${hbDeepHarness(p,c)}${c.fence?hbDeepFenceTrain(p):''}${hbDeepInsight(p,c)}${ai}</div>`;
+  ?`<div class="hb-card hb-ai-card">${icon('ai')}<div><b>AI Analysis & Advice</b><p>Last night’s Sleep Duration was 28 min longer than the 7-day average, with less Night Restlessness and more continuous sleep. Heart rate and breathing also stayed within the personal normal range.</p></div></div>`
+  :`<div class="hb-card hb-ai-card">${icon('ai')}<div><b>AI Analysis & Advice</b><p>Today’s steps and active time improved vs. the 7-day average, Resting SpO2 stayed within the personal normal range, and geofence and training responses are stable.</p></div></div>`;
+ return hbHeader('Today’s Health Report')+`<div class="hb-page">${hbDateNav()}${hbScoreCard(c)}${overview}${sleepPerf}${hbDeepHarness(p,c)}${c.fence?hbDeepFenceTrain(p):''}${hbDeepInsight(p,c)}${ai}</div>`;
 }
 function hbWeekRow(o){
  const dir=o.dir||'flat';
  const tone=o.bad?'bad':(o.good?'good':'flat');
- const delta=o.delta?`<small>较上周 <i class="${tone}">${dir==='up'?'↑ ':(dir==='down'?'↓ ':'')}${esc(o.delta)}</i></small>`:'<small>较上周 <i class="flat">—</i></small>';
+ const delta=o.delta?`<small>vs. last week <i class="${tone}">${dir==='up'?'↑ ':(dir==='down'?'↓ ':'')}${esc(o.delta)}</i></small>`:'<small>vs. last week <i class="flat">—</i></small>';
  return `<div class="hb-wrow${o.bad?' bad':''}"><span class="hb-mini-ic ${o.tone}">${icon(o.ic)}</span><span class="hb-wrow-name">${esc(o.name)}</span><span class="hb-wrow-val"><b>${esc(o.val)}${o.unit?`<em>${esc(o.unit)}</em>`:''}</b>${delta}</span>${icon('arrow')}</div>`;
 }
 function hbWeeklyHarness(p,cap){
- const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky,na=(ok,v)=>ok?esc(v):'未评估';
+ const c=cap||hbCap(p),d=HB_TODAY[p.id]||HB_TODAY.lucky,na=(ok,v)=>ok?esc(v):'Not assessed';
  const on=c.steps,heart=c.heart,spo2=c.spo2,bad=p.abnormal;
  const act=[
-  hbWeekRow({ic:'paw',tone:'paw',name:'日均步数',val:na(on,d.steps.toLocaleString('en-US')+' 步'),dir:'up',delta:on?'+8%':'',good:on}),
-  hbWeekRow({ic:'clock',tone:'moon',name:'日均活动',val:na(on,d.active+' 分钟'),dir:'up',delta:on?'+12%':'',good:on}),
-  hbWeekRow({ic:'pin',tone:'info',name:'GPS 里程',val:na(on,'1.6 km/天'),dir:'flat',delta:on?'持平':'',good:false}),
-  hbWeekRow({ic:'zap',tone:'zap',name:'日均估算热量',val:na(on,d.kcal.toLocaleString('en-US')+' kcal'),dir:'up',delta:on?'+15%':'',good:on})
+  hbWeekRow({ic:'paw',tone:'paw',name:'Daily Avg Steps',val:na(on,d.steps.toLocaleString('en-US')+' steps'),dir:'up',delta:on?'+8%':'',good:on}),
+  hbWeekRow({ic:'clock',tone:'moon',name:'Daily Avg Active',val:na(on,d.active+' min'),dir:'up',delta:on?'+12%':'',good:on}),
+  hbWeekRow({ic:'pin',tone:'info',name:'GPS Distance',val:na(on,'1.6 km/day'),dir:'flat',delta:on?'Flat':'',good:false}),
+  hbWeekRow({ic:'zap',tone:'zap',name:'Daily Avg Calories',val:na(on,d.kcal.toLocaleString('en-US')+' kcal'),dir:'up',delta:on?'+15%':'',good:on})
  ].join('');
  const carHouse=[
-  hbWeekRow({ic:'heart',tone:'heart',name:'静息心率',val:na(heart,(bad?'125':'62')+' 次/分'),dir:'down',delta:heart?'-1 次/分':'',good:heart&&!bad,bad:heart&&bad}),
-  hbWeekRow({ic:'heart',tone:'heart',name:'夜间最低心率',val:na(heart,d.hrMin+' bpm'),dir:'down',delta:heart?'-8':'',good:heart&&!bad,bad:heart&&bad}),
-  hbWeekRow({ic:'health',tone:'breath',name:'呼吸频率',val:na(heart,'18 次/分'),dir:'flat',delta:heart?'持平':'',good:false}),
+  hbWeekRow({ic:'heart',tone:'heart',name:'Resting HR',val:na(heart,(bad?'125':'62')+' bpm'),dir:'down',delta:heart?'-1 bpm':'',good:heart&&!bad,bad:heart&&bad}),
+  hbWeekRow({ic:'heart',tone:'heart',name:'Lowest Night HR',val:na(heart,d.hrMin+' bpm'),dir:'down',delta:heart?'-8':'',good:heart&&!bad,bad:heart&&bad}),
+  hbWeekRow({ic:'health',tone:'breath',name:'Breathing Rate',val:na(heart,'18 bpm'),dir:'flat',delta:heart?'Flat':'',good:false}),
   hbWeekRow({ic:'health',tone:'breath',name:'HRV',val:na(heart,'70 ms'),dir:'up',delta:heart?'+5 ms':'',good:heart})
  ].join('');
  const carSpo2=[
-  hbWeekRow({ic:'health',tone:'info',name:'静息血氧',val:na(spo2,d.spo2+'%'),dir:'flat',delta:spo2?'持平':'',good:false}),
-  hbWeekRow({ic:'clock',tone:'bed',name:'血氧恢复时长',val:na(spo2,'6 分钟'),dir:'down',delta:spo2?'-1 分':'',good:spo2})
+  hbWeekRow({ic:'health',tone:'info',name:'Resting SpO2',val:na(spo2,d.spo2+'%'),dir:'flat',delta:spo2?'Flat':'',good:false}),
+  hbWeekRow({ic:'clock',tone:'bed',name:'SpO2 Recovery Time',val:na(spo2,'6 min'),dir:'down',delta:spo2?'-1 pt':'',good:spo2})
  ].join('');
  const cards=[];
- if(c.harness)cards.push(`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('paw')} <b>活力卡</b><small>本周日均</small></div>${act}</section>`);
+ if(c.harness)cards.push(`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('paw')} <b>Vitality Card</b><small>Weekly daily avg</small></div>${act}</section>`);
  const carRows=(heart?carHouse:'')+(spo2?carSpo2:'');
- if(carRows)cards.push(`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('heart')} <b>${heart?'心肺卡':'血氧卡'}</b><small>本周平均</small></div>${carRows}</section>`);
+ if(carRows)cards.push(`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('heart')} <b>${heart?'Cardio Card':'SpO2 Card'}</b><small>Weekly average</small></div>${carRows}</section>`);
  return cards.join('');
 }
 function hbWeekActCard(actIdx,on){
- if(!on)return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>运动指数趋势</b><small>未评估</small></div><p class="hb-deep-note">未接入胸背，运动指数未评估。</p></div>`;
+ if(!on)return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>Activity Trends</b><small>Not assessed</small></div><p class="hb-deep-note">No harness connected; Activity Not assessed.</p></div>`;
  const labels=HB_DAYS,w=320,h=118,x0=12,x1=w-10,y0=12,y1=h-20,lo=60,hi=100;
  const vals=[-4,-2,0,3,-2,2,0].map(o=>Math.max(0,Math.min(99,actIdx+o)));
  const slot=(x1-x0)/vals.length,bw=18;
@@ -1162,12 +1665,12 @@ function hbWeekActCard(actIdx,on){
  const bubble=`<rect x="${(lx-13).toFixed(1)}" y="${(ly-20).toFixed(1)}" width="26" height="14" rx="7" fill="#3f86ad"/><text x="${lx.toFixed(1)}" y="${(ly-10).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">${vals[vals.length-1]}</text>`;
  const xs=labels.map((l,i)=>`<text x="${(x0+i*slot+slot/2).toFixed(1)}" y="${h-5}" text-anchor="middle" font-size="7.5" fill="#9aa4b0">${l}</text>`).join('');
  const avg=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
- return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>运动指数趋势</b><small>近 7 天 · 平均 ${avg}</small></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="近7天运动指数柱状图">${bars}${bubble}${xs}</svg></div>`;
+ return `<div class="hb-card hb-week-chart"><div class="hb-card-head"><b>Activity Trends</b><small>Last 7 days · Avg ${avg}</small></div><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Last 7-day Activity bar chart">${bars}${bubble}${xs}</svg></div>`;
 }
 function hbKeyRow(o){
  const tone=o.bad?'bad':(o.good?'good':'flat');
- const dTxt=!o.delta?'—':(o.dir==='flat'?'持平':(o.dir==='up'?'↑ ':'↓ ')+o.delta);
- return `<div class="hb-krow${o.bad?' bad':''}"><span class="hb-mini-ic ${o.tone}">${icon(o.ic)}</span><span class="hb-krow-main"><small>${esc(o.name)}</small><b>${esc(o.val)}</b></span><span class="hb-krow-side"><small>较上周</small><em class="${tone}">${esc(dTxt)}</em></span></div>`;
+ const dTxt=!o.delta?'—':(o.dir==='flat'?'Flat':(o.dir==='up'?'↑ ':'↓ ')+o.delta);
+ return `<div class="hb-krow${o.bad?' bad':''}"><span class="hb-mini-ic ${o.tone}">${icon(o.ic)}</span><span class="hb-krow-main"><small>${esc(o.name)}</small><b>${esc(o.val)}</b></span><span class="hb-krow-side"><small>vs. last week</small><em class="${tone}">${esc(dTxt)}</em></span></div>`;
 }
 function hbWeeklyReport(){
  if(needPet())return needPet();
@@ -1175,48 +1678,48 @@ function hbWeeklyReport(){
  const d=HB_TODAY[p.id]||HB_TODAY.lucky,on=c.steps,spo2=c.spo2,heart=c.heart,bad=p.abnormal;
  const actIdx=on?Math.min(99,Math.round(d.steps/10000*100)):0;
  const keyRows=[
-  c.house?{ic:'moon',tone:'moon',name:'平均睡眠时长',val:'8小时36分钟',delta:'+18分钟',dir:'up',good:true}:null,
-  heart?{ic:'heart',tone:'heart',name:'平均静息心率',val:(bad?'125':'62')+' 次/分',delta:'-1 次/分',dir:'down',good:!bad,bad:bad}:null,
-  heart?{ic:'health',tone:'breath',name:'平均呼吸频率',val:'18 次/分',delta:'持平',dir:'flat'}:null,
-  heart?{ic:'health',tone:'heart',name:'平均 HRV',val:'70 ms',delta:'+5 ms',dir:'up',good:true}:null,
-  c.harness?{ic:'zap',tone:'zap',name:'日均运动量（卡路里）',val:d.kcal.toLocaleString('en-US')+' kcal',delta:'+15%',dir:'up',good:true}:null,
-  spo2?{ic:'health',tone:'info',name:'平均血氧',val:d.spo2+'%',delta:'持平',dir:'flat'}:null
+  c.house?{ic:'moon',tone:'moon',name:'Avg Sleep Duration',val:'8 h 36 min',delta:'+18min',dir:'up',good:true}:null,
+  heart?{ic:'heart',tone:'heart',name:'Avg Resting HR',val:(bad?'125':'62')+' bpm',delta:'-1 bpm',dir:'down',good:!bad,bad:bad}:null,
+  heart?{ic:'health',tone:'breath',name:'Avg Breathing Rate',val:'18 bpm',delta:'Flat',dir:'flat'}:null,
+  heart?{ic:'health',tone:'heart',name:'Avg HRV',val:'70 ms',delta:'+5 ms',dir:'up',good:true}:null,
+  c.harness?{ic:'zap',tone:'zap',name:'Daily Avg Calories',val:d.kcal.toLocaleString('en-US')+' kcal',delta:'+15%',dir:'up',good:true}:null,
+  spo2?{ic:'health',tone:'info',name:'Avg SpO2',val:d.spo2+'%',delta:'Flat',dir:'flat'}:null
  ].filter(Boolean).map(hbKeyRow).join('');
- const keyCard=keyRows?`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('chart')} <b>本周关键指标</b></div>${keyRows}</section>`:'';
+ const keyCard=keyRows?`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('chart')} <b>Key Metrics This Week</b></div>${keyRows}</section>`:'';
  const heroNote=c.house
-  ?(p.abnormal?`${esc(p.name)} 本周静息心率持续偏高，已列入异常事项；睡眠与活动整体稳定，建议持续观察。`:`${esc(p.name)} 睡眠质量稳定，生命体征均处于个人正常范围，整体健康状态平稳。`)
-  :`${esc(p.name)} 本周活动达标，血氧与围栏表现平稳，训练响应正常。`;
- const hero=`<div class="hb-card hb-report-hero hb-week-hero">${img(p.photo,'hb-week-pet',p.name)}<div class="hb-week-hero-txt"><div class="hb-ai-chip">${icon('ai')} AI 周报摘要</div><h2>本周整体状态良好</h2><p class="hb-muted">${heroNote}</p></div></div>`;
- const tileSleep=`<div class="hb-wsum-card"><small>睡觉综合评分</small><b>86<em>/100</em></b><span class="good">较上周 ↑ +3</span></div>`;
- const tileMove=`<div class="hb-wsum-card"><small>运动综合评分</small><b>${actIdx}<em>/100</em></b><span class="good">较上周 ↑ +4</span></div>`;
- const tileSleepDur=`<div class="hb-wsum-card"><small>本周平均睡眠时长</small><b class="hb-wsum-dur">8小时36分钟</b><span class="good">较上周 ↑ +18分钟</span></div>`;
+  ?(p.abnormal?`${esc(p.name)}’s Resting HR stayed elevated this week and is listed as an abnormal item; sleep and activity are generally stable — keep monitoring.`:`${esc(p.name)}’s sleep quality is stable, vitals are all within the personal normal range, and overall health is steady.`)
+  :`${esc(p.name)}’s activity is On Target this week; SpO2 and geofence performance are stable, and training responses are normal.`;
+ const hero=`<div class="hb-card hb-report-hero hb-week-hero">${img(p.photo,'hb-week-pet',p.name)}<div class="hb-week-hero-txt"><div class="hb-ai-chip">${icon('ai')} AI Weekly Summary</div><h2>Overall Status This Week: Good</h2><p class="hb-muted">${heroNote}</p></div></div>`;
+ const tileSleep=`<div class="hb-wsum-card"><small>Overall Sleep</small><b>86<em>/100</em></b><span class="good">vs. last week ↑ +3</span></div>`;
+ const tileMove=`<div class="hb-wsum-card"><small>Overall Activity</small><b>${actIdx}<em>/100</em></b><span class="good">vs. last week ↑ +4</span></div>`;
+ const tileSleepDur=`<div class="hb-wsum-card"><small>Avg Sleep Duration This Week</small><b class="hb-wsum-dur">8 h 36 min</b><span class="good">vs. last week ↑ +18 min</span></div>`;
  const houseOnly=c.house&&!c.harness;
  const tiles=(c.house||c.harness)?`<div class="hb-wsum${c.house?'':' one'}">${c.house?tileSleep:''}${houseOnly?tileSleepDur:''}${c.harness?tileMove:''}</div>`:'';
  const sleepRows=[
-  hbWeekRow({ic:'moon',tone:'moon',name:'睡眠时长',val:'8小时36分钟',unit:'/天',dir:'up',delta:'+18分钟',good:true}),
-  hbWeekRow({ic:'clock',tone:'bed',name:'睡眠连续性',val:'夜间醒来 3.6 次',unit:'/天',dir:'down',delta:'-1.4 次',good:true}),
-  hbWeekRow({ic:'vibrate',tone:'paw',name:'夜间躁动',val:'低',dir:'down',delta:'-26%',good:true})
+  hbWeekRow({ic:'moon',tone:'moon',name:'Sleep Duration',val:'8 h 36 min',unit:'/day',dir:'up',delta:'+18min',good:true}),
+  hbWeekRow({ic:'clock',tone:'bed',name:'Sleep Continuity',val:'3.6 wakings',unit:'/day',dir:'down',delta:'-1.4',good:true}),
+  hbWeekRow({ic:'vibrate',tone:'paw',name:'Night Restlessness',val:'Low',dir:'down',delta:'-26%',good:true})
  ].join('');
- const sleepCard=c.house?`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('moon')} <b>睡眠与作息</b><small>本周平均</small></div>${sleepRows}</section>`:'';
+ const sleepCard=c.house?`<section class="hb-card hb-week-rows"><div class="hb-card-head">${icon('moon')} <b>Sleep & Routine</b><small>Weekly average</small></div>${sleepRows}</section>`:'';
  const alerts=c.house
-  ?`<div class="hb-card hb-obs"><b>${icon('alert')} 异常事项</b><p><span class="hb-pill warn">轻微</span> 1/17（周五）睡眠评分 79 分，低于周均 7 分；与当日活动量增加相关，1/18 已恢复。</p>${p.abnormal?`<p><span class="hb-pill warn">关注</span> 本周静息心率持续高于犬类常见范围，建议减少剧烈活动并持续观察。</p>`:''}</div>`
-  :`<div class="hb-card hb-obs"><b>${icon('alert')} 异常事项</b><p><span class="hb-pill warn">轻微</span> 1/17（周五）运动指数低于周均，与当日活动量减少相关，1/18 已恢复。</p></div>`;
+  ?`<div class="hb-card hb-obs"><b>${icon('alert')} Abnormal Items</b><p><span class="hb-pill warn">Minor</span> 1/17 (Fri) Sleep was 79, 7 points below the weekly average; linked to higher activity that day and recovered by 1/18.</p>${p.abnormal?`<p><span class="hb-pill warn">Watch</span> Resting HR stayed above the common canine range this week; reduce strenuous activity and keep monitoring.</p>`:''}</div>`
+  :`<div class="hb-card hb-obs"><b>${icon('alert')} Abnormal Items</b><p><span class="hb-pill warn">Minor</span> 1/17 (Fri) Activity was below the weekly average, linked to lower activity that day and recovered by 1/18.</p></div>`;
  const insight=c.house
-  ?`<div class="hb-card hb-obs hb-winsight"><b>${icon('ai')} AI 健康洞察</b><p><span class="hb-pill ok">${icon('check')}</span> 本周睡眠评分整体上升，睡眠更安稳。</p><p><span class="hb-pill ${p.abnormal?'warn':'ok'}">${icon(p.abnormal?'alert':'check')}</span> ${p.abnormal?'静息心率持续偏高，已列入异常事项，建议减少剧烈活动。':'心率、呼吸与 HRV 均在个人基线范围内。'}</p><p><span class="hb-pill ok">${icon('check')}</span> ${p.abnormal?'建议持续观察，必要时咨询兽医。':'暂无持续性异常变化。'}</p><div class="hb-wadvice"><b>${icon('info')} 本周建议</b><ul><li>继续保持稳定的作息和适量的日间活动。</li><li>有助于维持良好的睡眠质量与整体健康。</li></ul></div></div>`
-  :`<div class="hb-card hb-obs hb-winsight"><b>${icon('ai')} AI 健康洞察</b><p><span class="hb-pill ok">${icon('check')}</span> 本周运动指数整体上升，活动更稳定。</p><p><span class="hb-pill ok">${icon('check')}</span> 血氧、在栏率与训练响应均在个人基线范围内。</p><p><span class="hb-pill ok">${icon('check')}</span> 暂无持续性异常变化。</p><div class="hb-wadvice"><b>${icon('info')} 本周建议</b><ul><li>继续保持稳定的日间活动与训练节奏。</li><li>有助于维持良好的活动量与血氧水平。</li></ul></div></div>`;
- const nav=hbNav('查看趋势分析',c.house?'睡眠评分趋势 · 生命体征趋势 · 详细数据':'血氧趋势 · 详细数据','trend-analysis','chart');
- return hbHeader('每周健康报告')+`<div class="hb-page"><div class="hb-week-range">1月14日 – 1月20日 ${icon('arrow')}</div>${hero}${tiles}${c.harness?hbWeekActCard(actIdx,on):''}${c.house?hbWeekTrendCard():''}${keyCard}${sleepCard}${harness}${alerts}${insight}${nav}</div>`;
+  ?`<div class="hb-card hb-obs hb-winsight"><b>${icon('ai')} AI Health Insights</b><p><span class="hb-pill ok">${icon('check')}</span> Sleep improved overall this week, with more restful sleep.</p><p><span class="hb-pill ${p.abnormal?'warn':'ok'}">${icon(p.abnormal?'alert':'check')}</span> ${p.abnormal?'Resting HR stayed elevated and is listed as an abnormal item; reduce strenuous activity.':'Heart rate, breathing, and HRV are all within the personal baseline.'}</p><p><span class="hb-pill ok">${icon('check')}</span> ${p.abnormal?'Keep monitoring and consult a vet if needed.':'No persistent abnormal changes.'}</p><div class="hb-wadvice"><b>${icon('info')} This Week’s Advice</b><ul><li>Keep a consistent routine and moderate daytime activity.</li><li>This helps maintain good sleep quality and overall health.</li></ul></div></div>`
+  :`<div class="hb-card hb-obs hb-winsight"><b>${icon('ai')} AI Health Insights</b><p><span class="hb-pill ok">${icon('check')}</span> Activity improved overall this week, with steadier activity.</p><p><span class="hb-pill ok">${icon('check')}</span> SpO2, stay-in rate, and training response are all within the personal baseline.</p><p><span class="hb-pill ok">${icon('check')}</span> No persistent abnormal changes.</p><div class="hb-wadvice"><b>${icon('info')} This Week’s Advice</b><ul><li>Keep steady daytime activity and training rhythm.</li><li>This helps maintain good activity and SpO2 levels.</li></ul></div></div>`;
+ const nav=hbNav('View Trend Analysis',c.house?'Sleep Trends · Vital Trends · Detailed Data':'SpO2 Trends · Detailed Data','trend-analysis','chart');
+ return hbHeader('Weekly Health Report')+`<div class="hb-page"><div class="hb-week-range">Jan 14 – Jan 20 ${icon('arrow')}</div>${hero}${tiles}${c.harness?hbWeekActCard(actIdx,on):''}${c.house?hbWeekTrendCard():''}${keyCard}${sleepCard}${harness}${alerts}${insight}${nav}</div>`;
 }
 function hbReportHistory(){
  if(needPet())return needPet();
  const tab=view.hbReportTab||'daily';
- const seg=`<div class="hb-rh-tabs"><button type="button" class="${tab==='daily'?'active':''}" data-action="hb-report-tab" data-value="daily">每日报告</button><button type="button" class="${tab==='weekly'?'active':''}" data-action="hb-report-tab" data-value="weekly">每周报告</button></div>`;
- const lvl=n=>n>=86?['优秀','top']:n>=80?['良好','mid']:['偏低','low'];
- const daily=[['1月20日','周一',HB_SLEEP_VALUES[6],'daily-sleep'],['1月19日','周日',HB_SLEEP_VALUES[5],'daily-sleep'],['1月18日','周六',HB_SLEEP_VALUES[4],'daily-sleep'],['1月17日','周五',HB_SLEEP_VALUES[3],'daily-sleep'],['1月16日','周四',HB_SLEEP_VALUES[2],'daily-sleep'],['1月15日','周三',HB_SLEEP_VALUES[1],'daily-sleep'],['1月14日','周二',HB_SLEEP_VALUES[0],'daily-sleep']];
- const weekly=[['1月14日 – 1月20日','本周',86,'weekly-report'],['1月7日 – 1月13日','上周',83,'weekly-report'],['12月31日 – 1月6日','更早',81,'weekly-report'],['12月24日 – 12月30日','更早',84,'weekly-report']];
+ const seg=`<div class="hb-rh-tabs"><button type="button" class="${tab==='daily'?'active':''}" data-action="hb-report-tab" data-value="daily">Daily Reports</button><button type="button" class="${tab==='weekly'?'active':''}" data-action="hb-report-tab" data-value="weekly">Weekly Reports</button></div>`;
+ const lvl=n=>n>=86?['Excellent','top']:n>=80?['Good','mid']:['Low','low'];
+ const daily=[['Jan 20','Mon',HB_SLEEP_VALUES[6],'daily-sleep'],['Jan 19','Sun',HB_SLEEP_VALUES[5],'daily-sleep'],['Jan 18','Sat',HB_SLEEP_VALUES[4],'daily-sleep'],['Jan 17','Fri',HB_SLEEP_VALUES[3],'daily-sleep'],['Jan 16','Thu',HB_SLEEP_VALUES[2],'daily-sleep'],['Jan 15','Wed',HB_SLEEP_VALUES[1],'daily-sleep'],['Jan 14','Tue',HB_SLEEP_VALUES[0],'daily-sleep']];
+ const weekly=[['Jan 14 – Jan 20','This week',86,'weekly-report'],['Jan 7 – Jan 13','Last week',83,'weekly-report'],['Dec 31 – Jan 6','Earlier',81,'weekly-report'],['Dec 24 – Dec 30','Earlier',84,'weekly-report']];
  const list=tab==='daily'?daily:weekly;
  const rows=list.map(r=>{const l=lvl(r[2]);return `<button type="button" class="hb-rh-row" data-go="${r[3]}"><span class="hb-rh-date"><b>${r[0]}</b><small>${r[1]}</small></span><span class="hb-rh-score"><b>${r[2]}</b><em>/100</em></span><em class="hb-rh-pill ${l[1]}">${l[0]}</em>${icon('arrow')}</button>`;}).join('');
- return hbHeader('报告历史',false)+`<div class="hb-page">${seg}<div class="hb-rh-label">${tab==='daily'?'近 7 天':'近 4 周'}</div><div class="hb-card hb-rh-list">${rows}</div><div class="hb-rh-label">更早</div><button type="button" class="hb-card hb-rh-all" data-action="hb-report-all">${icon('calcheck')}<span class="grow">查看全部历史报告</span>${icon('arrow')}</button></div>`;
+ return hbHeader('Report History',false)+`<div class="hb-page">${seg}<div class="hb-rh-label">${tab==='daily'?'Last 7 days':'Last 4 weeks'}</div><div class="hb-card hb-rh-list">${rows}</div><div class="hb-rh-label">Earlier</div><button type="button" class="hb-card hb-rh-all" data-action="hb-report-all">${icon('calcheck')}<span class="grow">View all past reports</span>${icon('arrow')}</button></div>`;
 }
 function hbLineChart(values,labels,yMin,yMax,title){
  const w=300,h=140,x0=30,x1=w-8,y0=10,y1=h-24;
@@ -1232,31 +1735,31 @@ function hbTrend(){
  const c=hbCap(pet());
  const vitals=[63,62,61,60,61,62,62],breath=[18,18,17,18,18,19,18],hrv=[70,72,71,68,72,74,72],spo2=[97,97,96,97,98,97,97];
  const sleepMin=[528,522,516,486,504,528,528];
- const segs=segments([['trend','趋势分析'],['detail','详细数据'],['history','历史周报']],view.hbTrendTab||'trend','hb-trend-tab');
- const sleepTable=`<div class="hb-card hb-table"><div class="hb-card-head">${icon('moon')} <b>睡眠数据</b><small>近 7 天</small></div><div class="hb-tr"><span>日期</span><span>睡眠时长</span><span>睡眠评分</span><span>评级</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr"><span>${d}</span><span>${Math.floor(sleepMin[i]/60)}小时${sleepMin[i]%60}分</span><span>${HB_SLEEP_VALUES[i]}</span><span>${HB_SLEEP_VALUES[i]>=86?'优秀':HB_SLEEP_VALUES[i]>=80?'良好':'偏低'}</span></div>`).join('')}</div>`;
+ const segs=segments([['trend','Trend Analysis'],['detail','Detailed Data'],['history','Past Weekly Reports']],view.hbTrendTab||'trend','hb-trend-tab');
+ const sleepTable=`<div class="hb-card hb-table"><div class="hb-card-head">${icon('moon')} <b>Sleep Data</b><small>Last 7 days</small></div><div class="hb-tr"><span>Date</span><span>Sleep Duration</span><span>Sleep</span><span>Rating</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr"><span>${d}</span><span>${Math.floor(sleepMin[i]/60)} h ${String(sleepMin[i]%60).padStart(2,'0')} min</span><span>${HB_SLEEP_VALUES[i]}</span><span>${HB_SLEEP_VALUES[i]>=86?'Excellent':HB_SLEEP_VALUES[i]>=80?'Good':'Low'}</span></div>`).join('')}</div>`;
  const otherTable=c.house&&c.spo2
-  ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>健康指标</b><small>睡眠期平均</small></div><div class="hb-tr hb-tr-5"><span>日期</span><span>心率</span><span>呼吸</span><span>HRV</span><span>血氧</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr hb-tr-5"><span>${d}</span><span>${vitals[i]}</span><span>${breath[i]}</span><span>${hrv[i]}</span><span>${spo2[i]}%</span></div>`).join('')}</div>`
+  ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>Health Metrics</b><small>Sleep-period avg</small></div><div class="hb-tr hb-tr-5"><span>Date</span><span>Heart Rate</span><span>Breathing</span><span>HRV</span><span>SpO2</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr hb-tr-5"><span>${d}</span><span>${vitals[i]}</span><span>${breath[i]}</span><span>${hrv[i]}</span><span>${spo2[i]}%</span></div>`).join('')}</div>`
   :c.house
-   ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>健康指标</b><small>睡眠期平均</small></div><div class="hb-tr"><span>日期</span><span>心率</span><span>呼吸</span><span>HRV</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr"><span>${d}</span><span>${vitals[i]}</span><span>${breath[i]}</span><span>${hrv[i]}</span></div>`).join('')}</div>`
+   ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>Health Metrics</b><small>Sleep-period avg</small></div><div class="hb-tr"><span>Date</span><span>Heart Rate</span><span>Breathing</span><span>HRV</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr"><span>${d}</span><span>${vitals[i]}</span><span>${breath[i]}</span><span>${hrv[i]}</span></div>`).join('')}</div>`
    :c.spo2
-    ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>健康指标</b><small>近 7 天</small></div><div class="hb-tr" style="grid-template-columns:repeat(2,1fr)"><span>日期</span><span>血氧</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr" style="grid-template-columns:repeat(2,1fr)"><span>${d}</span><span>${spo2[i]}%</span></div>`).join('')}</div>`
+    ?`<div class="hb-card hb-table"><div class="hb-card-head">${icon('heart')} <b>Health Metrics</b><small>Last 7 days</small></div><div class="hb-tr" style="grid-template-columns:repeat(2,1fr)"><span>Date</span><span>SpO2</span></div>${HB_DAYS.map((d,i)=>`<div class="hb-tr" style="grid-template-columns:repeat(2,1fr)"><span>${d}</span><span>${spo2[i]}%</span></div>`).join('')}</div>`
     :'';
  const detail=(c.house?sleepTable:'')+otherTable;
- const history=`<div class="hb-card"><b>历史周报</b>${['1/7 – 1/13','12/31 – 1/6','12/24 – 12/30'].map(x=>`<div class="hb-list-row">${x}${icon('arrow')}</div>`).join('')}</div>`;
- const vitalOpts=[c.house?['hr','静息心率']:null,c.house?['br','呼吸频率']:null,c.house?['hrv','HRV']:null,c.spo2?['spo2','血氧']:null].filter(Boolean);
+ const history=`<div class="hb-card"><b>Past Weekly Reports</b>${['1/7 – 1/13','12/31 – 1/6','12/24 – 12/30'].map(x=>`<div class="hb-list-row">${x}${icon('arrow')}</div>`).join('')}</div>`;
+ const vitalOpts=[c.house?['hr','Resting HR']:null,c.house?['br','Breathing Rate']:null,c.house?['hrv','HRV']:null,c.spo2?['spo2','SpO2']:null].filter(Boolean);
  let vtab=view.hbVitalTab||'hr';
  if(!vitalOpts.some(o=>o[0]===vtab))vtab=vitalOpts.length?vitalOpts[0][0]:'hr';
  const vvals=vtab==='br'?breath:vtab==='hrv'?hrv:vtab==='spo2'?spo2:vitals;
  const vmin=vtab==='br'?15:vtab==='hrv'?60:vtab==='spo2'?90:50;
  const vmax=vtab==='br'?22:vtab==='hrv'?80:vtab==='spo2'?100:70;
  const stab=view.hbSleepTab||'score';
- const sleepTrend=c.house?`<div class="hb-trend-tabs"><span>${stab==='sleep'?'睡眠时长趋势':'睡眠评分趋势'}</span><b>本周平均：${stab==='sleep'?'8小时36分':'86'}</b></div><div class="hb-trend-pills">${segments([['score','睡眠评分'],['sleep','睡眠时长']],stab,'hb-sleep-tab')}</div>${stab==='sleep'?hbLineChart(sleepMin,HB_DAYS,470,550,''):hbLineChart(HB_SLEEP_VALUES,HB_DAYS,60,100,'')}`:'';
- const vitalTrend=vitalOpts.length?`<div class="hb-trend-tabs"><span>${c.house?'生命体征趋势（睡眠期平均）':'血氧趋势（近 7 天）'}</span></div><div class="hb-trend-pills">${segments(vitalOpts,vtab,'hb-vital-tab')}</div>${hbLineChart(vvals,HB_DAYS,vmin,vmax,'')}`:'';
+ const sleepTrend=c.house?`<div class="hb-trend-tabs"><span>${stab==='sleep'?'Sleep Duration Trends':'Sleep Trends'}</span><b>Weekly average: ${stab==='sleep'?'8 h 36 min':'86'}</b></div><div class="hb-trend-pills">${segments([['score','Sleep'],['sleep','Sleep Duration']],stab,'hb-sleep-tab')}</div>${stab==='sleep'?hbLineChart(sleepMin,HB_DAYS,470,550,''):hbLineChart(HB_SLEEP_VALUES,HB_DAYS,60,100,'')}`:'';
+ const vitalTrend=vitalOpts.length?`<div class="hb-trend-tabs"><span>${c.house?'Vital Trends (sleep-period avg)':'SpO2 Trends (Last 7 days)'}</span></div><div class="hb-trend-pills">${segments(vitalOpts,vtab,'hb-vital-tab')}</div>${hbLineChart(vvals,HB_DAYS,vmin,vmax,'')}`:'';
  const advice=c.house
-  ?`<p>${icon('check')} 继续保持规律的作息与适度活动。</p><p>${icon('check')} 周中活动量增加后睡眠略受影响，可尝试在高强度活动后安排更充足的休息。</p>`
-  :`<p>${icon('check')} 继续保持规律的日间活动与训练节奏。</p><p>${icon('check')} 周中活动量增加后血氧略有波动，可安排更平缓的活动节奏。</p>`;
- const body=(view.hbTrendTab||'trend')==='detail'?detail:(view.hbTrendTab==='history'?history:`${sleepTrend}${vitalTrend}<div class="hb-card hb-advice"><b>${icon('info')} 建议</b>${advice}</div><div class="hb-export">${action('download-report','导出 PDF','secondary')}${navButton('vets','分享给兽医','secondary')}</div>`);
- return hbHeader('每周健康报告')+`<div class="hb-page">${segs}${body}</div>`;
+  ?`<p>${icon('check')} Keep a regular routine and moderate activity.</p><p>${icon('check')} Sleep dipped slightly after midweek activity increased; consider scheduling more rest after high-intensity activity.</p>`
+  :`<p>${icon('check')} Keep a regular daytime activity and training rhythm.</p><p>${icon('check')} SpO2 fluctuated slightly after midweek activity increased; consider a gentler activity rhythm.</p>`;
+ const body=(view.hbTrendTab||'trend')==='detail'?detail:(view.hbTrendTab==='history'?history:`${sleepTrend}${vitalTrend}<div class="hb-card hb-advice"><b>${icon('info')} Advice</b>${advice}</div><div class="hb-export">${action('download-report','Export PDF','secondary')}${navButton('vets','Share with vet','secondary')}</div>`);
+ return hbHeader('Weekly Health Report')+`<div class="hb-page">${segs}${body}</div>`;
 }
 function health(){
  if(needPet())return needPet();
@@ -2989,7 +3492,7 @@ function trainingHistory(){
  ${list.length?list.map(s=>`<button class="tr-item" data-go="training-report?id=${esc(s.id)}">${trRing(s.score)}<span class="grow"><b>${esc(s.plan)}</b><small>${esc(s.pet)} · ${esc(s.date)} · ${esc(s.duration)}</small><small>${esc(s.reason)}</small></span>${icon('arrow')}</button>`).join(''):empty('No sessions yet','Training reports appear here after each session.','training','Back to training')}
  <p class="tr-note">Reports are read-only and include device-confirmed feedback only.</p>`;
 }
-const renderers={home,events:eventsPage,'event-detail':eventDetail,'event-edit':eventEdit,health,ai,'daily-sleep':hbDailySleep,'weekly-report':hbWeeklyReport,'trend-analysis':hbTrend,'report-history':hbReportHistory,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,'health-data':healthData,training,'training-plan':trainingPlanEdit,'training-history':trainingHistory,'training-report':trainingReport,'training-plan-report':trainingPlanReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,'membership-upgrade':membershipUpgrade,'membership-downgrade':membershipDowngrade,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,'device-bind':deviceBind,'setup-choice':setupChoice,'family-join':familyJoin};
+const renderers={home,events:eventsPage,'event-detail':eventDetail,'event-edit':eventEdit,health,ai,'status-detail':hbStatusDetail,'daily-sleep':hbDailySleep,'weekly-report':hbWeeklyReport,'trend-analysis':hbTrend,'report-history':hbReportHistory,discover,profile,monitor,login:loginV2,register:()=>auth('register'),forgot:()=>auth('forgot'),pets,'pet-edit':petEdit,'pet-detail':petDetail,devices,'device-add':deviceAdd,'device-detail':deviceDetail,translation,fence,fences,'fence-edit':fenceEdit,history,trajectory,checkin,metric,report,'health-data':healthData,training,'training-plan':trainingPlanEdit,'training-history':trainingHistory,'training-report':trainingReport,'training-plan-report':trainingPlanReport,vets,'vet-detail':vetDetail,consult,'consult-history':consultHistory,post,share:sharePage,author:authorPage,publish,story,topic,messages,chat,friends,'friend-add':friendAdd,'friend-requests':friendRequests,mall,product,settings,notifications:notifPage,'app-update':appUpdate,personal,password,firmware,feedback,contact,help,'help-article':helpArticle,about,agreement,membership,'membership-upgrade':membershipUpgrade,'membership-downgrade':membershipDowngrade,feeding,'feeding-edit':feedingEdit,foods,'food-select':foodSelect,'food-add':foodAdd,privacy,terms,genetic,'genetic-new':geneticNew,'genetic-report':geneticReport,'device-bind':deviceBind,'setup-choice':setupChoice,'family-join':familyJoin};
 function render(keepScroll=false){
  const pos=$('#app-content').scrollTop,doc=docMap[current.page],group=doc.dataset.group;
  $('#top-tabs').innerHTML=modules.map(([r,t,i])=>`<button class="tab ${r===group?'active':''}" role="tab" aria-selected="${r===group}" data-go="${r}">${icon(i)}${t}</button>`).join('');
@@ -3000,7 +3503,7 @@ function render(keepScroll=false){
  const main=['home','health','ai','discover','profile','login','setup-choice'].includes(current.page);
  let header=(main||current.page==='share')?'':ib('back','Back','data-action="back"');
  header+=current.page==='home'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}${ib('plus','Add device','data-action="add-device-menu"')}`:(current.page==='health'?`${img('home_logo.png','app-logo','MoonBack')}<span class="spacer"></span>${`<button class="icon-btn${state.messagesRead?'':' has-unread'}" aria-label="Messages" data-go="messages">${icon('bell')}<span class="notif-dot"></span></button>`}`:(current.page==='login'?'':`<h2>${esc(current.page==='pet-edit'&&param('id')?'Edit Pet':(current.page==='fence'&&fzName()?fzName():(current.page==='membership'&&view.memberTab==='data'?'Data service':(titles[current.page]||doc.dataset.en||doc.querySelector('h2').textContent))))}</h2>`));
- if(['daily-sleep','weekly-report','trend-analysis','report-history'].includes(current.page))header='';
+ if(['daily-sleep','weekly-report','trend-analysis','report-history','status-detail'].includes(current.page))header='';
  if(current.page==='feedback')header=`<span class="spacer"></span>${ib('close','Close','data-action="back"')}`;
  if(current.page==='share')header+=ib('close','Close','data-action="share-close"');
  if(current.page==='discover')header+=ib('plus','New post','data-go="publish"')+ib('comment','Messages','data-go="messages"');
@@ -3022,6 +3525,7 @@ function render(keepScroll=false){
  $('.screen').classList.toggle('ds-screen',current.page==='discover');
  if(current.page==='discover'){const m=$('#app-header [data-go="messages"]');if(m){m.classList.add('has-unread');m.insertAdjacentHTML('beforeend','<span class="notif-dot"></span>');}}
  $('#app-header').classList.toggle('pe-head',current.page==='pet-edit');
+ view.sdAiKey='';
  try{$('#app-content').innerHTML=renderers[current.page]();}catch(err){console.error('[MoonBack] Unable to render '+current.page,err);$('#app-content').innerHTML='<div class="empty">'+icon('paw')+'<strong>Something went wrong</strong>This page could not be displayed.'+navButton('home','Back to Home','primary')+'</div>';}
   if(current.page==='login'&&view.lgCooldownUntil>Date.now())lgStartTick();
  {const cr=$('#app-content .ds-chips');if(cr&&view.chipScroll)cr.scrollLeft=view.chipScroll;}
@@ -3029,6 +3533,7 @@ function render(keepScroll=false){
  if(current.page==='ai'&&!keepScroll){const ac=$('#app-content'),toEnd=()=>{ac.scrollTop=ac.scrollHeight;};toEnd();requestAnimationFrame(toEnd);setTimeout(toEnd,140);}
  const fabMap={profile:`<button class="fab-vet" data-go="consult-history" aria-label="Online vet consultations" title="Online vet consultations">${icon('comment')}</button>`,contact:`<button class="fab-edit" data-go="feedback" aria-label="Write feedback" title="Write feedback">${icon('edit')}</button>`,help:`<button class="fab-edit" data-go="feedback" aria-label="Write feedback" title="Write feedback">${icon('edit')}</button>`};
  if($('#fab-layer'))$('#fab-layer').innerHTML=fabMap[current.page]||'';
+ if(current.page==='status-detail'&&view.sdAiKey){const p=pet();$('#fab-layer').insertAdjacentHTML('beforeend',hbStatusAi(p,hbCap(p),view.sdAiKey));}
  $('#app-content').classList.toggle('has-fab',!!fabMap[current.page]);
  docs.forEach(d=>d.hidden=d!==doc);
  $('#doc-module').textContent=moduleName(group);
@@ -3139,6 +3644,23 @@ document.addEventListener('pointerup',qaEnd);
 document.addEventListener('pointercancel',qaEnd);
 document.addEventListener('scroll',e=>{if(chipClass(e.target))view.chipScroll=e.target.scrollLeft;},true);
 document.addEventListener('click',e=>{if(chipDragged){if(e.target.closest&&e.target.closest('.ds-chips')){e.preventDefault();e.stopPropagation();}chipDragged=false;}},true);
+/* 睡眠时长分期卡：向右拖动查看分期分布，向左拖动返回占比 */
+let shDrag=null;
+document.addEventListener('pointerdown',e=>{
+ const card=e.target.closest&&e.target.closest('[data-sh-card]');if(!card)return;
+ shDrag={card,x:e.clientX,y:e.clientY,vertical:false};
+});
+document.addEventListener('pointermove',e=>{
+ if(!shDrag)return;
+ const dx=e.clientX-shDrag.x,dy=e.clientY-shDrag.y;
+ if(!shDrag.vertical&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){shDrag.vertical=true;return;}
+ if(shDrag.vertical)return;
+ if(dx>25)shDrag.card.classList.add('detail');
+ else if(dx<-25)shDrag.card.classList.remove('detail');
+});
+const shEnd=()=>{shDrag=null;};
+document.addEventListener('pointerup',shEnd);
+document.addEventListener('pointercancel',shEnd);
 document.addEventListener('click',e=>{
  if(!e.target.closest('.fe-search'))feSearchClose();
  if(view.feRepeatOpen&&['fence-edit','training-plan'].includes(current.page)&&!e.target.closest('.fe-rep-wrap')){view.feRepeatOpen=false;const rw=document.querySelector('.fe-rep-wrap');if(rw){rw.classList.remove('open');const mn=rw.querySelector('.fe-rep-menu');if(mn)mn.remove();const tg=rw.querySelector('.fe-rep-trigger');if(tg)tg.setAttribute('aria-expanded','false');}}
@@ -3149,6 +3671,33 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b)return;
  const a=b.dataset.action,id=b.dataset.id,v=b.dataset.value;
  switch(a){
+ case 'sh-toggle':{
+  const card=b.closest('[data-sh-card]');if(card)card.classList.toggle('detail');
+  break;
+ }
+ case 'hb-metric-help':openMetricHelp(v);break;
+ case 'sd-ai-toggle':{
+  const box=b.closest('.hb-sd-ai');if(!box)break;
+  const open=box.classList.toggle('open');
+  b.setAttribute('aria-expanded',open?'true':'false');
+  const body=box.querySelector('.hb-sd-ai-body');if(body)body.hidden=!open;
+  const page=document.querySelector('#app-content .hb-page');if(page)page.classList.toggle('ai-open',open);
+  break;
+ }
+ case 'sd-ai-ask':{
+  const box=b.closest('.hb-sd-ai'),log=box&&box.querySelector('.hb-sd-ai-log'),q=b.dataset.q||'';
+  if(log){log.insertAdjacentHTML('beforeend',`<div class="hb-sd-ai-msg me">${esc(q)}</div><div class="hb-sd-ai-msg ai">${esc(hbStatusAiReply(q,(box&&box.dataset.key)||'recovery',(box&&box.dataset.tier)||'full'))}</div>`);log.scrollTop=log.scrollHeight;}
+  break;
+ }
+ case 'sd-ai-send':{
+  e.preventDefault();
+  const form=b.closest('form'),inp=form&&form.querySelector('input'),q=inp?String(inp.value||'').trim():'';
+  if(!q)break;
+  const box=form.closest('.hb-sd-ai'),log=box&&box.querySelector('.hb-sd-ai-log');
+  if(log){log.insertAdjacentHTML('beforeend',`<div class="hb-sd-ai-msg me">${esc(q)}</div><div class="hb-sd-ai-msg ai">${esc(hbStatusAiReply(q,(box&&box.dataset.key)||'recovery',(box&&box.dataset.tier)||'full'))}</div>`);log.scrollTop=log.scrollHeight;}
+  if(inp)inp.value='';
+  break;
+ }
  case 'tp-date-add':{
   const f=b.closest('form');if(!f)break;
   const inp=f.querySelector('[name="tpDate"]');if(!inp||!inp.value){toast('Pick a date first');break;}

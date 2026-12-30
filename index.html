@@ -1,1244 +1,1261 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="MoonBack 本地可交互 App 原型，左侧操作、右侧说明，离线可用。">
-<title>MoonBack · 可交互 App 原型</title>
-<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=225">
-<script>
-/* Repair legacy demo data before the app script loads, so a cached older app.js can still render Discover / Profile. */
-(function(){
-  try{
-    var K='moonback-interactive-offline-v1',raw=localStorage.getItem(K);
-    if(!raw)return;
-    var s=JSON.parse(raw);
-    if(!s||typeof s!=='object'||!Array.isArray(s.posts))return;
-    var ok=function(p){return p&&typeof p==='object';};
-    var valid=s.posts.filter(ok);
-    if(valid.length===s.posts.length)return;
-    if(valid.length){s.posts=valid;}else{delete s.posts;}
-    localStorage.setItem(K,JSON.stringify(s));
-  }catch(e){}
-})();
-</script>
-<script defer src="app.js?v=309"></script>
-</head>
-<body>
-<header class="topbar">
-  <div class="topline">
-    <div class="brand"><img src="assets/home_logo.png" alt="MoonBack"><div><p class="eyebrow">产品走查</p><strong>可交互 App 原型 · 功能说明</strong></div></div>
-    <div class="top-actions"><span class="version">本地演示 · 无需联网</span><button class="tool" data-action="help"><span>使用与编辑说明</span> ?</button><button class="tool" data-action="reset"><span>重置演示</span> ↻</button></div>
-  </div>
-  <nav class="tabs" id="top-tabs" aria-label="App 页面导航"></nav>
-</header>
-<main class="workspace">
-  <div class="intro"><div><p class="eyebrow">探索体验</p><h1>每一次点击，都能看清产品怎么运作。</h1><p>左侧直接体验 App，右侧查看当前页面对应的功能说明；顶部导航与 App 内菜单联动切换。</p></div><label><span class="eyebrow">快速定位页面</span><br><select class="overview-select" id="page-picker" aria-label="快速定位页面"></select></label></div>
-  <div class="columns">
-    <section class="preview" aria-label="App 交互演示">
-      <div class="preview-meta"><span>APP 预览 / 点击即体验</span><span id="preview-state">● 示例数据</span></div>
-      <div class="phone"><div class="screen" lang="en">
-        <div class="statusbar"><span>9:41</span><span class="island" aria-hidden="true"></span><span class="status-icons" aria-hidden="true">▮▮▮ ⌁ ▰</span></div>
-        <div class="app-header" id="app-header"></div>
-        <div class="app-content" id="app-content" tabindex="-1"></div>
-        <nav class="bottom-nav" id="bottom-nav" aria-label="App bottom menu"></nav>
-        <div class="fab-layer" id="fab-layer"></div>
-        <div class="home-indicator" aria-hidden="true"></div>
-        <div id="app-toast" class="toast" role="status" hidden></div>
-        <div id="modal-layer" class="modal-layer" hidden></div>
-        <div id="overlay-layer" class="ovl-layer" hidden></div>
-      </div></div>
-      <div class="scenario-tools"><button class="tool" data-go="login">体验登录流程</button><button class="tool" data-action="empty-scenario">空数据场景</button><button class="tool" data-action="expired-scenario">登录过期场景</button><button class="tool" data-action="demo-login">演示账号一键登录</button></div>
-      <div class="demo-banner"><strong>离线可交互原型 · 演示说明</strong><span>手机框内的宠物、设备、健康数据与社区内容全部为示例数据，不会创建真实账号、不会连接真实硬件、不产生任何费用。演示验证码 123456，点右上角「重置演示」可恢复初始数据。</span></div>
-    </section>
-    <aside class="docs" aria-label="当前页面功能说明">
-      <div class="doc-breadcrumb"><span>功能说明</span><span> / </span><span id="doc-module"></span><span class="pill">可编辑 HTML</span></div>
-      <div id="page-docs">
-<!-- =====================================================================
-【右侧功能说明编辑区】
-1. 用 VS Code、记事本等文本编辑器打开 index.html（建议 UTF-8 编码）。
-2. 搜索对应的中文页面名，例如「首页 · 宠物状态总览」。
-3. 修改该 section 内的 h2、p、li 文字，保存后刷新浏览器即可。
-4. 可以自由增加段落和列表；请勿删除或修改 section 的 id、data-page、data-group 属性。
-5. 每个 section 对应一个 App 页面，二级页面也有独立说明。
-6. 下方文字直接显示在右侧，不需要改 app.js，也不需要安装环境或重新编译。
-===================================================================== -->
-
-<!-- ===== Home · Pet status overview｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-home" data-en="Home · Pet status overview" data-page="home" data-group="home" hidden>
-<h2>首页 · 宠物状态总览</h2>
-<p class="lead">从宠物出发，看今天的整体状态。</p>
-<h3>页面构成</h3><p>品牌 Logo、消息与添加设备入口；宠物切换条（Lucky 金毛 / Milo 黑色拉布拉多 / Coco 腊肠犬 / Bobo 萨摩耶 / Hamm 哈士奇，头像为与状态动效匹配的正面卡通图，Family 宠物头像左下角带蓝色家庭标识）；状态卡（标题、状态胶囊标签、Activity / Sleep 小卡、右侧宠物状态图：Lucky / Milo / Coco 使用透明 GIF 动效，对应睡觉 / 走路 / 玩球；Bobo / Hamm 使用静态照片，随当前宠物切换，另有 AI 洞察条）；Quick Access 四个彩色圆形入口（My Pet·狗、Voice Translation·麦克风、Device·设备、Electronic Fence·围栏，图标 SVG 已内联，离线可用），标题右侧 See All 可自定义入口；Focus on Lucky 提示卡；关联设备列表。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点右上角「+」或设备区底部「+ Add Device」，打开同一个添加设备弹框（Smart Harness / Smart House，型号均为 Model 001）。</li>
-<li>选择 Smart Harness 并确认后进入参数弹框：参数以 <code>MQTT_Protocol.pdf</code> 为准（MQTT 3.1.1、Broker、Client ID、Topic、上报字段、事件与可配置上报间隔）；先选 Linked pet 关联宠物（下拉列出系统内已添加的宠物，默认当前选中），再填 IMEI 与上报间隔；添加完成后设备归属该宠物。</li>
-<li>点 Smart House 会提示「Device in production」，暂不提供后续弹框。</li>
-<li>可切换 Lucky、Milo、Coco、Bobo、Hamm 或 All Pets；点状态卡进入健康详情，点洞察条进入 AI 管家。</li>
-<li>点 Quick Access 的 Electronic Fence 入口时先在首页弹出 Fences nearby：按宠物设备当前位置列出界内或 200 m 内的候选围栏（先 Inside zone、再按距离由近到远），**每只宠物只能选一个**（行内单选，点另一行即替换），底部 Turn on fence 只有选中后才可点，点击即把所选围栏置为正在使用并进入该围栏的控制台（正在使用页面），View fences 进入围栏设置页；无候选围栏时不弹窗、直接进入围栏控制台。</li>
-<li>Quick Access 标题右侧 See All 打开设置菜单：My Pet / Voice Translation / Device / Electronic Fence / Training / Genetic Test / Events 七项可开关，最多同屏 8 个，首页按每行 4 个分两行排列；按住左侧手柄可拖拉调整顺序，顺序与显示状态随刷新保留。Electronic Fence 与 Training 为两个独立模块：前者只管地理围栏与越界预警，后者只管训练计划与训练报告，互不混用。</li>
-<li>设备区按当前宠物过滤：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices yet）、All Pets 合计 4 台。</li>
-<li>新用户首次可点设备区「Add Device」进入首次绑定流程：只支持扫码绑定（智能设备 / 基因检测盒），没有「选择已有设备」「稍后绑定」选项；必须先绑定产品、创建宠物并完成关联才能进入首页。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>新设备只写入当前浏览器的演示数据；参数为协议文档摘要，不建立真实 Broker 连接。</p><p class="from-phone">【手机框迁出】设备在线/离线状态为示例，可在设备详情中切换；首页状态卡与数值不代表真实检测结果。</p></div>
-</section>
-
-<!-- ===== Health · Data & trends｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-health" data-en="Health · Data &amp; trends" data-page="health" data-group="health" hidden>
-<h2>健康 · 睡眠首页与报告</h2>
-<p class="lead">先看昨晚，再看趋势。</p>
-<h3>硬件组合演示</h3>
-<p>在下方点选组合，左侧 App 立即切换；切换宠物会自动恢复「跟随设备」，按该宠物实际绑定设备展示数据。</p>
-<div class="doc-combo" role="group" aria-label="硬件组合演示">
-  <button type="button" data-doc-combo="auto" data-action="hb-combo" data-value="auto" aria-pressed="true">跟随设备</button>
-  <button type="button" data-doc-combo="house" data-action="hb-combo" data-value="house" aria-pressed="false">仅狗屋</button>
-  <button type="button" data-doc-combo="harness" data-action="hb-combo" data-value="harness" aria-pressed="false">仅胸背</button>
-  <button type="button" data-doc-combo="house+harness" data-action="hb-combo" data-value="house+harness" aria-pressed="false">狗屋+胸背</button>
-  <button type="button" data-doc-combo="house+harness+gps" data-action="hb-combo" data-value="house+harness+gps" aria-pressed="false">+ GPS</button>
-  <button type="button" data-doc-combo="all" data-action="hb-combo" data-value="all" aria-pressed="false">四设备全配</button>
-  <button type="button" data-doc-combo="none" data-action="hb-combo" data-value="none" aria-pressed="false">无设备</button>
-</div>
-<h3>页面构成</h3><p>按 designs 设计图重排：顶部宠物与设备（仅显示设备名与图标，不显示在线状态与电量；宠物名右侧保留单个报告历史图标，点击进入报告历史列表页） → 今日状态总结（左侧 Recovery 当日总分值，右侧睡眠评分与运动指数上下排列，下方预警提示）→ 时长统计（无模块标题，仅三张卡：在窝 11.0h 保留全天占比条；离窝/独处时长、睡眠时长统计去除柱状图，改为「较前天」增加/下降的分钟差值）→ 多样化活动数据卡 → 电子围栏使用情况（昨日开启次数 / 昨日时长 / 在栏率 / 被预警次数 / 总结）→ 训练事项总结（训练时长 / 训练评分 / 总结 / 下一步建议）→ 报告入口（仅「今日健康报告」「本周健康报告」两项，两张总结卡位于其上方）。去除重复 Hero、三项指标、覆盖卡与六维卡，活动数据卡不再显示标题；采集参数格与口径说明已移除。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点「今日健康报告」查看睡眠、活动与心肺数据；报告包含睡眠评分、昨晚概览、睡眠表现、活力与心肺卡及 AI 分析。</li>
-<li>「电子围栏使用情况」按当前宠物展示昨日开启次数、昨日时长、在栏率、被预警次数（取近期越界告警）与一段总结。</li>
-<li>「训练事项总结」取当前宠物最近一次训练记录：训练时长、训练评分、总结与下一步建议；无记录宠物显示空态。</li>
-<li>点「本周健康报告」查看七天平均值、睡眠评分双周趋势与胸背活动汇总；页内可进入趋势分析、详细数据和历史周报，趋势支持睡眠评分及生命体征切换。</li>
-<li>无设备的宠物（Bobo、Hamm）显示空状态并引导绑定设备，不显示「今日健康报告」「本周健康报告」入口。</li>
-<li>切换宠物时自动恢复跟随设备：Lucky 狗屋+胸背、Milo 仅胸背、Coco 仅狗屋、Bobo/Hamm 无设备；同一宠物下可在上方点「+ GPS」「四设备全配」演示 PRD 组合，各组合按表 3.6 显示可输出与不可输出的指标，缺失维度标为未评估并按剩余权重归一化。</li>
-<li>狗屋+胸背组合的「今日状态总结」左侧为 Recovery 当日总分值（睡眠评分与运动指数的综合分，环形显示），右侧上下排列睡眠评分与运动指数；仅胸背组合改为左侧一句话活动总结、右侧运动指数。</li><li>仅狗屋组合采用睡眠优先版式：健康首页为「昨晚睡眠评分」大卡、睡眠时长/夜间醒来/夜间躁动三卡、生命体征三卡与 AI 健康洞察；日报为 AI 睡眠报告、睡眠评分环、睡眠表现四行、生命体征三卡与 AI 分析与建议。</li><li>报告按设备组合过滤指标：仅狗屋（Coco）只输出在窝、睡眠与心肺，仅胸背（Milo）只输出步数、活动、血氧、围栏与训练；缺失侧整卡不显示，不再留「未评估」占位。</li>
-<li>健康首页保留今日健康报告与本周健康报告两个入口行；宠物卡右上角另有单个报告历史快捷图标，进入后可切换每日 / 每周报告列表并点进对应报告；手机框内为中文演示文案，右侧说明为中文。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>图表由网页组件绘制，日期切换为视觉演示；数据为演示数据，不代表真实检测或医疗判断。</p><p class="from-phone">【手机框迁出】健康指标与趋势均为示例数据，不代表真实检测或医疗判断。</p></div>
-</section>
-
-<!-- ===== AI Butler · Pet-exclusive chat｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-ai" data-en="AI Butler · Pet-exclusive chat" data-page="ai" data-group="ai" hidden>
-<h2>AI 管家 · 宠物专属对话</h2>
-<p class="lead">每个问题都围绕当前宠物。</p>
-<h3>页面构成</h3><p>以对话形式演示健康解读、状态查询与养宠建议；聊天再长，输入条始终固定在底部菜单之上。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>在顶部点宠物名切换（每只宠物各自保留对话）；消息滚动时该行固定不动。点 Clear 清空这只宠物的本地对话。</li>
-<li>输入问题发送，或点推荐问题，查看基于示例数据生成的预置回复。</li>
-<li>点「+」可为当前宠物添加四类附件：上传文件（支持 PDF、DOC、DOCX、TXT 等文档）、上传图片（从相册选择）、拍照（调用手机相机）、已就绪的 DNA 报告；报告回复会概括血统构成、遗传风险与特征。发送前可移除附件。</li>
-<li>点健康数据、专业报告或在线兽医，继续体验关联流程。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>回复来自本地规则与示例模板，未接入真实 AI 模型，不做图像识别、不解析文件内容；照片与文件只保留在当前浏览器会话。不发送任何网络请求。</p><p class="from-phone">【手机框迁出】AI 管家回复来自本地预置规则与模板，未接入真实模型，不发送网络请求。</p></div>
-</section>
-
-<!-- ===== Discover · Pet community｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-discover" data-en="Discover · Pet community" data-page="discover" data-group="discover" hidden>
-<h2>发现 · 宠物社区</h2>
-<p class="lead">分享日常，认识更多毛孩子。</p>
-<h3>页面构成</h3><p>按评审截图改为搜索栏 + 话题筛选 + 双列瀑布流卡片；卡片统一为图片轮播、标题、两行摘要与发布者信息，保留社区浏览、互动、发布与作者主页。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>顶部搜索栏按标题、副标题、作者与话题实时筛选卡片。</li>
-<li>分类胶囊可左右拖动（桌面端鼠标按住拖、手机端滑动）查看更多分类：For You / Following / Health / Training / Nutrition / Care / Grooming / Play / Adoption；最右侧圆形按钮打开 Stories 作者列表。</li>
-<li>卡片顶部为多图时每 3 秒自动轮播并带指示点；图片下方依次为标题、两行摘要、发布者头像与昵称、点赞数。</li>
-<li>点卡片进入帖子详情，支持点赞、收藏、评论、多图切换与话题聚合。</li>
-<li>右上角「+」发布图文，新内容进入信息流与个人主页；底部悬浮胶囊导航切换五大模块。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>点赞、评论、关注与图文内容保存在当前浏览器；上传图片仅保留在本次打开的会话中，不会发布到真实社区。</p></div>
-</section>
-
-<!-- ===== My · Personal homepage｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-profile" data-en="My · Personal homepage" data-page="profile" data-group="profile" hidden>
-<h2>我的 · 个人主页</h2>
-<p class="lead">个人信息、宠物与内容，都在一处管理。</p>
-<h3>页面构成</h3><p>展示当前演示账号的个人信息、社交统计、宠物入口与内容网格布局；右下角悬浮按钮进入 Online vet consultations。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点昵称右侧的编辑按钮进入编辑资料；点头像可查看大图。</li>
-<li>点 Posts 或 Followers 查看对应列表；切换 Moments、Liked 查看内容。</li>
-<li>点 My pets（数量直接写在标题后）管理宠物，点 Genetic Test 打开检测记录——红色「N new」为未查看记录数，打开列表后消失；点用户名下方的 Upgrade / Renew Membership 或右上角皇冠进入会员订阅，右上角齿轮进入设置。</li>
-<li>点右下角悬浮气泡按钮进入在线兽医咨询记录；按钮位于底部导航上方，仅本页出现。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>示例账号默认 Kevin；社交数据反映当前演示内容与互动情况，不代表真实账号。</p><p class="from-phone">【手机框迁出】会员标识为演示状态，不产生真实订阅或扣费。</p></div>
-</section>
-
-<!-- ===== Remote care · Live watch｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-monitor" data-en="Remote care · Live watch" data-page="monitor" data-group="monitor" hidden>
-<h2>远程看护 · 实时画面</h2>
-<p class="lead">演示远程陪伴，界面可操作。</p>
-<h3>页面构成</h3><p>历史页面：展示画面区、看护控制与 AI 健康快照（本期无对应设备）。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>查看示例画面与看护指标；本期无实时看护设备时显示空态。</li>
-<li>点 Listen、Talk、Play Sound 体验按钮状态与控制反馈。</li>
-<li>切换检测框显示，查看模拟识别事件；可进入宠物语言翻译或返回设备选择。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>本期设备仅 Smart Harness 与 Smart House，不含摄像头；本页作为历史内容保留，无对应设备时显示空态。画面使用项目自有图片，不调用摄像头、麦克风或真实视频服务。</p><p class="from-phone">【手机框迁出】实时画面与识别事件全部为模拟，不调用摄像头、麦克风或真实视频服务；画面为模拟。</p></div>
-</section>
-
-<!-- ===== Login · Account entry｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-login" data-en="Login · Account entry" data-page="login" data-group="login" hidden>
-<h2>登录 · 账号入口</h2>
-<p class="lead">品牌入口：Get Started 与四种登录方式。</p>
-<h3>页面构成</h3><p>MoonBack Logo 与 Get Started 主标题；Continue with Apple ID / Continue with Google / Continue with Email 三个浅灰胶囊按钮（图标与文字紧挨居中，Apple 图标为黑色）；按钮下方为「——— or ———」品牌蓝分隔线与 Use phone number instead 入口；圆形协议勾选框。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>初始页面只有三个按钮与 or 分隔线下的 Use phone number instead；点 Continue with Email 或 Use phone number instead 展开输入与验证码，可用 Back 回到按钮页。</li>
-<li>未勾选 Terms of Service 与 Privacy Policy 时，第三方登录、Get code、Sign in 均被拦截并提示。</li>
-<li>邮箱验证码：输入邮箱 → Get code（60 秒倒计时，演示码 123456）→ Sign in 进入 Get started 选择页；验证码页可切换为 +1 手机号。</li>
-<li>点 Terms of Service / Privacy Policy 查看对应协议页，返回后可继续登录。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>本地模拟登录，不创建真实账号，不发送短信或邮件；第三方登录仅演示成功态。美国市场口径：+1 区号、英文文案；第三方统一为 Apple ID 与 Google 账号登录。</p><p class="from-phone">【手机框迁出】登录页为离线演示：不创建真实账号、不发送验证码；演示码固定 123456；未勾选 Privacy Policy 与 Terms of Service 时所有登录动作都会被拦截。</p></div>
-</section>
-
-<!-- ===== Privacy Policy ｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-privacy" data-en="Privacy Policy" data-page="privacy" data-group="login" hidden>
-<h2>隐私政策</h2>
-<p class="lead">登录页 Privacy Policy 链接的目标页。</p>
-<h3>页面构成</h3><p>App 内英文协议页，按美国市场口径列出数据收集、使用与用户权利。</p>
-<h3>可交互内容</h3><ul><li>阅读要点后点返回，继续登录。</li></ul>
-<div class="callout"><h3>演示范围</h3><p>原型占位文案，非正式法律文件；CCPA/CPPA 条款待法务确认。</p><p class="from-phone">【手机框迁出】协议文本为原型占位，非正式法律文件；美国隐私口径（CCPA/CPPA）待法务确认。</p></div>
-</section>
-
-<!-- ===== Terms of Service ｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-terms" data-en="Terms of Service" data-page="terms" data-group="login" hidden>
-<h2>服务条款</h2>
-<p class="lead">登录页 Terms of Service 链接的目标页。</p>
-<h3>页面构成</h3><p>App 内英文协议页，说明账号与设备使用边界、健康数据免责说明。</p>
-<h3>可交互内容</h3><ul><li>阅读要点后点返回，继续登录。</li></ul>
-<div class="callout"><h3>演示范围</h3><p>原型占位文案，非正式法律文件；最终措辞待法务确认。</p><p class="from-phone">【手机框迁出】协议文本为原型占位，非正式法律文件；最终措辞待法务确认。</p></div>
-</section>
-
-<!-- ===== Register account｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-register" data-en="Register account" data-page="register" data-group="login" hidden>
-<h2>注册账号</h2>
-<p class="lead">演示账号创建流程。</p>
-<h3>页面构成</h3><p>提供手机号 / 邮箱、密码、确认密码与协议勾选。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>选择注册方式，填写账号与密码，确认两次输入一致。</li>
-<li>提交后完成模拟注册并进入 Get started 选择页；返回可回到登录页。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不发送验证码、不创建线上账号，表单不保存密码。</p><p class="from-phone">【手机框迁出】注册为本地模拟，不创建线上账号、不保存密码；演示验证码固定 123456。</p></div>
-</section>
-
-<!-- ===== Forgot password｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-forgot" data-en="Forgot password" data-page="forgot" data-group="login" hidden>
-<h2>找回密码</h2>
-<p class="lead">查看找回入口并提交反馈。</p>
-<h3>页面构成</h3><p>演示账号输入、验证码输入与新密码校验。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>填写手机号或邮箱，点获取演示验证码。</li>
-<li>输入显示的演示验证码与新密码，完成后返回登录。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>验证码仅供本地演示，不发送短信或邮件，不修改真实密码。</p><p class="from-phone">【手机框迁出】找回密码为本地模拟，不修改真实密码；演示验证码固定 123456。</p></div>
-</section>
-
-<!-- ===== My pets · Pet list｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-pets" data-en="My pets · Pet list" data-page="pets" data-group="home" hidden>
-<h2>我的宠物 · 宠物列表</h2>
-<p class="lead">管理每一位家庭成员。</p>
-<h3>页面构成</h3><p>展示当前演示账号下的 5 只宠物（Lucky / Milo / Coco / Bobo / Hamm），串联宠物详情、档案创建与设备关联。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点宠物卡查看详情；点 Add pet 填写新宠物信息。</li>
-<li>新增、编辑或删除后，首页与健康页的宠物选择同步更新。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>宠物信息保存在当前浏览器；删除前需确认，并解除演示设备关联。</p></div>
-</section>
-
-<!-- ===== Pet profile · Add & edit｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-pet-edit" data-en="Pet profile · Add &amp; edit" data-page="pet-edit" data-group="home" hidden>
-<h2>宠物档案 · 新增与编辑</h2>
-<p class="lead">按评审截图重做的 Add Pet 表单。</p>
-<h3>页面构成</h3><p>改为 3 标签步骤卡：① 绑定设备（扫码绑定 / 选择已有设备 / 稍后绑定）；② 基本信息（犬种图卡 + 名称选择、双列 10 个字段，新增下次疫苗接种时间）；③ 上传图片（8 角度照片）→ 完成提示 → 进入首页。顶部标签可点击跳回前一步。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>步骤①：选择 Scan 后点 Scan QR code 自动填入示例 IMEI；标题与说明已改为「Scan a device or genetic test box」，可扫描设备或基因检测盒；选择 Use an existing device 从下拉中挑选，若设备已绑定其他宠物会弹框询问是否变更归属；也可选择 I&rsquo;ll link a device later 跳过。</li>
-<li>选中 Smart Harness 后才出现 Enable shock module 开关，默认关闭；打开须先在免责声明中点 I agree &middot; Enable，取消 / 关闭弹框则保持关闭，关闭开关无需再确认。保存后写入设备，设备详情可见 Shock module 状态。</li>
-<li>步骤②：点 Small / Medium / Large 快速筛选，切换对应尺寸的犬种卡片；点犬种图卡自动填入 Breed；字段校验要求必填 Pet name 与 Weight。</li>
-<li>步骤②底部新增 Health conditions：7 项既往健康/疾病 Yes / No（Heart disease、Epilepsy、Neurological disorder、Severe cardiovascular problem、Recent major surgery、Acute injury or illness、Pregnancy）+ Other condition 文字说明；下方 Allow shock module · AI advice 根据是否勾风险项给出建议（有风险/有文字说明 → Not recommended，全部 No 且无其他说明 → No risk flag），仅建议、不覆盖步骤①的用户同意与免责声明。保存时写入宠物档案。</li>
-<li>步骤③：点虚线图片框选择本地图片预览；新增宠物须集齐 8 张照片才能保存，编辑已有宠物不重复该要求。</li>
-<li>点 Save &amp; Finish 后显示 All set! 完成页，点 Go to Home 进入首页；设备绑定 / 归属变更在保存时生效。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>照片仅保存在当前浏览器会话，通过 blob URL 预览，不上传服务器；犬种图片使用现有示例狗图，只用于演示选择交互。App 内文案按项目口径为英文，参考截图为中文界面。</p></div>
-</section>
-
-<!-- ===== Pet details｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-pet-detail" data-en="Pet details" data-page="pet-detail" data-group="home" hidden>
-<h2>宠物详情</h2>
-<p class="lead">围绕一只宠物查看信息与设备。</p>
-<h3>页面构成</h3><p>聚合宠物基本信息、事件档案入口、关联设备与编辑入口。关联设备按本宠物过滤：Lucky 2 台、Milo 1 台、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices linked yet.）。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>编辑信息、进入健康页、查看事件档案（Events）。</li>
-<li>Events：进入该宠物的事件档案（疫苗、用药、健康、生活、异常）；Genetic Test：跟进基因检测进度并在线查看报告。</li>
-<li>点关联设备查看详情；删除宠物前需确认，删除后返回宠物列表。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>进入某只宠物的详情即把当前宠物切为该宠物，后续健康页与 AI 页沿用此上下文。</p></div>
-</section>
-
-<!-- ===== Genetic Test｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-genetic" data-en="Genetic Test" data-page="genetic" data-group="health" hidden>
-<h2>基因检测</h2>
-<p class="lead">扫码盒子，跟进检测状态，在线查看报告。</p>
-<h3>页面构成</h3><p>顶部宠物切换条可直接切换宠物；按当前宠物展示基因检测记录，状态分为 Sample submitted（送检中，submitted）、Testing in progress（检测中，只读）、Report ready（报告可查看）。示例记录 3 条：Lucky 2 条（Report ready / Sample submitted）、Bobo 1 条（Testing in progress）。</p>
-<p>健康二级页：本页隐藏底部标签栏，含 New Genetic Test 与 Genetic Test Report；用左上角返回箭头回到上一页。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点右上角「+」新增检测：扫码 → 宠物基本信息（可编辑）→ 确认生成 submitted 记录。</li>
-<li>送检中状态可录入运单号；检测中状态不可编辑；Report ready 后可在线查看 Genetic Test Report。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>示例宠物共 5 只：Lucky、Milo、Coco、Bobo、Hamm；仅 Lucky 与 Bobo 有基因检测记录，其余宠物进入本页显示空状态。两个 Simulate 按钮用于演示状态推进，并非真实送检；数据仅保存在本地。报告为示例，不构成医疗诊断。</p></div>
-</section>
-
-<!-- ===== New Genetic Test｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-genetic-new" data-en="New Genetic Test" data-page="genetic-new" data-group="health" hidden>
-<h2>新增基因检测</h2>
-<p class="lead">两步完成送检登记。</p>
-<h3>页面构成</h3><p>第 1 步 Scan kit 扫描盒子二维码；第 2 步 Pet info 展示宠物基本信息并可编辑。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点 Scan QR code 生成盒子编号并进入信息确认页。</li>
-<li>核对或修改宠物信息后点 Confirm &amp; create record，生成 submitted 记录并返回列表。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>扫码为模拟动作，不调用摄像头；盒子编号为示例值。</p></div>
-</section>
-
-<!-- ===== Genetic Test Report｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-genetic-report" data-en="Genetic Test Report" data-page="genetic-report" data-group="health" hidden>
-<h2>基因检测报告</h2>
-<p class="lead">在线查看宠物基因检测报告。</p>
-<h3>页面构成</h3><p>展示血统构成、遗传健康风险与特征三部分，并显示报告编号与生成日期。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>在报告就绪的检测记录中点 View Genetic Test Report 进入。</li>
-<li>点 Back to Genetic Test 返回检测列表。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>报告内容为示例数据，仅供演示，不构成兽医诊断。</p></div>
-</section>
-
-<!-- ===== My devices｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-devices" data-en="My devices" data-page="devices" data-group="home" hidden>
-<h2>我的设备</h2>
-<p class="lead">查看已绑定的演示设备。</p>
-<h3>页面构成</h3><p>展示设备名称、类型、连接状态、电量与关联宠物。共 4 台：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 1 台（House）；Bobo 与 Hamm 无设备。列表汇总全部设备，不按宠物分栏。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>切换 All Devices / Harness / House 筛选。</li>
-<li>点设备查看详情，点 Add device 模拟绑定。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>设备来自本地演示数据，不做蓝牙或局域网扫描。</p></div>
-</section>
-
-<!-- ===== Add device｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-device-add" data-en="Add device" data-page="device-add" data-group="home" hidden>
-<h2>添加设备</h2>
-<p class="lead">从选择类型到完成绑定。</p>
-<h3>页面构成</h3><p>通过简化表单演示设备添加与宠物关联。首页添加入口（右上角「+」与设备区「+ Add Device」）统一走弹框流程；本页为完整表单入口，从设备列表底部按钮、宠物详情「Link device」等进入。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>设备类型只有 Smart Harness 与 Smart House（均为 Model 001）。</li>
-<li>填写设备名称与演示编号，选择关联宠物后提交。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>绑定成功后设备列表与首页立即同步；不连接真实硬件。</p><p class="from-phone">【手机框迁出】设备绑定为本地模拟，不扫描也不连接真实设备。</p></div>
-</section>
-
-<!-- ===== Device details｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-device-detail" data-en="Device details" data-page="device-detail" data-group="home" hidden>
-<h2>设备详情</h2>
-<p class="lead">从设备入口继续相关能力。</p>
-<h3>页面构成</h3><p>展示单台设备的状态与关联关系。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>切换模拟在线 / 离线，修改关联宠物。</li>
-<li>Smart Harness 可进入电子围栏与历史轨迹；两台设备都可查看健康数据与固件升级。</li>
-<li>查看固件升级，或确认解绑。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>状态切换只影响本地演示；解绑不影响真实设备。</p><p class="from-phone">【手机框迁出】设备在线状态、电量与升级均为本地模拟，不下发任何指令到硬件。</p></div>
-</section>
-
-<!-- ===== Get started · Choose a path｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-setup-choice" data-en="Get started · Choose a path" data-page="setup-choice" data-group="login" hidden>
-<h2>开始使用 · 路径选择</h2>
-<p class="lead">新注册或登录后、绑定设备前的必经页：二选一决定起步方式。</p>
-<h3>页面构成</h3><p>标题 How would you like to start? 与两张入口卡：Bind a device（设备图标）、Join a family（房子图标），底部一行提示可稍后在 My Family 处理。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点 Bind a device 进入原有的首次开箱绑定流程（扫码 / SN → 绑定账号 → 宠物档案 → 照片 → 首页）。</li>
-<li>点 Join a family 进入「加入家庭」页，输入邀请码或用输入框右侧扫码按钮回填后加入，完成后进入 My Family。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>选择仅决定演示路径，不创建真实账号、不发送邀请码；两条路径均沿用既有流程，不改动绑定规则。</p></div>
-</section>
-
-<!-- ===== New-user device binding · First-time setup｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-device-bind" data-en="New-user device binding · First-time setup" data-page="device-bind" data-group="home" hidden>
-<h2>新用户设备绑定 · 首次开箱</h2>
-<p class="lead">在 Get started 选择页点 Bind a device 后进入；扫描产品绑定码 → 绑定账号 → 建立宠物档案 → 关联产品与宠物 → 进入首页。</p>
-<h3>页面构成</h3>
-<p>新用户首次开箱流程，步骤①提供两种取号方式：扫码，或手动输入产品标签上的 SN 码；步骤②宠物档案区分 Dog / Cat 并标注必填项；没有「选择已有设备」「稍后绑定」选项；必须完成产品绑定与宠物关联才能进入首页。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>第 1 步：点 Scan QR code 模拟扫码，或在输入框填写 SN 码后点 Confirm，两种方式二选一；未确认前下方不显示任何产品信息，确认成功后下方才出现产品图片、产品名称与 SN 号，可点 Change 重新扫码或重新输入。</li>
-<li>第 2 步：点 Bind to account，把产品绑定到当前账号，产品出现在 My Devices 中。</li>
-<li>第 3 步：填写宠物档案——Type 置于表单最上方，可选 Dog / Cat（默认 Dog），切换后下方尺寸筛选与犬种区随之联动；Pet name、Type、Breed、Age、Sex、Weight、Height 前七项为必填，标签后带红色 * 标识；Emotional history、Owner、Contact、Next vaccination 为选填。选 Cat 时犬种图卡暂不提供，直接手填 Breed。</li>
-<li>第 4 步：Photos 改为普通图片上传，不区分前后左右角度，最多 12 张、也可一张不传（0 张即可继续）；点 Finish setup 显示「绑定成功」完成页，并自动 5 秒倒计时回到首页，也可点 Go to Home 立即进入。</li>
-</ul>
-<div class="callout"><h3>与 Add Pet 的区别</h3><p>Add Pet 面向已有宠物的用户：可以扫描新设备、从已有设备列表中选择，或选择 I&rsquo;ll link a device later 跳过；新用户设备绑定只能扫码，且必须绑定账号、创建宠物并关联产品，不能跳过。</p></div>
-<div class="callout"><h3>演示范围</h3><p>扫码、SN 校验、绑定与照片上传均为本地模拟，不连接真实硬件（SN 码任意填写即视为有效）；照片仅保留在当前会话，重置演示后清空。</p><p class="from-phone">【手机框迁出】设备绑定为本地演示数据，不扫描也不连接真实设备。</p></div>
-</section>
-
-<!-- ===== Pet language translation｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-translation" data-en="Pet language translation" data-page="translation" data-group="monitor" hidden>
-<h2>宠物语言翻译</h2>
-<p class="lead">暖橙 + 品牌蓝双色录音翻译页：单条模式栏、完整状态链与历史联动。</p>
-<h3>页面构成</h3><p>Translation Mode 合并为一条：默认左 Human、右 Dog，中间圆形按钮内为上下两个箭头——上方蓝色从左指向右、下方浅色从右指向左，点击翻转方向；方向与 Dog / Cat / Human 文字均已移除，仅保留图标（猫为猫脸图标）。当前宠物区右侧以浅色小图标显示另一物种（Dog 旁浅粉猫脸、Cat 旁浅橙犬形），选中的主图标居中，提示可点击切换；点宠物图标在 Dog / Cat 之间切换，方向保持不变；仅 Human → Pet 时下方常驻输入框（占位提示「您也可以直接打字输入」的英文口径），输入文字后点 Translate 生成模拟宠物语。中央大录音按钮带呼吸光晕与极简爪印装饰；录音中输入框实时显示模拟转写；结果以气泡卡展示并支持模拟播放。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>进入页面不再自动弹权限；点主按钮才触发麦克风权限引导，允许后开始录音，录音文字实时写入输入框；再点结束依次进入 Analyzing audio... / Generating interpretation...，生成后自动存入历史。</li>
-<li>每条历史支持播放（重听）、Save（弹出「Set sound title」输入框，提示保存后可用于电子围栏声音提醒）、删除；保存成功后该条 Save 变为不可点击的 Saved；保存的声音可在围栏 Voice 区点 Saved 选用；空态为插画卡 + Start Recording 引导。方向标签改为不含文字的图标组合（人像／狗／猫 + 箭头），覆盖 Human→Dog、Human→Cat、Cat→Human、Dog→Human 四种方向；结果卡与历史卡按方向分别用暖橙、粉、淡紫、淡蓝底色区分。</li>
-<li>点宠物卡片在 Dog / Cat 之间切换，当前方向保留；点中间双箭头按钮翻转方向，左右图标互换。仅 Human → Pet 时常驻输入框；输入文字后点 Translate 生成模拟宠物语并写入历史。录音中切换会提示先结束录音。</li>
-<li>图标：切换按钮改为上下两条内联 SVG 箭头（上蓝右向、下浅左向），Dog / Human / Cat 图标取自 Font Awesome v5 实体库（dog / user-alt / cat），SVG path 内联进 app.js，不依赖 CDN、不额外加载字体；空态插画中的宠物剪影随选中宠物切换。配色：宠物与操作用暖橙主色，「人类」方向图标、播放按钮、View Pet Health Report 等跨模块入口用 Logo 蓝（#2165b0）；页面另有右上冷色 / 左下暖色低透明度晕染，混合但不抢主体。</li>
-</ul>
-<div class="callout"><h3>状态演示（仅原型）</h3><p>下方按钮用于演示异常状态，不影响真实流程。</p><div class="doc-demo-row"><button data-action="trans-demo" data-value="nosound">无声音</button><button data-action="trans-demo" data-value="error">权限失败</button><button data-action="trans-demo" data-value="idle">恢复空闲</button></div></div>
-<div class="callout"><h3>演示范围</h3><p>不申请真实麦克风、不采集声音，翻译结果为预置示例；仅供原型演示。</p><p class="from-phone">【手机框迁出】语言翻译为本地模拟，不访问麦克风、不采集声音、不生成真实语音；异常状态需通过右侧「状态演示」手动触发。</p></div>
-</section>
-
-<!-- ===== Electronic fence｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-fence" data-en="Electronic fence · Live view" data-page="fence" data-group="home" hidden>
-<h2>电子围栏</h2>
-<p class="lead">设备主页：地图、围栏范围与宠物位置。</p>
-<h3>页面构成</h3><p>标题栏左侧返回、中间显示<b>当前生效围栏的名称</b>（无围栏时回退 Electronic Fence），右侧依次是<b>关闭按钮（电源图标）</b>与齿轮（Manage fences 入口）；其下为宠物与设备状态（电量百分比前带电池图标，不显示 Live 徽标）；主区为地图，叠加围栏范围、生效围栏名称与宠物位置，不显示 Updated 时间；下方是围栏告警开关（仅有开关与当前围栏，不显示数量／Manage 行）、五个控制入口，再往下是<b>最近预警记录 Recent alerts</b>（每条含等级 L1–L4、预警原因、预警措施与时间），末尾是 History 入口。本页隐藏全局底部导航。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>进入本页不再自动弹提示；附近围栏的开启提示改到首页点 Electronic Fence 时弹出（Fences nearby：单选一行 → Turn on fence／View fences），进入本页即为已选定的围栏控制台。</li>
-<li>地图上方不再出现「附近围栏」提示卡：附近围栏的发现与开启统一在首页入口弹窗完成，控制台只呈现当前生效围栏，避免同一件事在两个位置重复提示。本模块只处理常规围栏；训练围栏与训练计划已拆到 Training 模块。</li>
-<li>切换宠物（默认第一只）：点顶部宠物卡打开 Switch pet，每行显示该宠物<b>正在使用的围栏名称＋在围栏内的状态</b>（Inside zone 绿／Outside zone 红）；没有正在使用的围栏时显示 Fence off 并给出 Choose fence 按钮（点击切到该宠物并进入围栏设置页去选）；未绑定设备的宠物显示 No device；当前宠物行带 Current 标记。</li>
-<li>点围栏开关可启停当前围栏，关闭只保留范围不再告警。</li>
-<li>标题栏右侧关闭按钮：点击先二次确认（Turn off this fence? · 说明该围栏将停止看护该宠物），确认后关闭当前围栏并弹出使用报告；报告里点 Done 或右上角 ×，关闭后直接进入围栏管理页（Manage fences）。报告内的 Turn alerts back on 可一键恢复，恢复时不跳转。</li>
-<li>Find pet：选响铃时长，进入找宠模式，地图定位点变脉冲并显示倒计时。</li>
-<li>Listen：选录音时长，设备录音上传后生成一条语音片段（半实时，非通话）。录音不再在控制台单独列出，控制台下方改为展示最近预警记录。</li>
-<li>最近预警记录（Recent alerts）：按时间倒序最多 3 条，左侧是等级胶囊（L1 浅橙／L2 橙／L3、L4 红），中间粗体为<b>预警原因</b>（Near boundary／Left the zone／Moving away／Far away ＋ 距边界米数），下面一行是<b>预警措施</b>与该次时间（如 Push + Vibrate · Yesterday · 18:02）。数据按当前宠物过滤。</li>
-<li>Talk：按住说话（最长 10 秒），松开提示已发送、设备播放中。</li>
-<li>Vibrate：节奏（短／长／双）＋次数 1–5，另有召回快捷项。</li>
-<li>Shock：默认关闭，需完成 3 步准入（风险说明→体型与训练阶段→确认不能替代实体围栏），开启后可选档位与时长，执行后锁定 5 秒。</li>
-</ul>
-<h3>分级预警与动态升降级（方案说明）</h3>
-<p>按宠物与围栏边界的距离分四级，越远级别越高：L1 Near boundary（默认 3 m）、L2 Left the zone（默认 10 m）、L3 Moving away（默认 15 m）、L4 Far away（默认 20 m）；阈值可在编辑页 3–2000 m 自设。每级触发哪些 Action（Push／Vibrate／Voice／Shock）由用户在编辑页自行设置，L1／L2 默认开启且不可关闭，L3／L4 默认关闭、可自由开关。</p>
-<p>升降级按宠物「收到预警后的行为」动态调整：若在 60 s 窗口内持续向围栏靠近（距离变化超过 5 m、连续两次），预警等级降一级；若持续远离则升一级。每次只调一级、1 s 节流，并自动跳过已关闭的等级；自动升档永不触发电击（Shock 仅可手动执行）。地图 meta 行的等级胶囊以 L0 Inside／L1–L4 与 ↑／↓ 箭头显示当前级别及变化方向。</p>
-<h3>离开模式提醒（方案说明）</h3>
-<p>当宠物长期在围栏外（离边界 &gt;50 m）、且持续与主人手机保持近场（&lt;5 m，通过授权手机定位＋宠物设备定位＋BLE 近场综合判断，说明是主人带宠外出而非走失）达 10 分钟，App 弹窗提醒 Still need this fence?：Keep fence on 保留；忽略或点 Later 记为一次无确认，最多提醒 3 次，3 次均无确认则自动把该围栏关为草稿并提示。回到 50 m 内重新计时；提醒状态行显示 Away 倒计时与第几次提醒。</p>
-<h3>围栏数量与自动匹配（方案说明）</h3>
-<p>App 端围栏数量不限，设备端最多存储 4 个。系统按宠物设备当前位置自动匹配最近的围栏：目标围栏未在设备端则后台自动下发；已在设备端且版本一致则直接调用；版本不一致则自动更新后使用。下发、更新、槽位淘汰与围栏切换全程无感，不弹窗、不显示进度、不需要用户手动同步，仅失败时才在顶部横幅提示重试。编辑围栏会使版本号自增，下次匹配到时自动更新。完整判断规则见《电子围栏规则》第六章。</p>
-<h3>提示框一览</h3>
-<p>本模块共 9 种提示，按出现时机排列；手机框内按「出现时机」操作即可复现。</p>
-<ul class="doc-prompts">
-<li><span class="pg pg-modal">弹窗</span><b>Fences nearby</b>｜首页点 Electronic Fence，且该宠物有界内或 200 m 内未启用的围栏 → 行内单选（每只宠物只能选 1 个）；Turn on fence 未选中时禁用，点击后把所选围栏置为正在使用并直接进入该围栏的控制台页面，View fences 进围栏设置页；无候选不弹、直接进控制台。</li>
-<li><span class="pg pg-modal">弹窗</span><b>Fence turned off · Usage report</b>｜关闭正在使用的 In use 围栏 → 提示关闭成功并弹出使用报告：Active time／Out-of-zone alerts／Alerts sent／Last alert，底部 Turn alerts back on 可一键恢复。</li>
-<li><span class="pg pg-modal">弹窗</span><b>Still need this fence?</b>｜宠物离栏 &gt;50 m 且与授权手机 &lt;5 m 持续 10 分钟 → Keep fence on 保留并停止提醒；Later 或忽略记 1 次无确认，满 3 次自动关为草稿。</li>
-<li><span class="pg pg-banner">横幅</span><b>同步失败</b>｜下发／更新 ACK 超时或失败 → 卡片顶部 N fences failed to sync，点进围栏可重试；成功时全程不提示。</li>
-<li><span class="pg pg-modal">弹窗</span><b>Shock 三步准入</b>｜首次开启电刺激 → 风险说明 → 体型与训练阶段 → 确认不能替代实体围栏，三步全过才可启用。</li>
-<li><span class="pg pg-modal">弹窗</span><b>删除围栏</b>｜编辑页点右上垃圾桶 → 二次确认后从设备移除并返回列表。</li>
-<li><span class="pg pg-modal">弹窗</span><b>保存预警方案</b>｜编辑页点 Save current → 输入方案名（≤20 字符）保存，之后可在 Select a warning plan 中套用或删除。</li>
-<li><span class="pg pg-toast">轻提示</span><b>操作结果</b>｜启停、切换、报告恢复等即时反馈（Fence alerts on／off、「旧围栏名」turned off · one fence per pet、Fence alerts off — no confirmation after 3 reminders），约 2 秒自动消失。</li>
-<li><span class="pg pg-empty">空态</span><b>Location device required</b>｜当前宠物未绑定智能胸背 → 空态说明＋Add device，不显示围栏列表。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>地图、定位、语音与指令均为本地示意，不下发真实指令；升降级由模拟位置随时间变化触发。离开模式用控制台的 Away mode 开关模拟「主人带宠外出」，计时以 60× 加速演示（10 分钟≈10 秒），可实测三次提醒与自动关闭。</p><p class="from-phone">【手机框迁出】找宠／监听／对讲为演示状态流转，不产生真实音频。</p></div>
-</section>
-
-<!-- ===== Manage fences｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-fences" data-en="Manage fences" data-page="fences" data-group="home" hidden>
-<h2>围栏管理</h2>
-<p class="lead">多围栏列表与下发同步状态。</p>
-<h3>页面构成</h3><p>顶部为宠物切换条（圆形头像＋名字，选中态蓝圈蓝字）；下方统计头三格：In use（当前生效的围栏，最多 1 个，带设备图标；<b>数字可直接点击，跳到该围栏的正在使用页</b>）／Active（已启用的围栏数）／Total（该宠物全部围栏数）；中部为围栏卡片，每行只有名称、形状／面积与右侧启停开关，不显示同步状态或更新时间，正在使用的围栏以蓝色描边＋浅蓝底＋加粗名称＋设备图标加重显示，默认最多 4 张；底部为最近越界告警与 History 入口（每次开启围栏的会话记录）。本页隐藏全局底部导航，末端以 Back to live view 返回控制台。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点头像切换宠物，围栏列表随之刷新；该宠物无设备时显示 Location device required 空态。</li>
-<li>点行内名称区域进入编辑页；开关直接在行右侧完成启停，无需进入编辑页。</li>
-<li>每行右侧为启用／关闭开关：打开即启用并在后台下发，关闭即停用并降为草稿；关闭正在使用的 In use 围栏时，提示 Fence alerts off 并弹出该围栏的使用报告（Active time／Out-of-zone alerts／Alerts sent／Last alert），报告中可一键 Turn alerts back on。</li>
-<li>越界告警标注 hdop，精度差的一条直接标出 low accuracy。</li>
-<li>围栏超过 4 个时列表只展示前 4 张，点 Show N more 展开全部围栏并出现搜索栏，按名称筛选；Show less 收起。</li>
-<li>In use 同一时刻只有一个：取第一个已启用且已同步到设备的围栏（本月示例为 Home zone）；该行以蓝色描边、浅蓝底、加粗名称和设备图标整体加重显示，名称右侧带「In use」动态标识（5px 蓝色脉冲点，1.5 s 呼吸）。</li>
-<li>卡片副行显示围栏形状与面积；训练围栏与训练计划已拆到 Training 模块，本页不再出现 Training 类型或训练时间。</li>
-<li>同一宠物同一时刻只能启用 1 个围栏：打开某行开关时，若该宠物已有启用的围栏，系统自动把它关掉并降为草稿，提示「“旧围栏名” turned off · one fence per pet」；列表里因此不会出现两行同时为开。多只宠物各自独立，互不影响。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>同步状态与告警为本地演示，不代表真实设备。</p><p class="from-phone">【演示器行为】刷新页面时示例围栏（Lucky 6 个、Milo 1 个）的启停与同步状态会回到初始态（Retry sync 恢复），自己新建的围栏保持不变。</p></div>
-</section>
-
-<section class="doc-page" id="doc-fence-edit" data-en="Fence editor" data-page="fence-edit" data-group="home" hidden>
-<h2>围栏编辑</h2>
-<p class="lead">在地图上画范围并按规则校验。</p>
-<h3>页面构成</h3><p>顶部为宠物选择（无智能胸背的宠物灰显）；地图上只有 4 个顶点手柄；其下依次为名称、Warning 开关（开启后先显示方案选择区，选择或新建方案才展开 L1–L4 四级设置）、底部单个 Save 按钮；删除在右上角垃圾桶图标（仅编辑已有围栏时出现），点击弹确认框。本页只编辑常规围栏；训练围栏与训练计划已拆到 Training 模块。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>只支持 4 点手绘：拖动 4 个顶点改变形状，边自交叉或超过 50 km² 时保存置灰并给出原因。</li>
-<li>顶部切换宠物即为该宠物新建围栏；选择没有智能胸背的宠物会弹出提示，并可直接去添加设备。</li>
-<li>开启 Warning 后先显示方案选择区：下拉框（默认 Select a warning plan，选项为已保存方案）＋ 文字 or ＋ 按钮 Add a new plan。点 Add a new plan 或选中已有方案，才展开下方预警级别设置；关闭 Warning 再开、或重新进入编辑页时回到方案选择态。</li>
-<li>预警分 L1–L4 四级（Near boundary／Left the zone／Moving away／Far away）：L1／L2 默认开启且开关锁定不可关闭，L3／L4 默认关闭、可自由开关，关闭某级时隐藏其动作区且等级判断自动跳过；四级名称均可编辑（≤24 字符，留空回退默认名）。</li>
-<li>每级可多选 Action（Push／Vibrate／Voice／Shock），勾选哪个，其正下方才展开该动作独立参数区，遵循 PRD 与 MQTT 协议：Vibrate＝节奏 short／long／double ＋ 次数 1–5 ＋ 离栏距离／间隔（默认 5 m／5 min）；Shock＝档位 1–3 ＋ 时长 100–3000 ms（3 档 ≤1000 ms、两次间隔 ≥5 s）＋ 离栏距离／间隔（默认 10 m／10 min，未过三步准入时灰显）；各动作参数互不影响。</li>
-<li>Save 保存围栏且沿用当前启用状态：新建围栏保存即启用（不占用设备槽位、不立即下发），编辑已启用围栏保持启用、编辑未启用围栏保持未启用；实际下发由「按宠物位置自动匹配到该围栏」在后台完成。启用状态也可在围栏列表右侧开关或首页弹窗里改。</li>
-<li>拖动 4 个顶点时，四边形中央实时显示当前面积（白色胶囊），随形状变化更新数字与位置；拖动框内部可整体移动四边形，越界自动限位。</li>
-<li>地图可用鼠标滚轮以指针位置为中心缩放（1×–2.8×）；放大后仍可拖动顶点或整体移动，面积按原始坐标计算。</li>
-<li>地图右上角搜索按钮默认折叠，点击展开搜索框；可按示例地点切换，底图名称、底色与道路随之更新。选中地点或点击地图其他位置自动折叠。</li>
-<li>Vibrate／Shock 参数区各可添加语音：选择音频文件、录音，或点 Saved 选用从宠物语言翻译保存的声音；生成条目后可试听或移除。</li>
-<li>Warning 区可将当前设置 Save current 存为方案；点方案即套用，× 删除。方案随围栏一起保存。</li>
-<li>面积小于 2,000 m² 可保存，但提示定位漂移可能误报。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>面积为示意换算（绘图区 = 1 km × 1 km），不用于真实地理计算。</p><p class="from-phone">【演示器行为】地点搜索、音频文件与录音均为离线演示，不接地图服务、不上传音频；桌面端滚轮模拟手势缩放。</p></div>
-</section>
-
-<!-- ===== History｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-history" data-en="History · every fence session" data-page="history" data-group="home" hidden>
-<h2>历史记录</h2>
-<p class="lead">每次开启围栏都会留下一条会话记录。</p>
-<h3>页面构成</h3><p>进入口在围栏控制台与围栏列表底部，入口名为 History。页面按时间倒序列出该宠物的每次会话卡：右侧为围栏名，下一行为日期＋起止时间＋时长；卡片下方三行分别是 Location（地点与越界距离）、Alerts（本次告警次数与最高等级）、Report（Usage report）。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>Location 行点击进入 Location history（该次活动的轨迹示意页）。</li>
-<li>Alerts 行点击弹出 Session alerts，逐条列出本次会话的告警时间与触发的动作等级；本次无告警时显示 No alerts during this session。</li>
-<li>Report 行点击弹出 Usage report：Active time（本次生效时长）、Alerts sent（告警下发次数）、Out of zone（越界距离）三格；下方是一段 1–2 句会话总结，说明越界表现、动作是否起效与下次建议。训练记录与评分已拆到 Training 模块。</li>
-<li>最高等级达到 L3 时 Alerts 行数值转为红色，便于快速扫出严重会话。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>会话记录为本地示例数据（Lucky 2 条、Milo 1 条），不接设备、不随时间新增。</p><p class="from-phone">【演示器行为】点击任一行只做前端展示，不产生真实轨迹文件或报告导出。</p></div>
-</section>
-<section class="doc-page" id="doc-events" data-en="Events" data-page="events" data-group="home" hidden>
-<h2>事件记录</h2>
-<p class="lead">每只宠物一份事件档案：疫苗、用药、健康、生活、异常都能记录与安排。</p>
-<h3>页面构成</h3><p>顶部宠物切换条；Upcoming / History 两个 Tab；类型筛选胶囊（All 与 Vaccine、Medication、Health、Lifestyle、Abnormal、Other）。Upcoming 每行是类型图标 + 标题 + 规则或备注 + 右侧到期状态（Today 橙、Overdue 红）与 ✓ 打卡；History 按时间倒序显示 Done / Skipped。</p>
-<h3>可交互内容</h3><ul>
-<li>Upcoming：一次性事件显示日期与时间；重复事件显示规则（每日 / 每周 / 每月 / 每年、每 N 个周期、每天多个时间点、重复 X 天或指定多个日期 On dates）；疫苗的每个 Next due 各占一行。</li>
-<li>点行进入事件详情；点右侧 ✓ 直接完成当前一次（重复事件写入一条 occurrence 记录；疫苗为顺延一年并新增一条接种记录）。</li>
-<li>右上 + 新建事件；History 可按类型筛选；Bobo / Hamm 无事件时显示空态，可直接新增（Events 不依赖设备）。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>事件与打卡记录仅保存在本地，不推送真实提醒；异常事件（Out of zone、Battery low、Sleep insight、Heart rate high、Recall completed）与疫苗、用药为演示种子，不由设备或医疗系统自动生成。</p></div>
-</section>
-
-<!-- ===== Event detail｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-event-detail" data-en="Event details" data-page="event-detail" data-group="home" hidden>
-<h2>事件详情</h2>
-<p class="lead">一只宠物的一条事件：规则、下次时间、备注与打卡记录。</p>
-<h3>页面构成</h3><p>顶部类型图标 + 标题 + 类型标签（Done / Skipped、Auto）；信息卡列出 Pet、When 或 Repeat、Duration / Dates、Next、Next due（多个日期逐行）、Dose、Vet / clinic、Symptoms、Reminder、Source；Notes 单独一张卡；重复事件再显示 Recent 打卡记录。</p>
-<h3>可交互内容</h3><ul>
-<li>重复事件：Mark done（记录当前 occurrence）、Skip、Snooze 1 day。</li>
-<li>一次性事件：Mark done / Skip；疫苗且含 Next due 时显示 Record booster，点击后新增一条今天的接种记录（顺延一年写入新记录），并把所点的那条 Next due 从原记录移出；列表行右侧 ✓ 同口径。</li>
-<li>底部 Edit 进入编辑页，Delete 二次确认后删除该事件及其打卡记录。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>打卡与顺延只更新本地演示数据，不写入设备或医疗系统。</p></div>
-</section>
-
-<!-- ===== Event edit｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-event-edit" data-en="New / Edit event" data-page="event-edit" data-group="home" hidden>
-<h2>新增 / 编辑事件</h2>
-<p class="lead">单页表单，一次性与重复事件共用。</p>
-<h3>页面构成</h3><p>字段顺序：Pet（默认当前宠物）、Type（Vaccine / Medication / Health / Lifestyle / Abnormal / Other 六项胶囊）、Title、Repeat 分段（One-time / Repeat）、时间或重复规则、类型专属字段、Reminder、Notes。</p>
-<h3>可交互内容</h3><ul>
-<li>One-time：Date 必填，Time 选填。</li>
-<li>Vaccine 的 Next due date &amp; time 可增删多条（最多 8 条），每条同时选日期与时间；Upcoming、详情、行副标题与 Booster 顺延均带时间，旧的单日期数据仍兼容。</li>
-<li>Reminder 新增 15 minutes before、1 hour before 与 Custom：自定义可填提前 X 分钟／小时／天，详情页显示实际值；旧提醒选项仍兼容。</li>
-<li>Vaccine 仅在 Repeat 模式下显示 Next due date &amp; time；One-time 模式下隐藏该区块，其他字段与 Repeat 选项不变。</li>
-<li>Repeat 的 Times 仅 Medication 可增删多个时间点；其他类型固定一个时间，无 Add time 与删除按钮。</li>
-<li>Repeat：Frequency（Daily / Weekly / Monthly / Yearly）+ Every N；Weekly 可选多个星期；Times 可添加/删除最多 8 个时间点（默认 1 个）；Ends 三选 Never / After X days / On date；On date 可添加/删除多个日期（最多 8 个），重复只落在这些日期的 Times 时间点上。</li>
-<li>类型联动：Vaccine 显示 Next due（可添加/删除多个日期，最多 8 个，每个日期在 Upcoming 各占一行）/ Dose / Vet clinic，Medication 显示 Dose，Health 显示 Symptoms；Reminder 为 No reminder / On due / 1 day before / 3 days before。</li>
-<li>保存后回到 Events 列表并 toast；编辑重复事件只改规则，不改已有打卡记录。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>内容只归属所选宠物；不校验真实医疗周期。</p></div>
-</section>
-
-<section class="doc-page" id="doc-training" data-en="Training · plans &amp; reports" data-page="training" data-group="profile" hidden>
-<h2>训练</h2>
-<p class="lead">训练计划与训练报告互相独立，报告在每次训练结束后自动生成。</p>
-<h3>页面构成</h3><p>顶部为训练概览（Sessions／This week／Best score）；其下为计划卡区，每张卡标题下显示宠物名与计划起止日期、已训练／总训练次数（未结束如 3 / 12 sessions；已结束计划按全部完成显示，如 12 / 12 sessions）；计划名右侧为 Copy 复制图标（复制为今天起的新计划）；未结束卡右上角为 Edit 铅笔图标（进计划编辑页），按钮区为 Pause／Delete；已结束卡不显示 Edit／Pause／Delete，只显示 Report 按钮（进整份训练计划报告）；下次训练或已结束状态徽标在按钮下方；新增计划入口在标题 Training 右侧的 + 图标；再下方为 Recent sessions 最近会话列表：每行显示评分环形图（绿／橙／红，按分数填充）、训练计划、宠物名、日期、时长与结束原因，点行进入对应训练报告。标题 Training 右侧的 + 图标新增训练计划、History 图标进入 Training history 训练历史记录页；入口在首页 Quick Access 的 Training 图标与个人中心的 Training 卡。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>训练计划：Add training plan 进入计划编辑页，先在地图上画该计划专用的训练区域并设 Warning 预警，再填计划名、宠物、起止日期、起止时间、Repeat（Daily／Weekly／Custom／No repeat）与自定义天数；单次窗口不超过 30 分钟，保存时校验区域与日期时间。Copy 复制计划（新 id、名称加 copy、进度清零、日期从今天起按原跨度重排）；Edit 图标载入原值；Pause 切换暂停，暂停后状态徽标显示 Paused、按钮变 Resume；Delete 弹确认；已结束（Ended）计划只留 Report，点击进入 Training plan report（含全部 12 条训练会话数据）；计划状态按当前日期计算；区域信息在编辑页内设置。</li>
-<li>训练计划与电子围栏彻底分开：围栏侧不再有 Regular／Training 类型切换、训练计划与橙色训练主题；训练侧不再出现围栏范围编辑。</li>
-<li>三条示例会话（Milo 88 分、Lucky 76 分、Milo 64 分），分别对应正常结束、到达时长、主人离开训练区域三种结束原因。</li>
-<li>点任意一行进入 Training Report，报告按 id 区分，内容随会话变化。</li>
-<li>列表为只读：报告在训练结束时自动生成，本原型不提供手动新增／删除。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>计划与会话数据为本地示例，不接设备、不上传；评分与统计为示意值。</p><p class="from-phone">【演示器行为】训练计划与记录保存在本地，刷新后保持不变。</p></div>
-</section>
-
-<section class="doc-page" id="doc-training-plan" data-en="Training plan · Add &amp; edit" data-page="training-plan" data-group="profile" hidden>
-<h2>训练计划</h2>
-<p class="lead">新增或编辑一条带专用训练区域、按时段生效的训练计划。</p>
-<h3>页面构成</h3><p>顶部为宠物选择条；其下 <b>Training area</b> 区域设置：地图画 1–4 个矩形（顶点可拖、框内可整体移动、须连通、单块 ≤50 km²）、地点搜索、Plan name、Warning 开关与预警方案／L1–L4 四级设置；再下为 <b>Schedule</b>：Training Date（起止日期双选择器）与 Training time（起止时间双选择器，窗口 ≤30 分钟）、Repeat（Daily／Weekly／Custom／No repeat）；Repeat 联动显隐：Daily 仅显示 Repeat every (days)，Weekly 仅显示 On days，Custom 仅显示 Training dates（日期多选，限定在 Training Date 范围内），No repeat 三者均不显示；底部 Save 与 Delete（仅编辑已有计划时显示）。本页隐藏全局底部导航。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>训练区域为该计划私有：地图交互与围栏编辑页一致（拖顶点、整体移动、Add rectangle、滚轮缩放 1–2.8×、地点搜索），但该区域只存在计划里，<b>不进入围栏列表、不占用设备槽位、不参与自动匹配</b>；区域名称默认取计划名。</li>
-<li>Warning 预警与围栏编辑页同一套：选方案或新建后展开 L1–L4 四级（Push／Vibrate／Voice／Shock），L1／L2 默认开启且锁定；这些设置随计划保存，使用时按计划时段生效。</li>
-<li>单次窗口不超过 30 分钟：Training time 起止相差超过 30 分钟时保存拦截并提示。</li>
-<li>日期与时间校验：Training Date 结束不早于开始、结束时间晚于开始时间；Weekly 至少选一天，Custom 至少选一个日期且须落在 Training Date 范围内。</li>
-<li>保存后回到 Training 页，计划卡显示计划名、宠物名与起止日期，下次训练或已结束徽标在 Edit／Delete 下方。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>训练区域、面积与预警均为本地示意，不下发设备、不进入围栏管理。</p><p class="from-phone">【演示器行为】计划与区域保存在浏览器本地，刷新后保持不变。</p></div>
-</section>
-<section class="doc-page" id="doc-training-history" data-en="Training history · all session reports" data-page="training-history" data-group="profile" hidden>
-<h2>训练历史记录</h2>
-<p class="lead">所有训练会话报告，按时间倒序。</p>
-<h3>页面构成</h3><p>顶部为历史概览（Sessions／Average／Best score），其下为宠物切换条、Plan reports 计划报告列表（已结束计划，显示 100% 完成率环形图、计划名、宠物·起止日期与 total/total sessions 如 12 / 12，点行进整份计划报告）与 All sessions 列表（带条数徽标）；每行显示评分环形图（绿／橙／红，按分数填充）、训练计划、宠物名、日期、时长与结束原因，点行进入对应 Training Report。本页隐藏全局底部导航，入口在 Training 页标题右侧的 History 图标。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>默认显示全部会话与全部已结束计划报告；点顶部宠物头像只看该宠物，点 All 恢复全部；Plan reports／All sessions 徽标随筛选更新；计划报告行进入 Training plan report。</li>
-<li>点任意一行进入 Training Report，按 id 区分、内容随会话变化。</li>
-<li>列表为只读，报告在训练结束时自动生成，本原型不提供手动新增／删除。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>会话数据为本地示例，不接设备；评分与统计为示意值。</p><p class="from-phone">【演示器行为】历史记录由示例数据渲染，刷新后保持不变。</p></div>
-</section>
-<section class="doc-page" id="doc-training-report" data-en="Training Report · Auto-generated style" data-page="training-report" data-group="profile" hidden>
-<h2>训练报告</h2>
-<p class="lead">训练结束后自动生成的单页报告样式，只读、可分享可保存。</p>
-<h3>页面构成</h3><p>暖橙＋品牌蓝的单页报告卡：顶部眉标 MOONBACK · TRAINING REPORT、宠物名与会话日期／计划／区域；其下为大号评分环（0–100）与结论标签，四宫格关键指标（Duration／Boundary events／Recalls／Response rate），分阶段反馈横向条形（L1 声音／L2 振动／L3 干预／召回），会话事件时间轴，AI 小结与下节训练建议，底部 Share／Save 按钮。本页隐藏全局底部导航。</p>
-<h3>样式要点</h3>
-<ul>
-<li>评分环用 SVG 描边按分数填充，85 分以上绿、70–84 橙、70 分以下红；训练页与历史页的评分环形图同口径。</li>
-<li>条形图宽度按该阶段次数相对最大值换算，L3 干预为 0 时显示空条，体现「本次未使用电刺激」。</li>
-<li>时间轴只显示相对训练区域的事件，不显示坐标；电刺激状态显著标注 Not authorized。</li>
-<li>报告内文案全英文，图标为内联 SVG，无外部字体与 CDN。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>报告为只读示例，Share／Save 仅弹出演示提示，不导出文件、不接分享 SDK。</p><p class="from-phone">【演示器行为】评分、指标、时间轴与 AI 小结均为本地示例数据。</p></div>
-</section>
-<section class="doc-page" id="doc-training-plan-report" data-en="Training plan report · whole plan" data-page="training-plan-report" data-group="profile" hidden>
-<h2>训练计划报告</h2>
-<p class="lead">已结束训练计划的整份报告：完成进度、计划设置与会话记录汇总。</p>
-<h3>页面构成</h3><p>暖橙＋品牌蓝单页报告：顶部眉标 MOONBACK · TRAINING PLAN REPORT、计划名、宠物与 Repeat／起止日期，右下 Plan ended 徽标；其下为完成率环形图（done/total 百分比）与结论标签（Plan completed／Mostly completed／Ended early），四宫格关键指标（Sessions done／Completion／Session reports／Average score），Plan setup 卡（Pet／Date range／Schedule／Training area 面积与矩形数／Warning 启用级别数），Session reports 列表（按计划 totalCount 生成的 12 条训练会话，每条含评分环形图、日期、时长与结束原因，点行进该次训练报告），AI plan summary 与 Next steps，底部 Share／Save。本页隐藏全局底部导航。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>入口：Training 页已结束计划卡的 Report 按钮，或 Training history 的 Plan reports 行；参数 id 区分计划。</li>
-<li>已结束计划视为全部完成（done＝total，如 12 / 12、完成率 100%）；平均分与 Best 由这 12 条会话实时计算；区域面积按计划自有 rects 的并集计算。</li>
-<li>列表与会话记录只读；Share／Save 仅弹演示提示。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>计划与会话均为本地示例数据，不接设备、不上传。</p><p class="from-phone">【演示器行为】报告由本地示例数据计算生成，刷新后保持不变。</p></div>
-</section>
-
-<section class="doc-page" id="doc-trajectory" data-en="Location trail" data-page="trajectory" data-group="home" hidden>
-<h2>历史轨迹</h2>
-<p class="lead">回顾示例活动路线。</p>
-<h3>页面构成</h3><p>按宠物与日期展示轨迹示意、里程与活动时长。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>选择日期切换示例轨迹，点播放可看定位点沿路线移动。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>路线为离线 SVG 示意，不能用于真实定位。</p><p class="from-phone">【手机框迁出】轨迹为示例数据。</p></div>
-</section>
-
-<!-- ===== Electronic check-in｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-checkin" data-en="Electronic check-in" data-page="checkin" data-group="home" hidden>
-<h2>电子打卡</h2>
-<p class="lead">为一次到访留下记录。</p>
-<h3>页面构成</h3><p>展示打卡地点输入与历史打卡记录。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>填写地点，点打卡，查看新增的时间记录。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不调用定位权限，地点由用户输入，记录保存在本地。</p><p class="from-phone">【手机框迁出】打卡记录仅保存在本地。</p></div>
-</section>
-
-<section class="doc-page" id="doc-daily-sleep" data-en="今日健康报告" data-page="daily-sleep" data-group="health" hidden>
-<h2>今日健康报告</h2>
-<p class="lead">一页看懂昨晚的睡眠，并按 PRD 口径给出六维深度分析。</p>
-<h3>页面构成</h3><p>日期切换下方依次展示 AI 健康总结（综合睡眠、运动、血氧、围栏、训练的文案；评分环下方标注 Recovery、右侧并列睡眠评分与运动指数两项带进度条与口径说明的指数；评分区不再放四卡；深睡占比 / 夜间中断 / 压力指数 / 夜间最低心率四张活泼卡置于睡眠表现标题下方、数据行之前，避开今日健康概览的运动、血氧明细重复项）、今日健康概览（总睡眠时长、主要休息时段、白天小睡，并新增运动、血氧、电子围栏、训练记录四行明细）、睡眠表现（合并睡眠连续性 / 夜间躁动 / 睡眠规律性、睡眠分布与中断；近期变化值置于柱状图上方），再按《宠物智能硬件矩阵 PRD v1.2》《宠物健康模块 PRD》追加深度信息：活力卡与心肺卡两张带标题的信息卡（心肺卡合并睡眠期平均静息心率 / 呼吸频率 / HRV，每行显示变化图标，少量示例标异常）、电子围栏记录与训练记录两张独立卡（PRD 6.1 安全卡 / 5.5）、深度分析与总结（PRD 6.3 六维聚合、归因判断、≤3 条含目标值建议），最后为 AI 分析与建议。</p>
-<h3>可交互内容</h3><ul><li>仅狗屋切换为睡眠优先日报：AI 睡眠报告 Hero、睡眠评分环、睡眠表现四行、生命体征三卡、AI 分析与建议（表现良好 3 条 + 今日建议 2 条）。</li><li>按设备组合过滤：仅狗屋隐藏运动、血氧、电子围栏、训练与活力卡，心肺卡只留心率/呼吸/HRV；仅胸背隐藏睡眠表现、睡眠评分与心肺指标，心肺卡改为「血氧卡」。</li><li>顶部日期左右切换为视觉演示，展示不同日期的报告壳层。</li><li>评分环、状态条与分段图均为网页组件绘制，随手机宽度自适应。</li><li>活力卡与心肺卡按当前宠物实际绑定设备组合输出，缺失指标标「未评估」；心率相关指标异常时以红色状态标签突出。</li><li>深度分析中的睡眠评分 88、运动指数、总睡眠 / 深睡 / 中断、在栏率、被预警次数、训练时长与评分均与健康首页同口径，随宠物切换同步。</li></ul>
-<div class="callout"><h3>演示范围</h3><p>数值为示例，不代表真实检测或医疗判断。</p></div>
-</section>
-
-<section class="doc-page" id="doc-weekly-report" data-en="每周健康报告" data-page="weekly-report" data-group="health" hidden>
-<h2>每周健康报告</h2>
-<p class="lead">七天平均值、趋势对比与胸背活动汇总。</p>
-<h3>页面构成</h3><p>顶部日期范围下方依次为：AI 周报摘要卡（宠物照片 + 定性总结）、睡觉综合评分与运动综合评分两张概览卡（较上周变化）、运动指数趋势卡（近 7 天柱状图，末点气泡显示当日指数）、睡眠评分趋势卡（本周橙色实线与上周灰色虚线双线对比，Y 轴 60–100，末点气泡显示当日分值）、本周关键指标卡（平均睡眠时长 / 平均静息心率 / 平均呼吸频率 / 平均 HRV / 日均运动量（卡路里）/ 平均血氧，右侧显示较上周变化）、睡眠与作息三行、胸背活力卡（本周日均：步数 / 活动 / GPS / 热量）与心肺卡（本周平均：静息心率 / 夜间最低心率 / 呼吸频率 / HRV / 静息血氧 / 血氧恢复时长）各含图标与较上周变化、异常事项卡，以及 AI 健康洞察（三条洞察 + 本周建议）。</p>
-<h3>可交互内容</h3><ul><li>仅狗屋时概览区并列「睡觉综合评分」与「本周平均睡眠时长 8小时36分钟 · 较上周 ↑ +18分钟」两张卡。</li><li>概览卡、趋势图、关键指标与洞察按设备组合过滤：仅狗屋不显示运动指数与胸背明细，仅胸背不显示睡眠趋势、睡眠与作息及心率/呼吸/HRV。</li><li>从健康首页的「本周健康报告」进入；页底「查看趋势分析」进入同属每周健康报告的趋势页，含睡眠评分趋势、生命体征趋势、详细数据与历史周报。</li></ul>
-<div class="callout"><h3>演示范围</h3><p>周报为演示数据，不构成医疗建议。</p></div>
-</section>
-
-<section class="doc-page" id="doc-trend-analysis" data-en="每周健康报告" data-page="trend-analysis" data-group="health" hidden>
-<h2>趋势分析与历史周报</h2>
-<p class="lead">趋势、明细、历史三种视角。</p>
-<h3>页面构成</h3><p>顶栏「每周健康报告」+ 分享；三个 Tab：趋势分析、详细数据、历史周报。趋势分析首图可切换「睡眠评分 / 睡眠时长」（评分 Y 轴 60–100，时长 Y 轴 470–550 分钟，右上显示本周平均 86 / 8小时36分）、生命体征趋势（静息心率 / 呼吸频率 / HRV / 血氧四个切换项，血氧 Y 轴 90–100）、建议与导出 PDF / 分享给兽医按钮。详细数据内分两张独立卡片：上方「睡眠数据」（日期 / 睡眠时长 / 睡眠评分 / 评级），下方「健康指标」（日期 / 心率 / 呼吸 / HRV / 血氧）。</p>
-<h3>可交互内容</h3><ul><li>仅胸背时隐藏睡眠评分趋势与睡眠数据表、生命体征只留血氧；仅狗屋时移除血氧切换项与血氧列。</li><li>首图切换睡眠评分与睡眠时长趋势；生命体征切换静息心率 / 呼吸频率 / HRV / 血氧趋势线；详细数据页展示睡眠数据与健康指标两张表。</li><li>导出 PDF 与分享给兽医为前端演示按钮。</li></ul>
-<div class="callout"><h3>演示范围</h3><p>不生成真实 PDF，不发送任何数据。</p></div>
-</section>
-
-<!-- ===== 报告历史｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-report-history" data-en="报告历史" data-page="report-history" data-group="health" hidden>
-<h2>报告历史</h2>
-<p class="lead">按日 / 按周回看历史健康报告。</p>
-<h3>页面构成</h3><p>顶栏返回 + 标题「报告历史」；下方为每日报告 / 每周报告两个胶囊 Tab（选中为橙色渐变实心）；「近 7 天」分组卡片内每行依次为日期与星期、睡眠评分（分数 /100）、评级胶囊（优秀 / 良好 / 偏低）与箭头；末尾「更早」分组提供「查看全部历史报告」入口。</p>
-<h3>可交互内容</h3><ul><li>从健康首页宠物卡右上角的报告历史图标进入。</li><li>切换「每日报告 / 每周报告」Tab 查看不同列表；每周列表为近 4 周。</li><li>点击任意一行进入对应的今日健康报告或本周健康报告；「查看全部历史报告」为演示提示。</li></ul>
-<div class="callout"><h3>演示范围</h3><p>历史列表为演示数据，与周报趋势图、今日睡眠评分保持同一口径。</p></div>
-</section>
-
-<!-- ===== Health data｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-health-data" data-en="Health Data" data-page="health-data" data-group="health" hidden>
-<h2>健康数据 · 基准与分析</h2>
-<p class="lead">同一界面两个 Tab：前 7 天只看原始值，再看分析结果。</p>
-<h3>页面构成</h3><p>顶部宠物切换条 + 两个 Tab（7-day baseline / Data &amp; analysis）。Tabs 上方为设备信息：显示设备类型与电量；Smart Harness 同时显示 Harness battery 与 Collar battery，Smart House 显示 Battery，无设备显示 No linked device。指标以卡片混排呈现：主指标用大数字、环形进度和强度条，其余指标用两列小卡（彩色插画 + 最新值 + 7 天均值），基准页不再使用折线图。按宠物实际绑定的硬件过滤：Smart Harness 提供 Daily steps、Active time；Smart House 提供 Sleep duration、Heart rate、Breathing rate、Body temperature、HRV；Smart House 另提供 In-bed time、Resting time。本期无摄像头，不展示 Toileting / 消化状态。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>Baseline Tab：Tabs 上方先看设备信息，再以主指标大卡 + 两列小卡展示 10/23–10/29 的最新值和 7 天均值；不显示 Normal / High 徽标、趋势解读或健康总结；底部 Source 显示当前数据来源设备。</li>
-<li>Analysis Tab：同样先看设备信息，再沿用同一组卡片 + Health summary、Important changes、Needs attention 三块分析结果；结果由规则根据前 7 天数据生成，不提供疾病诊断。</li>
-<li>无设备的宠物（Bobo、Hamm）两个 Tab 均显示空态并引导绑定 Smart Harness / Smart House；基因检测结果在页面底部单列展示，Bobo 的检测中记录可 View progress，Lucky 的报告可 View report。</li>
-<li>可在顶部切换 Lucky / Milo / Coco / Bobo / Hamm：Lucky 显示全部卡片；Milo 无 In-bed / Resting；Coco 无 Daily steps / Active time；Bobo 与 Hamm 为空。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>7 天数值与分析文案均为本地演示数据，规则由原型前端生成，不代表真实检测或医疗判断；不接设备、不上传云端。</p></div>
-</section>
-
-<!-- ===== Health metric details｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-metric" data-en="Health metric details" data-page="metric" data-group="health" hidden>
-<h2>健康指标详情</h2>
-<p class="lead">从概览进入具体趋势。</p>
-<h3>页面构成</h3><p>展示所选指标的当前值、参考范围与趋势。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>从健康卡进入；切换时间范围查看对应趋势。</li>
-<li>点「让 AI 解读」，带入当前指标与宠物上下文。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>图表与参考数据均为演示，不作为诊断依据。</p><p class="from-phone">【手机框迁出】指标图表与数值为示例，真实健康判断需结合有效数据与专业意见。</p></div>
-</section>
-
-<!-- ===== Professional health report｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-report" data-en="Professional health report" data-page="report" data-group="health" hidden>
-<h2>专业健康报告</h2>
-<p class="lead">汇总当前宠物的演示健康数据。</p>
-<h3>页面构成</h3><p>展示当前宠物信息、健康摘要、趋势与项目内的报告版式参考。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>查看当前宠物摘要，展开版式参考图。</li>
-<li>下载本地 HTML 摘要，或发送给演示兽医进入问诊流程。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>下载的是可离线打开的 HTML 演示摘要，不是正式医疗报告或 PDF。</p><p class="from-phone">【手机框迁出】报告数值仅供原型展示，不是医疗报告；「原始 App 报告版式参考」图与说明已移至本说明区。</p></div>
-</section>
-
-<!-- ===== Online vet｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-vets" data-en="Online vet" data-page="vets" data-group="health" hidden>
-<h2>在线兽医</h2>
-<p class="lead">选择一位演示兽医。</p>
-<h3>页面构成</h3><p>展示兽医头像、专长与问诊入口。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>选择兽医进入信息确认，选择是否授权当前宠物的演示报告。</li>
-<li>进入问诊会话，或查看历史问诊记录。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>无真实医生在线，不产生费用。</p><p class="from-phone">【手机框迁出】在线兽医与问诊为演示流程，无真实医生在线，不产生费用。</p></div>
-</section>
-
-<!-- ===== Vet details · Consultation confirm｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-vet-detail" data-en="Vet details · Consultation confirm" data-page="vet-detail" data-group="health" hidden>
-<h2>兽医详情 · 问诊确认</h2>
-<p class="lead">开始前确认宠物与报告授权。</p>
-<h3>页面构成</h3><p>展示所选兽医信息，固定本次问诊对应的宠物。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>选择问诊宠物，勾选是否共享报告，然后开始演示问诊。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>授权只影响本地会话显示，不向第三方发送数据。</p><p class="from-phone">【手机框迁出】兽医信息与问诊入口为演示数据，不做真实诊断。</p></div>
-</section>
-
-<!-- ===== Vet consultation session｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-consult" data-en="Vet consultation session" data-page="consult" data-group="health" hidden>
-<h2>兽医问诊会话</h2>
-<p class="lead">演示诊断沟通与结束记录。</p>
-<h3>页面构成</h3><p>围绕本次问诊固定宠物的演示对话，显示报告授权状态。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>输入并发送消息，查看预置回复。</li>
-<li>结束问诊后记录保留，可从问诊历史再次查看。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>会话由本地规则模拟，不是真实在线医疗服务。</p><p class="from-phone">【手机框迁出】问诊会话使用预置回复，非真实在线诊断；报告授权状态仅在本地演示中生效。</p></div>
-</section>
-
-<!-- ===== Consultation history｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-consult-history" data-en="Consultation history" data-page="consult-history" data-group="health" hidden>
-<h2>问诊历史</h2>
-<p class="lead">回顾已完成的演示问诊。</p>
-<h3>页面构成</h3><p>按时间列出关联宠物、兽医与会话状态。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点历史记录查看对应聊天；开始新问诊可返回兽医列表。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>仅包含在本浏览器中产生的演示记录。</p><p class="from-phone">【手机框迁出】问诊记录保存在当前浏览器，非真实诊断。</p></div>
-</section>
-
-<!-- ===== Post details｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-post" data-en="Post details" data-page="post" data-group="discover" hidden>
-<h2>帖子详情</h2>
-<p class="lead">阅读、互动、评论与回复。</p>
-<h3>页面构成</h3><p>展示作者、完整图文、话题与评论列表；回复嵌套在被回复的评论下方（只做两级）。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>切换多图、点赞、收藏、关注作者。</li>
-<li>点任一条评论即进入回复态——输入框提示变为 Reply to [昵称]，点 × 取消；回复以缩进形式显示在该评论下，带小头像与「▸ 昵称：内容」。</li>
-<li>输入评论或回复并发布，查看评论数同步变化；点话题查看聚合内容。</li>
-<li>分享进入分享卡片页，把帖子生成一张含首图与正文的卡片图。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>评论与互动只修改本地状态；本地文件链接需对方拥有相同目录才能打开。</p></div>
-</section>
-
-<!-- ===== Share post｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-share" data-en="Share post" data-page="share" data-group="discover" hidden>
-<h2>分享帖子</h2>
-<p class="lead">把帖子生成一张可分享的卡片图。</p>
-<h3>页面构成</h3><p>顶部标题与关闭；中部为生成图预览：帖子首图、正文摘要、分享人头像与名称、右上角 MoonBack Logo 角标。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>Card style 切换三种版式：Photo 整图叠字、Paper 浅色卡加顶部照片、Night 深蓝叠图。</li>
-<li>Sticker 添加装饰贴纸（Paw / Heart / Star / Dog / Moon，可取消）。</li>
-<li>底部社交入口：Facebook、Instagram、X、LinkedIn、Reddit 与 Save。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>【手机框迁出】卡片在前端实时渲染，不导出真实图片文件、不调用各平台 SDK；正式版走系统分享面板或服务端出图。</p></div>
-</section>
-
-<!-- ===== Author homepage｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-author" data-en="Author homepage" data-page="author" data-group="discover" hidden>
-<h2>作者主页</h2>
-<p class="lead">比个人中心更轻量的他人主页。</p>
-<h3>页面构成</h3><p>头部（头像、昵称、所在地）、About me，以及 Posts / Followers 两项计数；下方以 Discover 风格双列卡片展示该作者的帖子。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点帖子卡打开对应帖子；图片轮播与 Discover 一致。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>计数与帖子来自本地演示数据，本页不提供关注或私信动作。</p></div>
-</section>
-
-<!-- ===== Publish image-text｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-publish" data-en="Publish image-text" data-page="publish" data-group="discover" hidden>
-<h2>发布图文</h2>
-<p class="lead">为演示社区添一条日常。</p>
-<h3>页面构成</h3><p>深色发布模式：支持最多 9 张本地图片、500 字正文、话题标签与图片预览。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点方形「+」按钮选择多张图片（最多 9 张），预览后可逐张删除。</li>
-<li>输入正文，点右上角「Publish」发布；正文限 500 字，计数随输入更新。</li>
-<li>添加话题标签（逗号分隔），发布后回到信息流并同步到我的主页。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>无图片时使用内置宠物图；上传图片只在当前会话显示，重新打开后使用内置备用图。</p><p class="from-phone">【手机框迁出】图文内容只发布到本地演示，不上传网络。</p></div>
-</section>
-
-<!-- ===== Pet story｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-story" data-en="Pet story" data-page="story" data-group="discover" hidden>
-<h2>宠物动态</h2>
-<p class="lead">用单张故事卡展示宠物瞬间。</p>
-<h3>页面构成</h3><p>展示作者动态图片与上一张 / 下一张切换。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点上一张 / 下一张切换动态，点作者进入其主页。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>使用现有社区图片模拟动态，不做真实视频播放。</p></div>
-</section>
-
-<!-- ===== Topic aggregation｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-topic" data-en="Topic aggregation" data-page="topic" data-group="discover" hidden>
-<h2>话题聚合</h2>
-<p class="lead">沿着一个话题继续浏览。</p>
-<h3>页面构成</h3><p>筛选出带所选话题的帖子。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点帖子进入详情，或通过发布入口补充话题内容。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>话题与内容均来自本地演示社区。</p><p class="from-phone">【手机框迁出】话题内容来自本地示例数据。</p></div>
-</section>
-
-<!-- ===== Message center｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-messages" data-en="Message center" data-page="messages" data-group="discover" hidden>
-<h2>消息中心</h2>
-<p class="lead">社区提醒（Community alerts）：一屏三个消息 Tab，列表直接展示在当前 Tab 下方。</p>
-<h3>页面构成</h3><p>Likes &amp; Saves（狗爪图标）/ Follows &amp; Visitors / Comments：图标同排，文字在图标下方，新记录条数标在图标右上角；不写说明文字。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>原位切换 Tab，当前 Tab 的列表就在下方展示，默认是 Likes &amp; Saves。</li>
-<li>点列表项打开对应帖子或作者主页。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>未读条数与列表均为本地演示数据，不做任何推送。</p></div>
-</section>
-
-<!-- ===== Private message session｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-chat" data-en="Private message session" data-page="chat" data-group="discover" hidden>
-<h2>私信会话</h2>
-<p class="lead">演示消息发送与回复。</p>
-<h3>页面构成</h3><p>展示与所选社区用户的本地聊天。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>输入消息发送，查看演示回复，切换会话后内容保留。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不会向真实用户发送消息。</p><p class="from-phone">【手机框迁出】私信会话为本地演示数据。</p></div>
-</section>
-
-<!-- ===== Friends & following｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-friends" data-en="Friends &amp; following" data-page="friends" data-group="discover" hidden>
-<h2>好友与关注</h2>
-<p class="lead">查看社交关系列表。</p>
-<h3>页面构成</h3><p>展示当前演示好友、关注或粉丝列表。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>进入作者主页、发私信或添加好友。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>列表由本地种子数据与演示操作组成。</p></div>
-</section>
-
-<!-- ===== Add friend｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-friend-add" data-en="Add friend" data-page="friend-add" data-group="discover" hidden>
-<h2>添加好友</h2>
-<p class="lead">搜索一位演示社区用户。</p>
-<h3>页面构成</h3><p>按昵称搜索本地社区用户，发送模拟申请。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>输入昵称或账号，查看匹配结果，点申请后显示已申请。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不执行真实用户搜索，不向外部发送申请。</p></div>
-</section>
-
-<!-- ===== Friend requests｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-friend-requests" data-en="Friend requests" data-page="friend-requests" data-group="discover" hidden>
-<h2>好友申请</h2>
-<p class="lead">处理一条示例申请。</p>
-<h3>页面构成</h3><p>展示本地好友申请与处理状态。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>接受申请后加入好友列表；也可忽略申请。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>只更新本地演示关系。</p></div>
-</section>
-
-<!-- ===== Mall zone｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-mall" data-en="Mall zone" data-page="mall" data-group="discover" hidden>
-<h2>商城专区</h2>
-<p class="lead">浏览商品并加入演示购物车。</p>
-<h3>页面构成</h3><p>用商品卡展示食品、用品等。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>选择商品查看详情；点加入演示购物车，查看数量反馈。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>无真实下单、支付或物流。</p><p class="from-phone">【手机框迁出】购物车与商品为示例，不生成真实订单。</p></div>
-</section>
-
-<!-- ===== Product details｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-product" data-en="Product details" data-page="product" data-group="discover" hidden>
-<h2>商品详情</h2>
-<p class="lead">从浏览到加入购物车。</p>
-<h3>页面构成</h3><p>展示单个商品介绍、价格与数量选择。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>调整数量，加入演示购物车；返回商城查看总数。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>价格为示例，不产生购买行为。</p><p class="from-phone">【手机框迁出】商品与价格为示例，无真实支付或物流。</p></div>
-</section>
-
-<!-- ===== Settings center｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-settings" data-en="Settings center" data-page="settings" data-group="profile" hidden>
-<h2>设置中心</h2>
-<p class="lead">管理信息、设备与演示偏好。</p>
-<h3>页面构成</h3><p>聚合账号、设备、宠物、通知、版本更新与帮助；语言设置已移除，在线兽医咨询入口移到 Profile 首页右下角悬浮按钮。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>进入个人信息、宠物、设备、通知设置、App 更新与固件升级。</li>
-<li>切换通知偏好、查看说明反馈；退出登录后进入模拟登录。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>偏好保存在本地；语言设置已移除，界面不做多语言切换。</p><p class="from-phone">【手机框迁出】通知偏好只记录在当前浏览器；固件升级不下发任何指令到设备。</p></div>
-</section>
-
-<!-- ===== Notifications settings｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-notifications" data-en="Notifications" data-page="notifications" data-group="profile" hidden>
-<h2>通知设置</h2>
-<p class="lead">按四类消息分组，逐项开关。</p>
-<h3>页面构成</h3><p>顶部 Allow notifications 总开关；下方 Device alerts / Data alerts / Service messages / Community alerts 四组，共 10 个分项。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>关闭总开关后，下方分项置灰、不可修改。</li>
-<li>分项开关即时保存并提示，返回 Settings 后显示当前总状态。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>偏好只保存在当前浏览器，不下发真实推送。</p><p class="from-phone">【手机框迁出】不接 APNs 或厂商推送通道。</p></div>
-</section>
-
-<!-- ===== App update｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-app-update" data-en="App update" data-page="app-update" data-group="profile" hidden>
-<h2>App 更新</h2>
-<p class="lead">查看当前版本并模拟检查更新。</p>
-<h3>页面构成</h3><p>版本卡（1.0.0 · Build 120）、当前版本与发布日期；下方为 Check for updates 按钮与说明。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点 Check for updates，提示已是最新版本。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不检测真实版本，也不跳转应用商店。</p><p class="from-phone">【手机框迁出】正式版版本由 App Store / Google Play 控制，App 内只做提示与跳转。</p></div>
-</section>
-
-<!-- ===== Edit personal info｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-personal" data-en="Edit personal info" data-page="personal" data-group="profile" hidden>
-<h2>编辑个人信息</h2>
-<p class="lead">修改演示主页上的文字。</p>
-<h3>页面构成</h3><p>提供昵称、所在地与简介编辑。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点头像可查看大图，或拍照、从设备相册选图；裁剪页可拖动、缩放，保存后同步到个人主页。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>只修改当前浏览器的演示信息。</p></div>
-</section>
-
-<!-- ===== Firmware upgrade｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-firmware" data-en="Firmware upgrade" data-page="firmware" data-group="profile" hidden>
-<h2>固件升级</h2>
-<p class="lead">观看一次模拟升级过程。</p>
-<h3>页面构成</h3><p>选择演示设备，显示版本与进度。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点检查更新，然后开始升级；离线设备需先恢复模拟在线。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>进度由本地计时器驱动，不下发任何硬件指令。</p><p class="from-phone">【手机框迁出】固件升级为本地模拟，不下发指令到设备；离开页面会中止未完成的进度。</p></div>
-</section>
-
-<!-- ===== Feedback｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-feedback" data-en="Feedback" data-page="feedback" data-group="profile" hidden>
-<h2>意见反馈</h2>
-<p class="lead">按截图口径改为主题 + 描述 + 邮箱回复的表单。</p>
-<h3>页面构成</h3><p>顶部 Send Feedback 标题与右上关闭按钮；Your Feedback 下设 Subject、Description、回复邮箱勾选与邮箱输入，底部为黑色 Submit Feedback 胶囊按钮。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>Subject 与 Description 必填，Description 至少 5 个字符；未填时在按钮上方提示。</li>
-<li>取消勾选「Please send replies to my email」后邮箱框置灰不可填。</li>
-<li>提交后本地保存，并在下方列出已提交的反馈。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不发送邮件或工单；反馈只保存在当前浏览器。</p></div>
-</section>
-
-<!-- ===== Contact & Feedback｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-contact" data-en="Contact &amp; Feedback" data-page="contact" data-group="profile" hidden>
-<h2>联系与反馈</h2>
-<p class="lead">展示联系方式，反馈入口改为悬浮按钮。</p>
-<h3>页面构成</h3><p>顶部说明卡；下方 Email / Phone / Support hours 三行联系方式；右下角悬浮按钮进入 Write feedback。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点任一联系方式复制并提示。</li>
-<li>点右下角悬浮按钮进入反馈表单；About 入口已从本页移除，仅保留在 Settings。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>本页为演示支持页，不拨号也不发送邮件。</p><p class="from-phone">【手机框迁出】联系方式为示例，不拨号也不发送邮件。</p></div>
-</section>
-
-<!-- ===== Help & Feedback｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-help" data-en="Help &amp; Feedback" data-page="help" data-group="profile" hidden>
-<h2>帮助与反馈</h2>
-<p class="lead">按分类浏览帮助文章，右下角可直接写反馈。</p>
-<h3>页面构成</h3><p>按 Getting started / Devices / Health &amp; AI / Community / Account &amp; billing 五类分组，共 13 篇；每行只显示文章标题，点击进入详情。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点标题进入文章详情，返回后回到帮助列表。</li>
-<li>右下角铅笔悬浮按钮进入反馈表单。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>文章为演示文案，不做全文搜索。</p><p class="from-phone">【手机框迁出】帮助内容为本地示例，不接客服系统。</p></div>
-</section>
-
-<!-- ===== Help article｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-help-article" data-en="Help article" data-page="help-article" data-group="profile" hidden>
-<h2>帮助文章详情</h2>
-<p class="lead">显示标题、所属分类与正文段落。</p>
-<h3>页面构成</h3><p>顶部为文章标题与分类，正文用独立卡片承载 2–3 段说明。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>左上角返回上一页。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>正文为静态示例内容。</p></div>
-</section>
-
-<!-- ===== About MoonBack｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-about" data-en="About MoonBack" data-page="about" data-group="profile" hidden>
-<h2>关于 MoonBack</h2>
-<p class="lead">仅展示品牌与公司介绍。</p>
-<h3>页面构成</h3><p>品牌标识、标语 Care beyond the everyday、版本号，以及一段公司介绍；不含法律条款或使用指南入口。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>纯展示页，无跳转；协议与条款在 Settings → Terms &amp; Privacy。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>本交互原型用于评审与沟通，不代表产品已上线。</p><p class="from-phone">【手机框迁出】关于页的技术实现说明（HTML/CSS/JS、右侧说明编辑方式、Android Demo 源码）已移至本说明区。</p></div>
-</section>
-
-<!-- ===== User agreement & privacy｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-agreement" data-en="User agreement &amp; privacy" data-page="agreement" data-group="login" hidden>
-<h2>用户协议与隐私</h2>
-<p class="lead">说明本地演示如何处理数据。</p>
-<h3>页面构成</h3><p>用于体验账号流程时查看的演示说明。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>阅读本地存储、重置与模拟范围说明后返回。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>非正式法律协议；不收集真实账号凭据，不接入外部服务。</p><p class="from-phone">【手机框迁出】原「本地演示说明」全文（数据保存在 localStorage、重置演示方式、图片与网络说明、请勿填写真实凭据）已移至本说明区与手机框底部演示提示。</p></div>
-</section>
-
-<!-- ===== Membership center｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-membership" data-en="Membership center" data-page="membership" data-group="profile" hidden>
-<h2>会员中心</h2>
-<p class="lead">演示权益与套餐选择。</p>
-<h3>页面构成</h3><p>会员订阅分两栏：Membership 展示等级、续费时间与权益；Data service 展示设备与数据套餐。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>Profile 用户名下方的 Upgrade / Renew Membership 或右上角皇冠均可进入；会员只有 Free / Plus / Pro 三档。</li>
-<li>会员页等级下只列两张单次购买卡：Plus.Monthly / Plus.Yearly（Pro 同理），默认选中月付；Free 不显示价格卡与续费提示。Plus $7.99 / $79.9，Pro $16.99 / $159.9，单位紧跟数字，年卡标注折算月费。</li>
-<li>价格卡下方一行统一显示下次扣费日期与金额（Next charge on …），本页按新购买用户从当前时间计算。权益清单不含 Mobile data service。</li>
-<li>升级页与降级页为同网页内两个独立页面：升级立即生效，降级在当前周期结束后生效，可在会员页取消。会员页暂无入口，最终入口位置待确认。</li>
-<li>Data service 可同时勾选多台已绑定的 Smart Harness，每台各自选择按月 $9 或包年 $108，彼此独立；勾选后页面显示本次应付总金额（所选设备合计，不带 /mo /yr）。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>无真实付费订阅与扣费，数据服务不向设备下发真实指令。</p><p class="from-phone">【手机框迁出】价格、额度与权益为示例口径，正式定价与协议待确认。</p></div>
-</section>
-
-<!-- ===== Membership upgrade｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-membership-upgrade" data-en="Upgrade plan" data-page="membership-upgrade" data-group="profile" hidden>
-<h2>会员升级</h2>
-<p class="lead">从当前等级升级到更高等级。</p>
-<h3>页面构成</h3><p>顶部显示当前计划、可选更高等级与计费周期；下方显示新计划价格与立即生效说明。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>选择目标等级与月付 / 年付；确认后立即更新会员等级，差价按剩余周期折算（演示）。</li>
-<li>已是 Pro 时显示最高等级空状态。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不产生真实扣费，升级立即生效仅用于演示。</p></div>
-</section>
-
-<!-- ===== Membership downgrade｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-membership-downgrade" data-en="Downgrade plan" data-page="membership-downgrade" data-group="profile" hidden>
-<h2>会员降级</h2>
-<p class="lead">选择更低等级，在当前周期结束后生效。</p>
-<h3>页面构成</h3><p>顶部显示当前计划与可选更低等级；下方显示生效日期与权益保留说明。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>选择目标等级后确认降级，会员页显示 scheduled 提示，可在到期前取消。</li>
-<li>已是 Free 时显示无更低等级的空状态。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>降级不立即扣费或变更权益，到期时间按演示周期计算。</p></div>
-</section>
-
-<!-- ===== Feeding plan｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-feeding" data-en="Feeding plan" data-page="feeding" data-group="home" hidden>
-<h2>喂养计划</h2>
-<p class="lead">为宠物安排演示喂食时间。</p>
-<h3>页面构成</h3><p>按当前宠物展示喂养计划、时间、份量与启用状态。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>新增、编辑或删除计划，切换启用状态。</li>
-<li>进入 My foods 管理或选择食物。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不下发指令到设备；计划保存在本地。</p></div>
-</section>
-
-<!-- ===== Add/edit feeding plan｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-feeding-edit" data-en="Add / Edit feeding plan" data-page="feeding-edit" data-group="home" hidden>
-<h2>新增 / 编辑喂养计划</h2>
-<p class="lead">安排一次定时喂食。</p>
-<h3>页面构成</h3><p>填写计划名称、时间、份量与食物。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>填写时间与大于 0 的份量，选择食物后保存。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>只创建本地示例计划。</p></div>
-</section>
-
-<!-- ===== My foods｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-foods" data-en="My foods" data-page="foods" data-group="home" hidden>
-<h2>我的食物</h2>
-<p class="lead">管理常用宠物食品。</p>
-<h3>页面构成</h3><p>展示已有食物与添加入口。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>查看食物详情，选择预置食物或添加自定义食物，删除前需确认。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>仅用于演示喂养计划选择，不关联商城订单。</p></div>
-</section>
-
-<!-- ===== Select food｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-food-select" data-en="Select food" data-page="food-select" data-group="home" hidden>
-<h2>选择食物</h2>
-<p class="lead">从预置食物中加入收藏。</p>
-<h3>页面构成</h3><p>提供若干本地预置宠物食品。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>点添加即加入 My foods；已添加的食物显示对应状态。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>不产生商品购买，不拉取外部商品数据。</p></div>
-</section>
-
-<!-- ===== Add food｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-food-add" data-en="Add food" data-page="food-add" data-group="home" hidden>
-<h2>添加食物</h2>
-<p class="lead">填写一条自定义食物记录。</p>
-<h3>页面构成</h3><p>提供食物名称、品牌与适用宠物类型。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>填写名称与品牌并保存，之后可在喂养计划中选择。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>数据仅保存在本地。</p></div>
-</section>
-
-<!-- ===== My Family｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-family" data-en="My Family" data-page="family" data-group="profile" hidden>
-<h2>家庭账号</h2>
-<p class="lead">对应 PRD 8.9：宠物与设备共享，订阅归个人所有。</p>
-<div class="fam-role-demo">
-<h3>View as：Owner、Member</h3>
-<p>按 Owner 或 Member 角色查看家庭账号页面与操作权限；Member 权益不足时回落共享 Owner 权益。</p>
-<div class="fam-role-btns"><button type="button" data-fam-role="owner" class="fam-role-btn active">Owner</button><button type="button" data-fam-role="member" class="fam-role-btn">Member</button></div>
-</div>
-<h3>页面构成</h3><p>群组名称（Owner 可编辑）与并排的会员数、宠物数统计框，成员列表与头像、家庭宠物（Family pets）与头像。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>右侧「View as：Owner、Member」切换扮演角色，即时演示 Owner 与 Member 两个视角；Member 上限 10 人。本人名称后标注 (Me)；会员等级以不同形状与颜色区分（Free 灰圆、Plus 蓝盾、Pro 橙星），不展示额度权益。</li>
-<li>右上角「…」菜单提供 Invite member、Share Pet、Transfer owner、Dissolve family（Member 视角为 Share Pet、Leave family）；Share Pet 弹窗在宠物名称前显示头像，点 Share to my family 可将本人未分享的宠物加入 Family pets（无 Cancel 按钮，可点右上角关闭），加入后归属 Owner；Owner 可在群组名称旁编辑名称。</li>
-<li>点击 Family pets 中的宠物可进入对应 Pet profile；向左滑动 Members 或 Family pets 行显示 Remove / Remove sharing（仅 Owner），头像与名称保持可见；Owner 可邀请与移除 Member、移除共享宠物（归还原创建 Member）、转让 Owner 或解散家庭；转让后原 Owner 转为 Member，解散时全部已并入宠物归 Owner。</li>
-<li>Member 可查看全部共享数据、记录 Events，并在各模块新建、编辑、删除、开启关闭围栏与训练计划；可直接退出，仅保留个人宠物。</li>
-<li>并入后的宠物归属 Owner，不再属于创建它的 Member，退出时不能带走。</li>
-<li>下方「其他空状态」切换器可演示未创建家庭（Create a family 弹窗可填 Family Name / Join a family 进入加入页）、无 Members（仅 Owner 视角，可 Invite member）、无 Family pets（可 Share Pet 分享自己的宠物）三种界面；点「默认」恢复初始数据。</li>
-</ul>
-<div class="fam-role-demo fam-empty-demo">
-<h3>其他空状态</h3>
-<p>按需切换三种空状态界面，查看对应的引导文案与可执行入口；演示只改变视图，不改动家庭数据。</p>
-<div class="fam-role-btns fam-empty-btns"><button type="button" data-fam-empty="default" class="fam-role-btn active">默认</button><button type="button" data-fam-empty="no-family" class="fam-role-btn">未创建家庭</button><button type="button" data-fam-empty="no-members" class="fam-role-btn">无 Members</button><button type="button" data-fam-empty="no-pets" class="fam-role-btn">无宠物</button></div>
-</div>
-<div class="callout"><h3>演示范围</h3><p>本地模拟成员与宠物归属变化，不产生真实扣费或设备指令。</p></div>
-</section>
-
-<!-- ===== Join a family｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-family-join" data-en="Join a family" data-page="family-join" data-group="profile" hidden>
-<h2>加入家庭</h2>
-<p class="lead">对应 PRD 8.9：新用户凭邀请码或扫码加入家庭群组。</p>
-<h3>页面构成</h3><p>单个 Invite code 卡：说明文案、输入框（右侧内嵌扫一扫图标的扫码按钮，四角扫描框样式，不使用相机图标）与下方 Join family 按钮；无独立扫码卡、无 or 分隔与底部演示码提示。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>输入邀请码后点 Join family 加入，加入成功进入 My Family；留空时提示 Enter an invite code。</li>
-<li>点输入框右侧的扫一扫图标可模拟扫码成功并回填演示码 MB-FAM-8421，再点 Join family 完成加入。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>邀请码与扫码均为本地模拟，不连接相机、不校验真实邀请码、不创建线上家庭关系；一人同时只属一个家庭。</p></div>
-</section>
-
-<!-- ===== Invite & Join｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-family-invite" data-en="Invite & Join" data-page="family-invite" data-group="profile" hidden>
-<h2>邀请与加入</h2>
-<p class="lead">对应 PRD 8.9：限时邀请码与二维码邀请。</p>
-<h3>页面构成</h3><p>邀请码与有效期 / 剩余名额、由邀请码生成的二维码，以及 Save image / Copy code 两个邀请入口。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>二维码随邀请码生成，点 Save image 保存二维码图片（PNG），点 Copy code 复制邀请码，两种方式都可发起邀请。</li>
-<li>邀请码有效期 24 小时、剩余名额与成员数联动；新成员仍使用已有账号加入，同一时间只属一个家庭。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>邀请码与二维码均为本地演示数据，保存图片仅下载本地生成的 PNG，不发送真实邀请。</p></div>
-</section>
-
-<!-- ===== Benefits & usage｜下方文字可修改 ===== -->
-<section class="doc-page" id="doc-family-benefits" data-en="Benefits & usage" data-page="family-benefits" data-group="profile" hidden>
-<h2>会员权益与 Data service</h2>
-<p class="lead">对应 PRD 8.9：成员权益先扣个人，不足再共享 Owner，单向不反向。</p>
-<div class="fam-role-demo">
-<h3>View as：Owner、Member</h3>
-<p>按 Owner 或 Member 角色查看家庭账号页面与操作权限；Member 权益不足时回落共享 Owner 权益。</p>
-<div class="fam-role-btns"><button type="button" data-fam-role="owner" class="fam-role-btn active">Owner</button><button type="button" data-fam-role="member" class="fam-role-btn">Member</button></div>
-</div>
-<h3>页面构成</h3><p>操作模拟、两类权益来源、Data service 设备清单。</p>
-<h3>可交互内容</h3>
-<ul>
-<li>在右侧「View as：Owner、Member」切换扮演成员并运行 AI chat / Vet consult / Full report / 365-day history，实时显示扣减来源与剩余额度。</li>
-<li>额度类先扣个人当期额度，用尽后扣 Owner 的一份家庭共享池（不按人数倍增）；功能权限类个人等级不足时按 Owner 等级仅对该成员开放。Owner 永不共享成员权益。</li>
-<li>Data service 跟随设备与付费主体，加入、退出、转让、解散或宠物移交均不重算、转移或停复；点「Simulate pet handover」可查看演示结果。</li>
-</ul>
-<div class="callout"><h3>演示范围</h3><p>权益扣减与 Data service 状态仅本地演示，不产生真实扣费。</p></div>
-</section>
-
-<!-- =================== 右侧功能说明编辑区 结束 =================== -->
-      </div>
-      <hr class="doc-divider">
-      <div class="edit-note"><strong>这段说明你也可以自己改。</strong><br>用文本编辑器打开 <code>index.html</code>，搜索上方的页面标题，修改对应段落，保存后刷新浏览器即可；顶部标签与 App 菜单的联动不受文字改动影响。<br><a href="usage-guide.html" target="_blank" rel="noopener">查看完整使用与编辑说明 ↗</a></div>
-    </aside>
-  </div>
-</main>
-<footer class="global-footer">MOONBACK / 可交互原型 / 离线版</footer>
-<noscript><p style="padding:30px">请在支持 JavaScript 的浏览器中打开，才能体验左侧 App 的互动效果。</p></noscript>
-</body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MoonBack 本地可交互 App 原型，左侧操作、右侧说明，离线可用。">
+<title>MoonBack · 可交互 App 原型</title>
+<link rel="icon" href="assets/home_pet_lucky.jpg"><link rel="stylesheet" href="style.css?v=238">
+<script>
+/* Repair legacy demo data before the app script loads, so a cached older app.js can still render Discover / Profile. */
+(function(){
+  try{
+    var K='moonback-interactive-offline-v1',raw=localStorage.getItem(K);
+    if(!raw)return;
+    var s=JSON.parse(raw);
+    if(!s||typeof s!=='object'||!Array.isArray(s.posts))return;
+    var ok=function(p){return p&&typeof p==='object';};
+    var valid=s.posts.filter(ok);
+    if(valid.length===s.posts.length)return;
+    if(valid.length){s.posts=valid;}else{delete s.posts;}
+    localStorage.setItem(K,JSON.stringify(s));
+  }catch(e){}
+})();
+</script>
+<script defer src="app.js?v=325"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topline">
+    <div class="brand"><img src="assets/home_logo.png" alt="MoonBack"><div><p class="eyebrow">产品走查</p><strong>可交互 App 原型 · 功能说明</strong></div></div>
+    <div class="top-actions"><span class="version">本地演示 · 无需联网</span><button class="tool" data-action="help"><span>使用与编辑说明</span> ?</button><button class="tool" data-action="reset"><span>重置演示</span> ↻</button></div>
+  </div>
+  <nav class="tabs" id="top-tabs" aria-label="App 页面导航"></nav>
+</header>
+<main class="workspace">
+  <div class="intro"><div><p class="eyebrow">探索体验</p><h1>每一次点击，都能看清产品怎么运作。</h1><p>左侧直接体验 App，右侧查看当前页面对应的功能说明；顶部导航与 App 内菜单联动切换。</p></div><label><span class="eyebrow">快速定位页面</span><br><select class="overview-select" id="page-picker" aria-label="快速定位页面"></select></label></div>
+  <div class="columns">
+    <section class="preview" aria-label="App 交互演示">
+      <div class="preview-meta"><span>APP 预览 / 点击即体验</span><span id="preview-state">● 示例数据</span></div>
+      <div class="phone"><div class="screen" lang="en">
+        <div class="statusbar"><span>9:41</span><span class="island" aria-hidden="true"></span><span class="status-icons" aria-hidden="true">▮▮▮ ⌁ ▰</span></div>
+        <div class="app-header" id="app-header"></div>
+        <div class="app-content" id="app-content" tabindex="-1"></div>
+        <nav class="bottom-nav" id="bottom-nav" aria-label="App bottom menu"></nav>
+        <div class="fab-layer" id="fab-layer"></div>
+        <div class="home-indicator" aria-hidden="true"></div>
+        <div id="app-toast" class="toast" role="status" hidden></div>
+        <div id="modal-layer" class="modal-layer" hidden></div>
+        <div id="overlay-layer" class="ovl-layer" hidden></div>
+      </div></div>
+      <div class="scenario-tools"><button class="tool" data-go="login">体验登录流程</button><button class="tool" data-action="empty-scenario">空数据场景</button><button class="tool" data-action="expired-scenario">登录过期场景</button><button class="tool" data-action="demo-login">演示账号一键登录</button></div>
+      <div class="demo-banner"><strong>离线可交互原型 · 演示说明</strong><span>手机框内的宠物、设备、健康数据与社区内容全部为示例数据，不会创建真实账号、不会连接真实硬件、不产生任何费用。演示验证码 123456，点右上角「重置演示」可恢复初始数据。</span></div>
+    </section>
+    <aside class="docs" aria-label="当前页面功能说明">
+      <div class="doc-breadcrumb"><span>功能说明</span><span> / </span><span id="doc-module"></span><span class="pill">可编辑 HTML</span></div>
+      <div id="page-docs">
+<!-- =====================================================================
+【右侧功能说明编辑区】
+1. 用 VS Code、记事本等文本编辑器打开 index.html（建议 UTF-8 编码）。
+2. 搜索对应的中文页面名，例如「首页 · 宠物状态总览」。
+3. 修改该 section 内的 h2、p、li 文字，保存后刷新浏览器即可。
+4. 可以自由增加段落和列表；请勿删除或修改 section 的 id、data-page、data-group 属性。
+5. 每个 section 对应一个 App 页面，二级页面也有独立说明。
+6. 下方文字直接显示在右侧，不需要改 app.js，也不需要安装环境或重新编译。
+===================================================================== -->
+
+<!-- ===== Home · Pet status overview｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-home" data-en="Home · Pet status overview" data-page="home" data-group="home" hidden>
+<h2>首页 · 宠物状态总览</h2>
+<p class="lead">从宠物出发，看今天的整体状态。</p>
+<h3>页面构成</h3><p>品牌 Logo、消息与添加设备入口；宠物切换条（Lucky 金毛 / Milo 黑色拉布拉多 / Coco 腊肠犬 / Bobo 萨摩耶 / Hamm 哈士奇，头像为与状态动效匹配的正面卡通图，Family 宠物头像左下角带蓝色家庭标识）；状态卡（标题、状态胶囊标签、Activity / Sleep 小卡、右侧宠物状态图：Lucky / Milo / Coco 使用透明 GIF 动效，对应睡觉 / 走路 / 玩球；Bobo / Hamm 使用静态照片，随当前宠物切换，另有 AI 洞察条）；Quick Access 四个彩色圆形入口（My Pet·狗、Voice Translation·麦克风、Device·设备、Electronic Fence·围栏，图标 SVG 已内联，离线可用），标题右侧 See All 可自定义入口；Focus on Lucky 提示卡；关联设备列表。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点右上角「+」或设备区底部「+ Add Device」，打开同一个添加设备弹框（Smart Harness / Smart House，型号均为 Model 001）。</li>
+<li>选择 Smart Harness 并确认后进入参数弹框：参数以 <code>MQTT_Protocol.pdf</code> 为准（MQTT 3.1.1、Broker、Client ID、Topic、上报字段、事件与可配置上报间隔）；先选 Linked pet 关联宠物（下拉列出系统内已添加的宠物，默认当前选中），再填 IMEI 与上报间隔；添加完成后设备归属该宠物。</li>
+<li>点 Smart House 会提示「Device in production」，暂不提供后续弹框。</li>
+<li>可切换 Lucky、Milo、Coco、Bobo、Hamm 或 All Pets；点状态卡进入健康详情，点洞察条进入 AI 管家。</li>
+<li>点 Quick Access 的 Electronic Fence 入口时先在首页弹出 Fences nearby：按宠物设备当前位置列出界内或 200 m 内的候选围栏（先 Inside zone、再按距离由近到远），**每只宠物只能选一个**（行内单选，点另一行即替换），底部 Turn on fence 只有选中后才可点，点击即把所选围栏置为正在使用并进入该围栏的控制台（正在使用页面），View fences 进入围栏设置页；无候选围栏时不弹窗、直接进入围栏控制台。</li>
+<li>Quick Access 标题右侧 See All 打开设置菜单：My Pet / Voice Translation / Device / Electronic Fence / Training / Genetic Test / Events 七项可开关，最多同屏 8 个，首页按每行 4 个分两行排列；按住左侧手柄可拖拉调整顺序，顺序与显示状态随刷新保留。Electronic Fence 与 Training 为两个独立模块：前者只管地理围栏与越界预警，后者只管训练计划与训练报告，互不混用。</li>
+<li>设备区按当前宠物过滤：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices yet）、All Pets 合计 4 台。</li>
+<li>新用户首次可点设备区「Add Device」进入首次绑定流程：只支持扫码绑定（智能设备 / 基因检测盒），没有「选择已有设备」「稍后绑定」选项；必须先绑定产品、创建宠物并完成关联才能进入首页。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>新设备只写入当前浏览器的演示数据；参数为协议文档摘要，不建立真实 Broker 连接。</p><p class="from-phone">【手机框迁出】设备在线/离线状态为示例，可在设备详情中切换；首页状态卡与数值不代表真实检测结果。</p></div>
+</section>
+
+<!-- ===== Health · Data & trends｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-health" data-en="Health · Data &amp; trends" data-page="health" data-group="health" hidden>
+<h2>健康 · 睡眠首页与报告</h2>
+<p class="lead">先看昨晚，再看趋势。</p>
+<h3>硬件组合演示</h3>
+<p>在下方点选组合，左侧 App 立即切换；切换宠物会自动恢复「跟随设备」，按该宠物实际绑定设备展示数据。</p>
+<div class="doc-combo" role="group" aria-label="硬件组合演示">
+  <button type="button" data-doc-combo="auto" data-action="hb-combo" data-value="auto" aria-pressed="true">跟随设备</button>
+  <button type="button" data-doc-combo="house" data-action="hb-combo" data-value="house" aria-pressed="false">仅狗屋</button>
+  <button type="button" data-doc-combo="harness" data-action="hb-combo" data-value="harness" aria-pressed="false">仅胸背</button>
+  <button type="button" data-doc-combo="house+harness" data-action="hb-combo" data-value="house+harness" aria-pressed="false">狗屋+胸背</button>
+  <button type="button" data-doc-combo="house+harness+gps" data-action="hb-combo" data-value="house+harness+gps" aria-pressed="false">+ GPS</button>
+  <button type="button" data-doc-combo="all" data-action="hb-combo" data-value="all" aria-pressed="false">四设备全配</button>
+  <button type="button" data-doc-combo="none" data-action="hb-combo" data-value="none" aria-pressed="false">无设备</button>
+</div>
+<h3>页面构成</h3><p>手机框内 Health 首页及其全部下钻页（状态分析、今日健康报告、每周健康报告、趋势分析、报告历史）的界面文案均为英文——如 Today’s Status Summary / Readiness / Sleep / Activity / Mood / Alerts / Today’s Health Report / This Week’s Health Report / Report History（状态分析页标题与环下标签同步为 Sleep / Readiness / Activity / Mood，不再出现「Score」字样），右侧说明仍为中文。</p><p>按 designs 设计图重排：顶部宠物（仅头像、宠物名切换与报告历史图标，不显示品种年龄与狗窝/背带设备入口） → 今日状态总结（四环并列：Readiness / Sleep / Activity / Mood，数值居中显示在环内，环下为名称与箭头，点击任一环进入对应指标分析页（按设备能力降级为三环）；下方预警提示）→ AI 健康总结与 3 条彩色建议 → 报告入口（仅「今日健康报告」「本周健康报告」两项，两张总结卡位于其上方）。去除重复 Hero、三项指标、覆盖卡与六维卡，活动数据卡不再显示标题；采集参数格与口径说明已移除。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点「今日健康报告」查看睡眠、活动与心肺数据；报告包含睡眠评分、昨晚概览、睡眠表现、活力与心肺卡及 AI 分析。</li>
+<li>点「本周健康报告」查看七天平均值、睡眠评分双周趋势与胸背活动汇总；页内可进入趋势分析、详细数据和历史周报，趋势支持睡眠评分及生命体征切换。</li>
+<li>无设备的宠物（Bobo、Hamm）显示空状态并引导绑定设备，不显示「今日健康报告」「本周健康报告」入口。</li>
+<li>切换宠物时自动恢复跟随设备：Lucky 狗屋+胸背、Milo 仅胸背、Coco 仅狗屋、Bobo/Hamm 无设备；同一宠物下可在上方点「+ GPS」「四设备全配」演示 PRD 组合，各组合按表 3.6 显示可输出与不可输出的指标，缺失维度标为未评估并按剩余权重归一化。</li>
+<li>狗屋+胸背组合的「今日状态总结」为四环并列：Readiness、Sleep、Activity、Mood（情绪，紫色环，位于 Activity 之后）；仅狗屋组合为 Readiness + Sleep + Mood 三环；仅胸背组合为 Readiness（带「参考」角标）+ Activity + Mood（参考）三环。点击任一环进入「今日状态分析」页：顶部同色大环 + 评级，下方为该指标的构成明细（指标名、当前值、较 30 天变化）；Readiness 页逐项展示各指标分项评分、权重与进度条，总分等于分项加权和；Mood 页展示四项情绪指数评分行（带进度条，无帮助按钮，缺失侧标为 Not assessed 并按剩余权重归一化）及 Weekly Trends 周趋势区——Mood 总分 7 日柱状图（紫色 #8b6fc4，低于 70 分橙色、其余紫色，柱顶显示分值，今日灰底高亮）居首，其后为各项 7 日折线趋势卡——Stress Index 压力指数（心率、呼吸与夜间压力信号）、Mood Volatility 情绪波动（由心率、HRV 与夜间躁动计算）、High Stress Ratio 高压力占比（夜间高压力时长占比）、Vitality 活力度（由步数计算，相对 10,000 步目标）；总分按 25% / 30% / 20% / 25% 加权，缺失指数按剩余权重归一化。</li><li>仅狗屋组合采用睡眠优先版式：健康首页为「昨晚睡眠评分」大卡、睡眠时长/夜间醒来/夜间躁动三卡、生命体征三卡与 AI 健康洞察；日报为 AI 睡眠报告、睡眠评分环、睡眠表现四行、生命体征三卡与 AI 分析与建议。</li><li>报告按设备组合过滤指标：仅狗屋（Coco）只输出在窝、睡眠与心肺，仅胸背（Milo）只输出步数、活动、血氧、围栏与训练；缺失侧整卡不显示，不再留「未评估」占位。</li>
+<li>健康首页保留今日健康报告与本周健康报告两个入口行；宠物卡右上角另有单个报告历史快捷图标，进入后可切换每日 / 每周报告列表并点进对应报告；手机框内界面文案为英文，右侧说明为中文。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>图表由网页组件绘制，日期切换为视觉演示；数据为演示数据，不代表真实检测或医疗判断。</p><p class="from-phone">【手机框迁出】健康指标与趋势均为示例数据，不代表真实检测或医疗判断。</p></div>
+</section>
+
+<!-- ===== Status detail｜今日状态分析 ===== -->
+<section class="doc-page" id="doc-status-detail" data-en="Today · Status analysis" data-page="status-detail" data-group="health" hidden>
+<h2>今日状态分析</h2>
+<p class="lead">从首页任一指标环点进来，看清楚这一项分数由什么构成。</p>
+<h3>页面构成</h3>
+<p>顶部大环沿用首页的分值与配色 → 环下为指标名、评级胶囊与模型置信标签（手机框内顶栏与环下名称为 Today · Sleep / Today · Readiness / Today · Activity，指标名简称 Sleep / Readiness / Activity）→ 睡眠评分页额外展示 4 项睡眠指标卡（图标 + 指标名 + 三段档位条 + 百分比，底部三色图例）→ 睡眠时长与分期卡（总时长与 30 天均值、昨夜睡眠波形、典型范围标记、清醒 / 浅睡 / 深睡 / REM 四行占比与时长及条形图；向右拖动切换为分期时间轴分布）→ 「HOURS VS. NEEDED」睡眠时长对比需求卡（100% 达标、睡眠时长 8:42 与睡眠需求 7:39 的进度条）→ SLEEP CONSISTENCY 睡眠一致性卡（93% ▲、一周入睡/醒来时间柱状图与 OPTIMAL BED/WAKETIME 虚线范围）→ SLEEP EFFICIENCY 睡眠效率卡（97%、ASLEEP 8:42 与分段色条）→ SLEEP STRESS 睡眠压力卡（0%、23:20 – 09:41 压力折线图、HIGH 0% / 0:00 与 MEDIUM 17% / 1:25 条）→ 指标构成卡（每行：图标 + 指标名 + 标题右侧进度条 + 分项评分 /100，变化值（↑ / ↓ / →）右对齐于分值下方，低于 70 分橙色突出）→ 一周趋势卡组（Readiness 采用 7 日柱状图、橙/绿分色与今日灰底高亮；其余各项指标采用独立色值折线图，含网格线、空心节点、数值标注、今日灰底高亮与星期日期轴，折线、数值与卡头图标同色）→ 基线说明 → 「今日健康报告」入口 → 底部 AI 问题条（点击向上展开 AI 对话框）。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>睡眠评分：大环下方先展示 4 项睡眠指标（睡眠时长达标 100%、睡眠一致性 93%、睡眠效率 97%、高睡眠压力 0%），每行含图标、三段档位条与百分比，底部图例以橙 / 灰 / 绿区分「不足 / 达标 / 优秀」；随后为「睡眠时长」分期卡：8小时42分（较近 30 天 ↑）、近 30 天平均 8小时14分、22:18 – 07:00 睡眠波形折线与典型范围标记，四行分期为清醒 3% / 0:16、浅睡 40% / 3:24、深睡 38% / 3:12、REM 22% / 1:50，色条叠加虚线典型范围；在该卡上向右拖动（或点卡头箭头）即切换为分期时间轴分布，四行色条变为按整夜时间顺序排列的分段色块（清醒灰 / 浅睡蓝紫 / 深睡粉 / REM 紫），向左拖动返回占比条；其下新增「HOURS VS. NEEDED」卡，展示睡眠时长对比需求的达标百分比（100%）、HOURS OF SLEEP 8:42 对比 SLEEP NEEDED 7:39 的进度条（竖线标记需求点）；其后依次新增 SLEEP CONSISTENCY（93% ▲、83%、Mon–Fri 入睡/醒来柱状图，灰柱为历史、蓝柱为今日 0:20–8:44，两条虚线标示 OPTIMAL BED/WAKETIME）、SLEEP EFFICIENCY（97%、ASLEEP 8:42、蓝色分段条）、SLEEP STRESS（0%、23:20 – 09:41 压力折线，HIGH 0% 0:00 无填充、MEDIUM 17% 1:25 绿色填充）→ Weekly Trends 周趋势区（SLEEP PERFORMANCE 睡眠表现柱状图：Sat 19 – Fri 25 依次为 98% / 81% / 85% / 89% / 94% / 98% / 100%，今日 Fri 25 灰底高亮；HOURS VS. NEEDED (HOURS) 双折线图：图例为蓝色空心圆 HOURS OF SLEEP 与绿色空心圆 SLEEP NEEDED，睡眠时长依次 8:06 / 7:43 / 8:46 / 8:13 / 8:04 / 8:25 / 8:09，睡眠需求依次 7:39 / 6:58 / 8:00 / 7:38 / 7:39 / 7:40 / 7:39，线上标注数值、今日灰底高亮）。</li>
+<li>Readiness 保留 7 日趋势柱状图（12/20 – 12/26，低于 70 分橙色、其余绿色，柱顶显示分值，今日灰底高亮）作为一级综合评分；下方模块按三级层级分类展示：一级综合评分（L1 · Readiness）→ 二级健康维度（L2 · Heart Health / Breathing / Sleep Quality / Recent Activity）→ 三级专业指标（L3 · 各维度对应的专业指标与图表）。二级维度以 Hero 卡片呈现：上方为对应主题的手绘渐变立体插画（Heart Health 红心 / Breathing 蓝肺 / Sleep Quality 橙色弯月 / Recent Activity 青色爪印），其下为关键指标大号衬线数值与单位（如 62 bpm）及衬线短句（如 Composure found a rhythm.），再叠加白色 AI 总结卡（顶部居中圆形小图标、维度名称与 L2 标签、数据驱动的英文 AI 总结文案与向下箭头）；卡片下方 L3 指标区以彩色左边框与独立色值区分；每个三级指标卡带 L3 标签、当前值、单位、帮助按钮与对应图表（心率 / HRV / SpO₂ / 呼吸等为 7 日折线图，夜间心率趋势为夜间心率曲线，近期运动量为 7 日柱状图，横轴为星期与日期、今日灰底高亮、折线/数值/图标同色）。三级指标明细：Heart Health（Heart Rate、HRV、Night Heart Rate Trend）、Breathing（Breathing Rate、Breathing Stability、SpO₂）、Sleep Quality（Sleep Duration、Continuity、Night Restlessness）、Recent Activity（Recent Activity、Activity Load），均为演示数据。</li>
+
+<li>运动指数：大环下方以打分制展示 6 项指标（图标 + 指标名 + 进度条 + 得分 /100，下方右对齐仅保留涨跌变化，上涨 ↑ 用绿色、下降 ↓ 用红色、持平 → 用蓝色；各指标图标与进度条使用独立色值——步数达成度 92 蓝色 #3b82b8、活动时长充足度 100 青绿 #2e9b8e、热量消耗达成度 98 橙色 #e9771f、户外里程达成度 80 紫色 #8b6fc4、Joint Health 关节健康 88 玫红 #c06c84（位于 Distance Goal 下方）、静息血氧达标度 100 红色 #c95353→ Weekly Trends 周趋势区（ACTIVITY PERFORMANCE 活动表现柱状图：Sat 19 – Fri 25 依次为 82% / 76% / 91% / 79% / 88% / 96% / 92%，今日 Fri 25 灰底高亮；ACTIVE MINUTES VS. GOAL (MIN) 双折线图：图例为蓝色空心圆 ACTIVE MINUTES 与绿色空心圆 MINUTES GOAL，活动时长依次 82 / 68 / 90 / 76 / 88 / 101 / 96 分钟，目标线恒为 60 分钟，线上标注数值、今日灰底高亮；其后追加其余指标的趋势卡，实际值折线与各指标配色一致、目标线为绿色——STEPS VS. GOAL (STEPS) 步数 6,240 / 5,480 / 7,920 / 6,860 / 8,340 / 10,320 / 9,240 对比目标 10,000；CALORIES VS. GOAL (KCAL) 热量 980 / 860 / 1,110 / 940 / 1,090 / 1,230 / 1,180 对比目标 1,200；OUTDOOR DISTANCE VS. GOAL (KM) 里程 1.3 / 1.1 / 1.5 / 1.2 / 1.4 / 1.8 / 1.6 对比目标 2.0；JOINT HEALTH (SCORE) 关节健康单线图 82 / 80 / 84 / 81 / 86 / 87 / 88（玫红 #c06c84，无目标线、仅 JOINT HEALTH 图例）；RESTING SpO2 VS. GOAL (%) 静息血氧 97 / 96 / 97 / 96 / 97 / 98 / 97% 对比目标 95%，各卡图例为对应颜色空心圆与绿色空心圆 GOAL，线上标注数值、今日 Fri 25 灰底高亮）。</li>
+<li>指标帮助按钮：部分指标卡与趋势折线卡标题右侧带圆形 ? 按钮（睡眠页的 HOURS VS. NEEDED、SLEEP CONSISTENCY、SLEEP EFFICIENCY、SLEEP STRESS、SLEEP PERFORMANCE、HOURS VS. NEEDED (HOURS)；Readiness 页各指标折线卡；运动页的 ACTIVITY PERFORMANCE 与 STEPS / ACTIVE MINUTES / CALORIES / OUTDOOR DISTANCE / JOINT HEALTH / RESTING SpO2 趋势卡），点击弹出该指标的英文说明弹框（Got it 关闭）。顶部指标行、睡眠页「Sleep Duration」卡、Readiness 周柱状卡与 Mood 页四项情绪指数评分行不显示帮助按钮（Mood 周柱状卡标题右侧仍保留 ? 帮助按钮）。</li><li>仅狗屋为 Readiness + Sleep + Mood 三环，仅胸背为 Readiness（参考）+ Activity + Mood（参考）三环；直接访问当前设备组合不可用的类型时自动回落到可用项（仅胸背不提供睡眠页）。</li>
+<li>左上角返回健康首页；底部入口进入今日健康报告。</li>
+<li>底部 AI 问题条按当前板块（Sleep / Readiness / Activity / Mood）与分值主动提问；点击后该条向上拉高并出现 AI 对话框，可点快捷问题或输入文字继续对话（离线演示回答）。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>变化值与趋势均为演示数据；大环与明细均沿用首页演示数据，不代表真实检测或医疗判断。</p></div>
+</section>
+
+<!-- ===== AI Butler · Pet-exclusive chat｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-ai" data-en="AI Butler · Pet-exclusive chat" data-page="ai" data-group="ai" hidden>
+<h2>AI 管家 · 宠物专属对话</h2>
+<p class="lead">每个问题都围绕当前宠物。</p>
+<h3>页面构成</h3><p>以对话形式演示健康解读、状态查询与养宠建议；聊天再长，输入条始终固定在底部菜单之上。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>在顶部点宠物名切换（每只宠物各自保留对话）；消息滚动时该行固定不动。点 Clear 清空这只宠物的本地对话。</li>
+<li>输入问题发送，或点推荐问题，查看基于示例数据生成的预置回复。</li>
+<li>点「+」可为当前宠物添加四类附件：上传文件（支持 PDF、DOC、DOCX、TXT 等文档）、上传图片（从相册选择）、拍照（调用手机相机）、已就绪的 DNA 报告；报告回复会概括血统构成、遗传风险与特征。发送前可移除附件。</li>
+<li>点健康数据、专业报告或在线兽医，继续体验关联流程。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>回复来自本地规则与示例模板，未接入真实 AI 模型，不做图像识别、不解析文件内容；照片与文件只保留在当前浏览器会话。不发送任何网络请求。</p><p class="from-phone">【手机框迁出】AI 管家回复来自本地预置规则与模板，未接入真实模型，不发送网络请求。</p></div>
+</section>
+
+<!-- ===== Discover · Pet community｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-discover" data-en="Discover · Pet community" data-page="discover" data-group="discover" hidden>
+<h2>发现 · 宠物社区</h2>
+<p class="lead">分享日常，认识更多毛孩子。</p>
+<h3>页面构成</h3><p>按评审截图改为搜索栏 + 话题筛选 + 双列瀑布流卡片；卡片统一为图片轮播、标题、两行摘要与发布者信息，保留社区浏览、互动、发布与作者主页。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>顶部搜索栏按标题、副标题、作者与话题实时筛选卡片。</li>
+<li>分类胶囊可左右拖动（桌面端鼠标按住拖、手机端滑动）查看更多分类：For You / Following / Health / Training / Nutrition / Care / Grooming / Play / Adoption；最右侧圆形按钮打开 Stories 作者列表。</li>
+<li>卡片顶部为多图时每 3 秒自动轮播并带指示点；图片下方依次为标题、两行摘要、发布者头像与昵称、点赞数。</li>
+<li>点卡片进入帖子详情，支持点赞、收藏、评论、多图切换与话题聚合。</li>
+<li>右上角「+」发布图文，新内容进入信息流与个人主页；底部悬浮胶囊导航切换五大模块。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>点赞、评论、关注与图文内容保存在当前浏览器；上传图片仅保留在本次打开的会话中，不会发布到真实社区。</p></div>
+</section>
+
+<!-- ===== My · Personal homepage｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-profile" data-en="My · Personal homepage" data-page="profile" data-group="profile" hidden>
+<h2>我的 · 个人主页</h2>
+<p class="lead">个人信息、宠物与内容，都在一处管理。</p>
+<h3>页面构成</h3><p>展示当前演示账号的个人信息、社交统计、宠物入口与内容网格布局；右下角悬浮按钮进入 Online vet consultations。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点昵称右侧的编辑按钮进入编辑资料；点头像可查看大图。</li>
+<li>点 Posts 或 Followers 查看对应列表；切换 Moments、Liked 查看内容。</li>
+<li>点 My pets（数量直接写在标题后）管理宠物，点 Genetic Test 打开检测记录——红色「N new」为未查看记录数，打开列表后消失；点用户名下方的 Upgrade / Renew Membership 或右上角皇冠进入会员订阅，右上角齿轮进入设置。</li>
+<li>点右下角悬浮气泡按钮进入在线兽医咨询记录；按钮位于底部导航上方，仅本页出现。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>示例账号默认 Kevin；社交数据反映当前演示内容与互动情况，不代表真实账号。</p><p class="from-phone">【手机框迁出】会员标识为演示状态，不产生真实订阅或扣费。</p></div>
+</section>
+
+<!-- ===== Remote care · Live watch｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-monitor" data-en="Remote care · Live watch" data-page="monitor" data-group="monitor" hidden>
+<h2>远程看护 · 实时画面</h2>
+<p class="lead">演示远程陪伴，界面可操作。</p>
+<h3>页面构成</h3><p>历史页面：展示画面区、看护控制与 AI 健康快照（本期无对应设备）。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>查看示例画面与看护指标；本期无实时看护设备时显示空态。</li>
+<li>点 Listen、Talk、Play Sound 体验按钮状态与控制反馈。</li>
+<li>切换检测框显示，查看模拟识别事件；可进入宠物语言翻译或返回设备选择。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>本期设备仅 Smart Harness 与 Smart House，不含摄像头；本页作为历史内容保留，无对应设备时显示空态。画面使用项目自有图片，不调用摄像头、麦克风或真实视频服务。</p><p class="from-phone">【手机框迁出】实时画面与识别事件全部为模拟，不调用摄像头、麦克风或真实视频服务；画面为模拟。</p></div>
+</section>
+
+<!-- ===== Login · Account entry｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-login" data-en="Login · Account entry" data-page="login" data-group="login" hidden>
+<h2>登录 · 账号入口</h2>
+<p class="lead">品牌入口：Get Started 与四种登录方式。</p>
+<h3>页面构成</h3><p>MoonBack Logo 与 Get Started 主标题；Continue with Apple ID / Continue with Google / Continue with Email 三个浅灰胶囊按钮（图标与文字紧挨居中，Apple 图标为黑色）；按钮下方为「——— or ———」品牌蓝分隔线与 Use phone number instead 入口；圆形协议勾选框。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>初始页面只有三个按钮与 or 分隔线下的 Use phone number instead；点 Continue with Email 或 Use phone number instead 展开输入与验证码，可用 Back 回到按钮页。</li>
+<li>未勾选 Terms of Service 与 Privacy Policy 时，第三方登录、Get code、Sign in 均被拦截并提示。</li>
+<li>邮箱验证码：输入邮箱 → Get code（60 秒倒计时，演示码 123456）→ Sign in 进入 Get started 选择页；验证码页可切换为 +1 手机号。</li>
+<li>点 Terms of Service / Privacy Policy 查看对应协议页，返回后可继续登录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>本地模拟登录，不创建真实账号，不发送短信或邮件；第三方登录仅演示成功态。美国市场口径：+1 区号、英文文案；第三方统一为 Apple ID 与 Google 账号登录。</p><p class="from-phone">【手机框迁出】登录页为离线演示：不创建真实账号、不发送验证码；演示码固定 123456；未勾选 Privacy Policy 与 Terms of Service 时所有登录动作都会被拦截。</p></div>
+</section>
+
+<!-- ===== Privacy Policy ｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-privacy" data-en="Privacy Policy" data-page="privacy" data-group="login" hidden>
+<h2>隐私政策</h2>
+<p class="lead">登录页 Privacy Policy 链接的目标页。</p>
+<h3>页面构成</h3><p>App 内英文协议页，按美国市场口径列出数据收集、使用与用户权利。</p>
+<h3>可交互内容</h3><ul><li>阅读要点后点返回，继续登录。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>原型占位文案，非正式法律文件；CCPA/CPPA 条款待法务确认。</p><p class="from-phone">【手机框迁出】协议文本为原型占位，非正式法律文件；美国隐私口径（CCPA/CPPA）待法务确认。</p></div>
+</section>
+
+<!-- ===== Terms of Service ｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-terms" data-en="Terms of Service" data-page="terms" data-group="login" hidden>
+<h2>服务条款</h2>
+<p class="lead">登录页 Terms of Service 链接的目标页。</p>
+<h3>页面构成</h3><p>App 内英文协议页，说明账号与设备使用边界、健康数据免责说明。</p>
+<h3>可交互内容</h3><ul><li>阅读要点后点返回，继续登录。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>原型占位文案，非正式法律文件；最终措辞待法务确认。</p><p class="from-phone">【手机框迁出】协议文本为原型占位，非正式法律文件；最终措辞待法务确认。</p></div>
+</section>
+
+<!-- ===== Register account｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-register" data-en="Register account" data-page="register" data-group="login" hidden>
+<h2>注册账号</h2>
+<p class="lead">演示账号创建流程。</p>
+<h3>页面构成</h3><p>提供手机号 / 邮箱、密码、确认密码与协议勾选。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择注册方式，填写账号与密码，确认两次输入一致。</li>
+<li>提交后完成模拟注册并进入 Get started 选择页；返回可回到登录页。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不发送验证码、不创建线上账号，表单不保存密码。</p><p class="from-phone">【手机框迁出】注册为本地模拟，不创建线上账号、不保存密码；演示验证码固定 123456。</p></div>
+</section>
+
+<!-- ===== Forgot password｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-forgot" data-en="Forgot password" data-page="forgot" data-group="login" hidden>
+<h2>找回密码</h2>
+<p class="lead">查看找回入口并提交反馈。</p>
+<h3>页面构成</h3><p>演示账号输入、验证码输入与新密码校验。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>填写手机号或邮箱，点获取演示验证码。</li>
+<li>输入显示的演示验证码与新密码，完成后返回登录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>验证码仅供本地演示，不发送短信或邮件，不修改真实密码。</p><p class="from-phone">【手机框迁出】找回密码为本地模拟，不修改真实密码；演示验证码固定 123456。</p></div>
+</section>
+
+<!-- ===== My pets · Pet list｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-pets" data-en="My pets · Pet list" data-page="pets" data-group="home" hidden>
+<h2>我的宠物 · 宠物列表</h2>
+<p class="lead">管理每一位家庭成员。</p>
+<h3>页面构成</h3><p>展示当前演示账号下的 5 只宠物（Lucky / Milo / Coco / Bobo / Hamm），串联宠物详情、档案创建与设备关联。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点宠物卡查看详情；点 Add pet 填写新宠物信息。</li>
+<li>新增、编辑或删除后，首页与健康页的宠物选择同步更新。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>宠物信息保存在当前浏览器；删除前需确认，并解除演示设备关联。</p></div>
+</section>
+
+<!-- ===== Pet profile · Add & edit｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-pet-edit" data-en="Pet profile · Add &amp; edit" data-page="pet-edit" data-group="home" hidden>
+<h2>宠物档案 · 新增与编辑</h2>
+<p class="lead">按评审截图重做的 Add Pet 表单。</p>
+<h3>页面构成</h3><p>改为 3 标签步骤卡：① 绑定设备（扫码绑定 / 选择已有设备 / 稍后绑定）；② 基本信息（犬种图卡 + 名称选择、双列 10 个字段，新增下次疫苗接种时间）；③ 上传图片（8 角度照片）→ 完成提示 → 进入首页。顶部标签可点击跳回前一步。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>步骤①：选择 Scan 后点 Scan QR code 自动填入示例 IMEI；标题与说明已改为「Scan a device or genetic test box」，可扫描设备或基因检测盒；选择 Use an existing device 从下拉中挑选，若设备已绑定其他宠物会弹框询问是否变更归属；也可选择 I&rsquo;ll link a device later 跳过。</li>
+<li>选中 Smart Harness 后才出现 Enable shock module 开关，默认关闭；打开须先在免责声明中点 I agree &middot; Enable，取消 / 关闭弹框则保持关闭，关闭开关无需再确认。保存后写入设备，设备详情可见 Shock module 状态。</li>
+<li>步骤②：点 Small / Medium / Large 快速筛选，切换对应尺寸的犬种卡片；点犬种图卡自动填入 Breed；字段校验要求必填 Pet name 与 Weight。</li>
+<li>步骤②底部新增 Health conditions：7 项既往健康/疾病 Yes / No（Heart disease、Epilepsy、Neurological disorder、Severe cardiovascular problem、Recent major surgery、Acute injury or illness、Pregnancy）+ Other condition 文字说明；下方 Allow shock module · AI advice 根据是否勾风险项给出建议（有风险/有文字说明 → Not recommended，全部 No 且无其他说明 → No risk flag），仅建议、不覆盖步骤①的用户同意与免责声明。保存时写入宠物档案。</li>
+<li>步骤③：点虚线图片框选择本地图片预览；新增宠物须集齐 8 张照片才能保存，编辑已有宠物不重复该要求。</li>
+<li>点 Save &amp; Finish 后显示 All set! 完成页，点 Go to Home 进入首页；设备绑定 / 归属变更在保存时生效。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>照片仅保存在当前浏览器会话，通过 blob URL 预览，不上传服务器；犬种图片使用现有示例狗图，只用于演示选择交互。App 内文案按项目口径为英文，参考截图为中文界面。</p></div>
+</section>
+
+<!-- ===== Pet details｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-pet-detail" data-en="Pet details" data-page="pet-detail" data-group="home" hidden>
+<h2>宠物详情</h2>
+<p class="lead">围绕一只宠物查看信息与设备。</p>
+<h3>页面构成</h3><p>聚合宠物基本信息、事件档案入口、关联设备与编辑入口。关联设备按本宠物过滤：Lucky 2 台、Milo 1 台、Coco 1 台（House）、Bobo 与 Hamm 无设备（显示 No devices linked yet.）。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>编辑信息、进入健康页、查看事件档案（Events）。</li>
+<li>Events：进入该宠物的事件档案（疫苗、用药、健康、生活、异常）；Genetic Test：跟进基因检测进度并在线查看报告。</li>
+<li>点关联设备查看详情；删除宠物前需确认，删除后返回宠物列表。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>进入某只宠物的详情即把当前宠物切为该宠物，后续健康页与 AI 页沿用此上下文。</p></div>
+</section>
+
+<!-- ===== Genetic Test｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-genetic" data-en="Genetic Test" data-page="genetic" data-group="health" hidden>
+<h2>基因检测</h2>
+<p class="lead">扫码盒子，跟进检测状态，在线查看报告。</p>
+<h3>页面构成</h3><p>顶部宠物切换条可直接切换宠物；按当前宠物展示基因检测记录，状态分为 Sample submitted（送检中，submitted）、Testing in progress（检测中，只读）、Report ready（报告可查看）。示例记录 3 条：Lucky 2 条（Report ready / Sample submitted）、Bobo 1 条（Testing in progress）。</p>
+<p>健康二级页：本页隐藏底部标签栏，含 New Genetic Test 与 Genetic Test Report；用左上角返回箭头回到上一页。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点右上角「+」新增检测：扫码 → 宠物基本信息（可编辑）→ 确认生成 submitted 记录。</li>
+<li>送检中状态可录入运单号；检测中状态不可编辑；Report ready 后可在线查看 Genetic Test Report。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>示例宠物共 5 只：Lucky、Milo、Coco、Bobo、Hamm；仅 Lucky 与 Bobo 有基因检测记录，其余宠物进入本页显示空状态。两个 Simulate 按钮用于演示状态推进，并非真实送检；数据仅保存在本地。报告为示例，不构成医疗诊断。</p></div>
+</section>
+
+<!-- ===== New Genetic Test｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-genetic-new" data-en="New Genetic Test" data-page="genetic-new" data-group="health" hidden>
+<h2>新增基因检测</h2>
+<p class="lead">两步完成送检登记。</p>
+<h3>页面构成</h3><p>第 1 步 Scan kit 扫描盒子二维码；第 2 步 Pet info 展示宠物基本信息并可编辑。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点 Scan QR code 生成盒子编号并进入信息确认页。</li>
+<li>核对或修改宠物信息后点 Confirm &amp; create record，生成 submitted 记录并返回列表。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>扫码为模拟动作，不调用摄像头；盒子编号为示例值。</p></div>
+</section>
+
+<!-- ===== Genetic Test Report｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-genetic-report" data-en="Genetic Test Report" data-page="genetic-report" data-group="health" hidden>
+<h2>基因检测报告</h2>
+<p class="lead">在线查看宠物基因检测报告。</p>
+<h3>页面构成</h3><p>展示血统构成、遗传健康风险与特征三部分，并显示报告编号与生成日期。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>在报告就绪的检测记录中点 View Genetic Test Report 进入。</li>
+<li>点 Back to Genetic Test 返回检测列表。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>报告内容为示例数据，仅供演示，不构成兽医诊断。</p></div>
+</section>
+
+<!-- ===== My devices｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-devices" data-en="My devices" data-page="devices" data-group="home" hidden>
+<h2>我的设备</h2>
+<p class="lead">查看已绑定的演示设备。</p>
+<h3>页面构成</h3><p>展示设备名称、类型、连接状态、电量与关联宠物。共 4 台：Lucky 2 台（Harness + House）、Milo 1 台（Harness）、Coco 1 台（House）；Bobo 与 Hamm 无设备。列表汇总全部设备，不按宠物分栏。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>切换 All Devices / Harness / House 筛选。</li>
+<li>点设备查看详情，点 Add device 模拟绑定。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>设备来自本地演示数据，不做蓝牙或局域网扫描。</p></div>
+</section>
+
+<!-- ===== Add device｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-device-add" data-en="Add device" data-page="device-add" data-group="home" hidden>
+<h2>添加设备</h2>
+<p class="lead">从选择类型到完成绑定。</p>
+<h3>页面构成</h3><p>通过简化表单演示设备添加与宠物关联。首页添加入口（右上角「+」与设备区「+ Add Device」）统一走弹框流程；本页为完整表单入口，从设备列表底部按钮、宠物详情「Link device」等进入。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>设备类型只有 Smart Harness 与 Smart House（均为 Model 001）。</li>
+<li>填写设备名称与演示编号，选择关联宠物后提交。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>绑定成功后设备列表与首页立即同步；不连接真实硬件。</p><p class="from-phone">【手机框迁出】设备绑定为本地模拟，不扫描也不连接真实设备。</p></div>
+</section>
+
+<!-- ===== Device details｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-device-detail" data-en="Device details" data-page="device-detail" data-group="home" hidden>
+<h2>设备详情</h2>
+<p class="lead">从设备入口继续相关能力。</p>
+<h3>页面构成</h3><p>展示单台设备的状态与关联关系。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>切换模拟在线 / 离线，修改关联宠物。</li>
+<li>Smart Harness 可进入电子围栏与历史轨迹；两台设备都可查看健康数据与固件升级。</li>
+<li>查看固件升级，或确认解绑。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>状态切换只影响本地演示；解绑不影响真实设备。</p><p class="from-phone">【手机框迁出】设备在线状态、电量与升级均为本地模拟，不下发任何指令到硬件。</p></div>
+</section>
+
+<!-- ===== Get started · Choose a path｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-setup-choice" data-en="Get started · Choose a path" data-page="setup-choice" data-group="login" hidden>
+<h2>开始使用 · 路径选择</h2>
+<p class="lead">新注册或登录后、绑定设备前的必经页：二选一决定起步方式。</p>
+<h3>页面构成</h3><p>标题 How would you like to start? 与两张入口卡：Bind a device（设备图标）、Join a family（房子图标），底部一行提示可稍后在 My Family 处理。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点 Bind a device 进入原有的首次开箱绑定流程（扫码 / SN → 绑定账号 → 宠物档案 → 照片 → 首页）。</li>
+<li>点 Join a family 进入「加入家庭」页，输入邀请码或用输入框右侧扫码按钮回填后加入，完成后进入 My Family。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>选择仅决定演示路径，不创建真实账号、不发送邀请码；两条路径均沿用既有流程，不改动绑定规则。</p></div>
+</section>
+
+<!-- ===== New-user device binding · First-time setup｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-device-bind" data-en="New-user device binding · First-time setup" data-page="device-bind" data-group="home" hidden>
+<h2>新用户设备绑定 · 首次开箱</h2>
+<p class="lead">在 Get started 选择页点 Bind a device 后进入；扫描产品绑定码 → 绑定账号 → 建立宠物档案 → 关联产品与宠物 → 进入首页。</p>
+<h3>页面构成</h3>
+<p>新用户首次开箱流程，步骤①提供两种取号方式：扫码，或手动输入产品标签上的 SN 码；步骤②宠物档案区分 Dog / Cat 并标注必填项；没有「选择已有设备」「稍后绑定」选项；必须完成产品绑定与宠物关联才能进入首页。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>第 1 步：点 Scan QR code 模拟扫码，或在输入框填写 SN 码后点 Confirm，两种方式二选一；未确认前下方不显示任何产品信息，确认成功后下方才出现产品图片、产品名称与 SN 号，可点 Change 重新扫码或重新输入。</li>
+<li>第 2 步：点 Bind to account，把产品绑定到当前账号，产品出现在 My Devices 中。</li>
+<li>第 3 步：填写宠物档案——Type 置于表单最上方，可选 Dog / Cat（默认 Dog），切换后下方尺寸筛选与犬种区随之联动；Pet name、Type、Breed、Age、Sex、Weight、Height 前七项为必填，标签后带红色 * 标识；Emotional history、Owner、Contact、Next vaccination 为选填。选 Cat 时犬种图卡暂不提供，直接手填 Breed。</li>
+<li>第 4 步：Photos 改为普通图片上传，不区分前后左右角度，最多 12 张、也可一张不传（0 张即可继续）；点 Finish setup 显示「绑定成功」完成页，并自动 5 秒倒计时回到首页，也可点 Go to Home 立即进入。</li>
+</ul>
+<div class="callout"><h3>与 Add Pet 的区别</h3><p>Add Pet 面向已有宠物的用户：可以扫描新设备、从已有设备列表中选择，或选择 I&rsquo;ll link a device later 跳过；新用户设备绑定只能扫码，且必须绑定账号、创建宠物并关联产品，不能跳过。</p></div>
+<div class="callout"><h3>演示范围</h3><p>扫码、SN 校验、绑定与照片上传均为本地模拟，不连接真实硬件（SN 码任意填写即视为有效）；照片仅保留在当前会话，重置演示后清空。</p><p class="from-phone">【手机框迁出】设备绑定为本地演示数据，不扫描也不连接真实设备。</p></div>
+</section>
+
+<!-- ===== Pet language translation｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-translation" data-en="Pet language translation" data-page="translation" data-group="monitor" hidden>
+<h2>宠物语言翻译</h2>
+<p class="lead">暖橙 + 品牌蓝双色录音翻译页：单条模式栏、完整状态链与历史联动。</p>
+<h3>页面构成</h3><p>Translation Mode 合并为一条：默认左 Human、右 Dog，中间圆形按钮内为上下两个箭头——上方蓝色从左指向右、下方浅色从右指向左，点击翻转方向；方向与 Dog / Cat / Human 文字均已移除，仅保留图标（猫为猫脸图标）。当前宠物区右侧以浅色小图标显示另一物种（Dog 旁浅粉猫脸、Cat 旁浅橙犬形），选中的主图标居中，提示可点击切换；点宠物图标在 Dog / Cat 之间切换，方向保持不变；仅 Human → Pet 时下方常驻输入框（占位提示「您也可以直接打字输入」的英文口径），输入文字后点 Translate 生成模拟宠物语。中央大录音按钮带呼吸光晕与极简爪印装饰；录音中输入框实时显示模拟转写；结果以气泡卡展示并支持模拟播放。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>进入页面不再自动弹权限；点主按钮才触发麦克风权限引导，允许后开始录音，录音文字实时写入输入框；再点结束依次进入 Analyzing audio... / Generating interpretation...，生成后自动存入历史。</li>
+<li>每条历史支持播放（重听）、Save（弹出「Set sound title」输入框，提示保存后可用于电子围栏声音提醒）、删除；保存成功后该条 Save 变为不可点击的 Saved；保存的声音可在围栏 Voice 区点 Saved 选用；空态为插画卡 + Start Recording 引导。方向标签改为不含文字的图标组合（人像／狗／猫 + 箭头），覆盖 Human→Dog、Human→Cat、Cat→Human、Dog→Human 四种方向；结果卡与历史卡按方向分别用暖橙、粉、淡紫、淡蓝底色区分。</li>
+<li>点宠物卡片在 Dog / Cat 之间切换，当前方向保留；点中间双箭头按钮翻转方向，左右图标互换。仅 Human → Pet 时常驻输入框；输入文字后点 Translate 生成模拟宠物语并写入历史。录音中切换会提示先结束录音。</li>
+<li>图标：切换按钮改为上下两条内联 SVG 箭头（上蓝右向、下浅左向），Dog / Human / Cat 图标取自 Font Awesome v5 实体库（dog / user-alt / cat），SVG path 内联进 app.js，不依赖 CDN、不额外加载字体；空态插画中的宠物剪影随选中宠物切换。配色：宠物与操作用暖橙主色，「人类」方向图标、播放按钮、View Pet Health Report 等跨模块入口用 Logo 蓝（#2165b0）；页面另有右上冷色 / 左下暖色低透明度晕染，混合但不抢主体。</li>
+</ul>
+<div class="callout"><h3>状态演示（仅原型）</h3><p>下方按钮用于演示异常状态，不影响真实流程。</p><div class="doc-demo-row"><button data-action="trans-demo" data-value="nosound">无声音</button><button data-action="trans-demo" data-value="error">权限失败</button><button data-action="trans-demo" data-value="idle">恢复空闲</button></div></div>
+<div class="callout"><h3>演示范围</h3><p>不申请真实麦克风、不采集声音，翻译结果为预置示例；仅供原型演示。</p><p class="from-phone">【手机框迁出】语言翻译为本地模拟，不访问麦克风、不采集声音、不生成真实语音；异常状态需通过右侧「状态演示」手动触发。</p></div>
+</section>
+
+<!-- ===== Electronic fence｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-fence" data-en="Electronic fence · Live view" data-page="fence" data-group="home" hidden>
+<h2>电子围栏</h2>
+<p class="lead">设备主页：地图、围栏范围与宠物位置。</p>
+<h3>页面构成</h3><p>标题栏左侧返回、中间显示<b>当前生效围栏的名称</b>（无围栏时回退 Electronic Fence），右侧依次是<b>关闭按钮（电源图标）</b>与齿轮（Manage fences 入口）；其下为宠物与设备状态（电量百分比前带电池图标，不显示 Live 徽标）；主区为地图，叠加围栏范围、生效围栏名称与宠物位置，不显示 Updated 时间；下方是围栏告警开关（仅有开关与当前围栏，不显示数量／Manage 行）、五个控制入口，再往下是<b>最近预警记录 Recent alerts</b>（每条含等级 L1–L4、预警原因、预警措施与时间），末尾是 History 入口。本页隐藏全局底部导航。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>进入本页不再自动弹提示；附近围栏的开启提示改到首页点 Electronic Fence 时弹出（Fences nearby：单选一行 → Turn on fence／View fences），进入本页即为已选定的围栏控制台。</li>
+<li>地图上方不再出现「附近围栏」提示卡：附近围栏的发现与开启统一在首页入口弹窗完成，控制台只呈现当前生效围栏，避免同一件事在两个位置重复提示。本模块只处理常规围栏；训练围栏与训练计划已拆到 Training 模块。</li>
+<li>切换宠物（默认第一只）：点顶部宠物卡打开 Switch pet，每行显示该宠物<b>正在使用的围栏名称＋在围栏内的状态</b>（Inside zone 绿／Outside zone 红）；没有正在使用的围栏时显示 Fence off 并给出 Choose fence 按钮（点击切到该宠物并进入围栏设置页去选）；未绑定设备的宠物显示 No device；当前宠物行带 Current 标记。</li>
+<li>点围栏开关可启停当前围栏，关闭只保留范围不再告警。</li>
+<li>标题栏右侧关闭按钮：点击先二次确认（Turn off this fence? · 说明该围栏将停止看护该宠物），确认后关闭当前围栏并弹出使用报告；报告里点 Done 或右上角 ×，关闭后直接进入围栏管理页（Manage fences）。报告内的 Turn alerts back on 可一键恢复，恢复时不跳转。</li>
+<li>Find pet：选响铃时长，进入找宠模式，地图定位点变脉冲并显示倒计时。</li>
+<li>Listen：选录音时长，设备录音上传后生成一条语音片段（半实时，非通话）。录音不再在控制台单独列出，控制台下方改为展示最近预警记录。</li>
+<li>最近预警记录（Recent alerts）：按时间倒序最多 3 条，左侧是等级胶囊（L1 浅橙／L2 橙／L3、L4 红），中间粗体为<b>预警原因</b>（Near boundary／Left the zone／Moving away／Far away ＋ 距边界米数），下面一行是<b>预警措施</b>与该次时间（如 Push + Vibrate · Yesterday · 18:02）。数据按当前宠物过滤。</li>
+<li>Talk：按住说话（最长 10 秒），松开提示已发送、设备播放中。</li>
+<li>Vibrate：节奏（短／长／双）＋次数 1–5，另有召回快捷项。</li>
+<li>Shock：默认关闭，需完成 3 步准入（风险说明→体型与训练阶段→确认不能替代实体围栏），开启后可选档位与时长，执行后锁定 5 秒。</li>
+</ul>
+<h3>分级预警与动态升降级（方案说明）</h3>
+<p>按宠物与围栏边界的距离分四级，越远级别越高：L1 Near boundary（默认 3 m）、L2 Left the zone（默认 10 m）、L3 Moving away（默认 15 m）、L4 Far away（默认 20 m）；阈值可在编辑页 3–2000 m 自设。每级触发哪些 Action（Push／Vibrate／Voice／Shock）由用户在编辑页自行设置，L1／L2 默认开启且不可关闭，L3／L4 默认关闭、可自由开关。</p>
+<p>升降级按宠物「收到预警后的行为」动态调整：若在 60 s 窗口内持续向围栏靠近（距离变化超过 5 m、连续两次），预警等级降一级；若持续远离则升一级。每次只调一级、1 s 节流，并自动跳过已关闭的等级；自动升档永不触发电击（Shock 仅可手动执行）。地图 meta 行的等级胶囊以 L0 Inside／L1–L4 与 ↑／↓ 箭头显示当前级别及变化方向。</p>
+<h3>离开模式提醒（方案说明）</h3>
+<p>当宠物长期在围栏外（离边界 &gt;50 m）、且持续与主人手机保持近场（&lt;5 m，通过授权手机定位＋宠物设备定位＋BLE 近场综合判断，说明是主人带宠外出而非走失）达 10 分钟，App 弹窗提醒 Still need this fence?：Keep fence on 保留；忽略或点 Later 记为一次无确认，最多提醒 3 次，3 次均无确认则自动把该围栏关为草稿并提示。回到 50 m 内重新计时；提醒状态行显示 Away 倒计时与第几次提醒。</p>
+<h3>围栏数量与自动匹配（方案说明）</h3>
+<p>App 端围栏数量不限，设备端最多存储 4 个。系统按宠物设备当前位置自动匹配最近的围栏：目标围栏未在设备端则后台自动下发；已在设备端且版本一致则直接调用；版本不一致则自动更新后使用。下发、更新、槽位淘汰与围栏切换全程无感，不弹窗、不显示进度、不需要用户手动同步，仅失败时才在顶部横幅提示重试。编辑围栏会使版本号自增，下次匹配到时自动更新。完整判断规则见《电子围栏规则》第六章。</p>
+<h3>提示框一览</h3>
+<p>本模块共 9 种提示，按出现时机排列；手机框内按「出现时机」操作即可复现。</p>
+<ul class="doc-prompts">
+<li><span class="pg pg-modal">弹窗</span><b>Fences nearby</b>｜首页点 Electronic Fence，且该宠物有界内或 200 m 内未启用的围栏 → 行内单选（每只宠物只能选 1 个）；Turn on fence 未选中时禁用，点击后把所选围栏置为正在使用并直接进入该围栏的控制台页面，View fences 进围栏设置页；无候选不弹、直接进控制台。</li>
+<li><span class="pg pg-modal">弹窗</span><b>Fence turned off · Usage report</b>｜关闭正在使用的 In use 围栏 → 提示关闭成功并弹出使用报告：Active time／Out-of-zone alerts／Alerts sent／Last alert，底部 Turn alerts back on 可一键恢复。</li>
+<li><span class="pg pg-modal">弹窗</span><b>Still need this fence?</b>｜宠物离栏 &gt;50 m 且与授权手机 &lt;5 m 持续 10 分钟 → Keep fence on 保留并停止提醒；Later 或忽略记 1 次无确认，满 3 次自动关为草稿。</li>
+<li><span class="pg pg-banner">横幅</span><b>同步失败</b>｜下发／更新 ACK 超时或失败 → 卡片顶部 N fences failed to sync，点进围栏可重试；成功时全程不提示。</li>
+<li><span class="pg pg-modal">弹窗</span><b>Shock 三步准入</b>｜首次开启电刺激 → 风险说明 → 体型与训练阶段 → 确认不能替代实体围栏，三步全过才可启用。</li>
+<li><span class="pg pg-modal">弹窗</span><b>删除围栏</b>｜编辑页点右上垃圾桶 → 二次确认后从设备移除并返回列表。</li>
+<li><span class="pg pg-modal">弹窗</span><b>保存预警方案</b>｜编辑页点 Save current → 输入方案名（≤20 字符）保存，之后可在 Select a warning plan 中套用或删除。</li>
+<li><span class="pg pg-toast">轻提示</span><b>操作结果</b>｜启停、切换、报告恢复等即时反馈（Fence alerts on／off、「旧围栏名」turned off · one fence per pet、Fence alerts off — no confirmation after 3 reminders），约 2 秒自动消失。</li>
+<li><span class="pg pg-empty">空态</span><b>Location device required</b>｜当前宠物未绑定智能胸背 → 空态说明＋Add device，不显示围栏列表。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>地图、定位、语音与指令均为本地示意，不下发真实指令；升降级由模拟位置随时间变化触发。离开模式用控制台的 Away mode 开关模拟「主人带宠外出」，计时以 60× 加速演示（10 分钟≈10 秒），可实测三次提醒与自动关闭。</p><p class="from-phone">【手机框迁出】找宠／监听／对讲为演示状态流转，不产生真实音频。</p></div>
+</section>
+
+<!-- ===== Manage fences｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-fences" data-en="Manage fences" data-page="fences" data-group="home" hidden>
+<h2>围栏管理</h2>
+<p class="lead">多围栏列表与下发同步状态。</p>
+<h3>页面构成</h3><p>顶部为宠物切换条（圆形头像＋名字，选中态蓝圈蓝字）；下方统计头三格：In use（当前生效的围栏，最多 1 个，带设备图标；<b>数字可直接点击，跳到该围栏的正在使用页</b>）／Active（已启用的围栏数）／Total（该宠物全部围栏数）；中部为围栏卡片，每行只有名称、形状／面积与右侧启停开关，不显示同步状态或更新时间，正在使用的围栏以蓝色描边＋浅蓝底＋加粗名称＋设备图标加重显示，默认最多 4 张；底部为最近越界告警与 History 入口（每次开启围栏的会话记录）。本页隐藏全局底部导航，末端以 Back to live view 返回控制台。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点头像切换宠物，围栏列表随之刷新；该宠物无设备时显示 Location device required 空态。</li>
+<li>点行内名称区域进入编辑页；开关直接在行右侧完成启停，无需进入编辑页。</li>
+<li>每行右侧为启用／关闭开关：打开即启用并在后台下发，关闭即停用并降为草稿；关闭正在使用的 In use 围栏时，提示 Fence alerts off 并弹出该围栏的使用报告（Active time／Out-of-zone alerts／Alerts sent／Last alert），报告中可一键 Turn alerts back on。</li>
+<li>越界告警标注 hdop，精度差的一条直接标出 low accuracy。</li>
+<li>围栏超过 4 个时列表只展示前 4 张，点 Show N more 展开全部围栏并出现搜索栏，按名称筛选；Show less 收起。</li>
+<li>In use 同一时刻只有一个：取第一个已启用且已同步到设备的围栏（本月示例为 Home zone）；该行以蓝色描边、浅蓝底、加粗名称和设备图标整体加重显示，名称右侧带「In use」动态标识（5px 蓝色脉冲点，1.5 s 呼吸）。</li>
+<li>卡片副行显示围栏形状与面积；训练围栏与训练计划已拆到 Training 模块，本页不再出现 Training 类型或训练时间。</li>
+<li>同一宠物同一时刻只能启用 1 个围栏：打开某行开关时，若该宠物已有启用的围栏，系统自动把它关掉并降为草稿，提示「“旧围栏名” turned off · one fence per pet」；列表里因此不会出现两行同时为开。多只宠物各自独立，互不影响。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>同步状态与告警为本地演示，不代表真实设备。</p><p class="from-phone">【演示器行为】刷新页面时示例围栏（Lucky 6 个、Milo 1 个）的启停与同步状态会回到初始态（Retry sync 恢复），自己新建的围栏保持不变。</p></div>
+</section>
+
+<section class="doc-page" id="doc-fence-edit" data-en="Fence editor" data-page="fence-edit" data-group="home" hidden>
+<h2>围栏编辑</h2>
+<p class="lead">在地图上画范围并按规则校验。</p>
+<h3>页面构成</h3><p>顶部为宠物选择（无智能胸背的宠物灰显）；地图上只有 4 个顶点手柄；其下依次为名称、Warning 开关（开启后先显示方案选择区，选择或新建方案才展开 L1–L4 四级设置）、底部单个 Save 按钮；删除在右上角垃圾桶图标（仅编辑已有围栏时出现），点击弹确认框。本页只编辑常规围栏；训练围栏与训练计划已拆到 Training 模块。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>只支持 4 点手绘：拖动 4 个顶点改变形状，边自交叉或超过 50 km² 时保存置灰并给出原因。</li>
+<li>顶部切换宠物即为该宠物新建围栏；选择没有智能胸背的宠物会弹出提示，并可直接去添加设备。</li>
+<li>开启 Warning 后先显示方案选择区：下拉框（默认 Select a warning plan，选项为已保存方案）＋ 文字 or ＋ 按钮 Add a new plan。点 Add a new plan 或选中已有方案，才展开下方预警级别设置；关闭 Warning 再开、或重新进入编辑页时回到方案选择态。</li>
+<li>预警分 L1–L4 四级（Near boundary／Left the zone／Moving away／Far away）：L1／L2 默认开启且开关锁定不可关闭，L3／L4 默认关闭、可自由开关，关闭某级时隐藏其动作区且等级判断自动跳过；四级名称均可编辑（≤24 字符，留空回退默认名）。</li>
+<li>每级可多选 Action（Push／Vibrate／Voice／Shock），勾选哪个，其正下方才展开该动作独立参数区，遵循 PRD 与 MQTT 协议：Vibrate＝节奏 short／long／double ＋ 次数 1–5 ＋ 离栏距离／间隔（默认 5 m／5 min）；Shock＝档位 1–3 ＋ 时长 100–3000 ms（3 档 ≤1000 ms、两次间隔 ≥5 s）＋ 离栏距离／间隔（默认 10 m／10 min，未过三步准入时灰显）；各动作参数互不影响。</li>
+<li>Save 保存围栏且沿用当前启用状态：新建围栏保存即启用（不占用设备槽位、不立即下发），编辑已启用围栏保持启用、编辑未启用围栏保持未启用；实际下发由「按宠物位置自动匹配到该围栏」在后台完成。启用状态也可在围栏列表右侧开关或首页弹窗里改。</li>
+<li>拖动 4 个顶点时，四边形中央实时显示当前面积（白色胶囊），随形状变化更新数字与位置；拖动框内部可整体移动四边形，越界自动限位。</li>
+<li>地图可用鼠标滚轮以指针位置为中心缩放（1×–2.8×）；放大后仍可拖动顶点或整体移动，面积按原始坐标计算。</li>
+<li>地图右上角搜索按钮默认折叠，点击展开搜索框；可按示例地点切换，底图名称、底色与道路随之更新。选中地点或点击地图其他位置自动折叠。</li>
+<li>Vibrate／Shock 参数区各可添加语音：选择音频文件、录音，或点 Saved 选用从宠物语言翻译保存的声音；生成条目后可试听或移除。</li>
+<li>Warning 区可将当前设置 Save current 存为方案；点方案即套用，× 删除。方案随围栏一起保存。</li>
+<li>面积小于 2,000 m² 可保存，但提示定位漂移可能误报。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>面积为示意换算（绘图区 = 1 km × 1 km），不用于真实地理计算。</p><p class="from-phone">【演示器行为】地点搜索、音频文件与录音均为离线演示，不接地图服务、不上传音频；桌面端滚轮模拟手势缩放。</p></div>
+</section>
+
+<!-- ===== History｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-history" data-en="History · every fence session" data-page="history" data-group="home" hidden>
+<h2>历史记录</h2>
+<p class="lead">每次开启围栏都会留下一条会话记录。</p>
+<h3>页面构成</h3><p>进入口在围栏控制台与围栏列表底部，入口名为 History。页面按时间倒序列出该宠物的每次会话卡：右侧为围栏名，下一行为日期＋起止时间＋时长；卡片下方三行分别是 Location（地点与越界距离）、Alerts（本次告警次数与最高等级）、Report（Usage report）。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>Location 行点击进入 Location history（该次活动的轨迹示意页）。</li>
+<li>Alerts 行点击弹出 Session alerts，逐条列出本次会话的告警时间与触发的动作等级；本次无告警时显示 No alerts during this session。</li>
+<li>Report 行点击弹出 Usage report：Active time（本次生效时长）、Alerts sent（告警下发次数）、Out of zone（越界距离）三格；下方是一段 1–2 句会话总结，说明越界表现、动作是否起效与下次建议。训练记录与评分已拆到 Training 模块。</li>
+<li>最高等级达到 L3 时 Alerts 行数值转为红色，便于快速扫出严重会话。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>会话记录为本地示例数据（Lucky 2 条、Milo 1 条），不接设备、不随时间新增。</p><p class="from-phone">【演示器行为】点击任一行只做前端展示，不产生真实轨迹文件或报告导出。</p></div>
+</section>
+<section class="doc-page" id="doc-events" data-en="Events" data-page="events" data-group="home" hidden>
+<h2>事件记录</h2>
+<p class="lead">每只宠物一份事件档案：疫苗、用药、健康、生活、异常都能记录与安排。</p>
+<h3>页面构成</h3><p>顶部宠物切换条；Upcoming / History 两个 Tab；类型筛选胶囊（All 与 Vaccine、Medication、Health、Lifestyle、Abnormal、Other）。Upcoming 每行是类型图标 + 标题 + 规则或备注 + 右侧到期状态（Today 橙、Overdue 红）与 ✓ 打卡；History 按时间倒序显示 Done / Skipped。</p>
+<h3>可交互内容</h3><ul>
+<li>Upcoming：一次性事件显示日期与时间；重复事件显示规则（每日 / 每周 / 每月 / 每年、每 N 个周期、每天多个时间点、重复 X 天或指定多个日期 On dates）；疫苗的每个 Next due 各占一行。</li>
+<li>点行进入事件详情；点右侧 ✓ 直接完成当前一次（重复事件写入一条 occurrence 记录；疫苗为顺延一年并新增一条接种记录）。</li>
+<li>右上 + 新建事件；History 可按类型筛选；Bobo / Hamm 无事件时显示空态，可直接新增（Events 不依赖设备）。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>事件与打卡记录仅保存在本地，不推送真实提醒；异常事件（Out of zone、Battery low、Sleep insight、Heart rate high、Recall completed）与疫苗、用药为演示种子，不由设备或医疗系统自动生成。</p></div>
+</section>
+
+<!-- ===== Event detail｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-event-detail" data-en="Event details" data-page="event-detail" data-group="home" hidden>
+<h2>事件详情</h2>
+<p class="lead">一只宠物的一条事件：规则、下次时间、备注与打卡记录。</p>
+<h3>页面构成</h3><p>顶部类型图标 + 标题 + 类型标签（Done / Skipped、Auto）；信息卡列出 Pet、When 或 Repeat、Duration / Dates、Next、Next due（多个日期逐行）、Dose、Vet / clinic、Symptoms、Reminder、Source；Notes 单独一张卡；重复事件再显示 Recent 打卡记录。</p>
+<h3>可交互内容</h3><ul>
+<li>重复事件：Mark done（记录当前 occurrence）、Skip、Snooze 1 day。</li>
+<li>一次性事件：Mark done / Skip；疫苗且含 Next due 时显示 Record booster，点击后新增一条今天的接种记录（顺延一年写入新记录），并把所点的那条 Next due 从原记录移出；列表行右侧 ✓ 同口径。</li>
+<li>底部 Edit 进入编辑页，Delete 二次确认后删除该事件及其打卡记录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>打卡与顺延只更新本地演示数据，不写入设备或医疗系统。</p></div>
+</section>
+
+<!-- ===== Event edit｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-event-edit" data-en="New / Edit event" data-page="event-edit" data-group="home" hidden>
+<h2>新增 / 编辑事件</h2>
+<p class="lead">单页表单，一次性与重复事件共用。</p>
+<h3>页面构成</h3><p>字段顺序：Pet（默认当前宠物）、Type（Vaccine / Medication / Health / Lifestyle / Abnormal / Other 六项胶囊）、Title、Repeat 分段（One-time / Repeat）、时间或重复规则、类型专属字段、Reminder、Notes。</p>
+<h3>可交互内容</h3><ul>
+<li>One-time：Date 必填，Time 选填。</li>
+<li>Vaccine 的 Next due date &amp; time 可增删多条（最多 8 条），每条同时选日期与时间；Upcoming、详情、行副标题与 Booster 顺延均带时间，旧的单日期数据仍兼容。</li>
+<li>Reminder 新增 15 minutes before、1 hour before 与 Custom：自定义可填提前 X 分钟／小时／天，详情页显示实际值；旧提醒选项仍兼容。</li>
+<li>Vaccine 仅在 Repeat 模式下显示 Next due date &amp; time；One-time 模式下隐藏该区块，其他字段与 Repeat 选项不变。</li>
+<li>Repeat 的 Times 仅 Medication 可增删多个时间点；其他类型固定一个时间，无 Add time 与删除按钮。</li>
+<li>Repeat：Frequency（Daily / Weekly / Monthly / Yearly）+ Every N；Weekly 可选多个星期；Times 可添加/删除最多 8 个时间点（默认 1 个）；Ends 三选 Never / After X days / On date；On date 可添加/删除多个日期（最多 8 个），重复只落在这些日期的 Times 时间点上。</li>
+<li>类型联动：Vaccine 显示 Next due（可添加/删除多个日期，最多 8 个，每个日期在 Upcoming 各占一行）/ Dose / Vet clinic，Medication 显示 Dose，Health 显示 Symptoms；Reminder 为 No reminder / On due / 1 day before / 3 days before。</li>
+<li>保存后回到 Events 列表并 toast；编辑重复事件只改规则，不改已有打卡记录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>内容只归属所选宠物；不校验真实医疗周期。</p></div>
+</section>
+
+<section class="doc-page" id="doc-training" data-en="Training · plans &amp; reports" data-page="training" data-group="profile" hidden>
+<h2>训练</h2>
+<p class="lead">训练计划与训练报告互相独立，报告在每次训练结束后自动生成。</p>
+<h3>页面构成</h3><p>顶部为训练概览（Sessions／This week／Best score）；其下为计划卡区，每张卡标题下显示宠物名与计划起止日期、已训练／总训练次数（未结束如 3 / 12 sessions；已结束计划按全部完成显示，如 12 / 12 sessions）；计划名右侧为 Copy 复制图标（复制为今天起的新计划）；未结束卡右上角为 Edit 铅笔图标（进计划编辑页），按钮区为 Pause／Delete；已结束卡不显示 Edit／Pause／Delete，只显示 Report 按钮（进整份训练计划报告）；下次训练或已结束状态徽标在按钮下方；新增计划入口在标题 Training 右侧的 + 图标；再下方为 Recent sessions 最近会话列表：每行显示评分环形图（绿／橙／红，按分数填充）、训练计划、宠物名、日期、时长与结束原因，点行进入对应训练报告。标题 Training 右侧的 + 图标新增训练计划、History 图标进入 Training history 训练历史记录页；入口在首页 Quick Access 的 Training 图标与个人中心的 Training 卡。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>训练计划：Add training plan 进入计划编辑页，先在地图上画该计划专用的训练区域并设 Warning 预警，再填计划名、宠物、起止日期、起止时间、Repeat（Daily／Weekly／Custom／No repeat）与自定义天数；单次窗口不超过 30 分钟，保存时校验区域与日期时间。Copy 复制计划（新 id、名称加 copy、进度清零、日期从今天起按原跨度重排）；Edit 图标载入原值；Pause 切换暂停，暂停后状态徽标显示 Paused、按钮变 Resume；Delete 弹确认；已结束（Ended）计划只留 Report，点击进入 Training plan report（含全部 12 条训练会话数据）；计划状态按当前日期计算；区域信息在编辑页内设置。</li>
+<li>训练计划与电子围栏彻底分开：围栏侧不再有 Regular／Training 类型切换、训练计划与橙色训练主题；训练侧不再出现围栏范围编辑。</li>
+<li>三条示例会话（Milo 88 分、Lucky 76 分、Milo 64 分），分别对应正常结束、到达时长、主人离开训练区域三种结束原因。</li>
+<li>点任意一行进入 Training Report，报告按 id 区分，内容随会话变化。</li>
+<li>列表为只读：报告在训练结束时自动生成，本原型不提供手动新增／删除。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>计划与会话数据为本地示例，不接设备、不上传；评分与统计为示意值。</p><p class="from-phone">【演示器行为】训练计划与记录保存在本地，刷新后保持不变。</p></div>
+</section>
+
+<section class="doc-page" id="doc-training-plan" data-en="Training plan · Add &amp; edit" data-page="training-plan" data-group="profile" hidden>
+<h2>训练计划</h2>
+<p class="lead">新增或编辑一条带专用训练区域、按时段生效的训练计划。</p>
+<h3>页面构成</h3><p>顶部为宠物选择条；其下 <b>Training area</b> 区域设置：地图画 1–4 个矩形（顶点可拖、框内可整体移动、须连通、单块 ≤50 km²）、地点搜索、Plan name、Warning 开关与预警方案／L1–L4 四级设置；再下为 <b>Schedule</b>：Training Date（起止日期双选择器）与 Training time（起止时间双选择器，窗口 ≤30 分钟）、Repeat（Daily／Weekly／Custom／No repeat）；Repeat 联动显隐：Daily 仅显示 Repeat every (days)，Weekly 仅显示 On days，Custom 仅显示 Training dates（日期多选，限定在 Training Date 范围内），No repeat 三者均不显示；底部 Save 与 Delete（仅编辑已有计划时显示）。本页隐藏全局底部导航。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>训练区域为该计划私有：地图交互与围栏编辑页一致（拖顶点、整体移动、Add rectangle、滚轮缩放 1–2.8×、地点搜索），但该区域只存在计划里，<b>不进入围栏列表、不占用设备槽位、不参与自动匹配</b>；区域名称默认取计划名。</li>
+<li>Warning 预警与围栏编辑页同一套：选方案或新建后展开 L1–L4 四级（Push／Vibrate／Voice／Shock），L1／L2 默认开启且锁定；这些设置随计划保存，使用时按计划时段生效。</li>
+<li>单次窗口不超过 30 分钟：Training time 起止相差超过 30 分钟时保存拦截并提示。</li>
+<li>日期与时间校验：Training Date 结束不早于开始、结束时间晚于开始时间；Weekly 至少选一天，Custom 至少选一个日期且须落在 Training Date 范围内。</li>
+<li>保存后回到 Training 页，计划卡显示计划名、宠物名与起止日期，下次训练或已结束徽标在 Edit／Delete 下方。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>训练区域、面积与预警均为本地示意，不下发设备、不进入围栏管理。</p><p class="from-phone">【演示器行为】计划与区域保存在浏览器本地，刷新后保持不变。</p></div>
+</section>
+<section class="doc-page" id="doc-training-history" data-en="Training history · all session reports" data-page="training-history" data-group="profile" hidden>
+<h2>训练历史记录</h2>
+<p class="lead">所有训练会话报告，按时间倒序。</p>
+<h3>页面构成</h3><p>顶部为历史概览（Sessions／Average／Best score），其下为宠物切换条、Plan reports 计划报告列表（已结束计划，显示 100% 完成率环形图、计划名、宠物·起止日期与 total/total sessions 如 12 / 12，点行进整份计划报告）与 All sessions 列表（带条数徽标）；每行显示评分环形图（绿／橙／红，按分数填充）、训练计划、宠物名、日期、时长与结束原因，点行进入对应 Training Report。本页隐藏全局底部导航，入口在 Training 页标题右侧的 History 图标。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>默认显示全部会话与全部已结束计划报告；点顶部宠物头像只看该宠物，点 All 恢复全部；Plan reports／All sessions 徽标随筛选更新；计划报告行进入 Training plan report。</li>
+<li>点任意一行进入 Training Report，按 id 区分、内容随会话变化。</li>
+<li>列表为只读，报告在训练结束时自动生成，本原型不提供手动新增／删除。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>会话数据为本地示例，不接设备；评分与统计为示意值。</p><p class="from-phone">【演示器行为】历史记录由示例数据渲染，刷新后保持不变。</p></div>
+</section>
+<section class="doc-page" id="doc-training-report" data-en="Training Report · Auto-generated style" data-page="training-report" data-group="profile" hidden>
+<h2>训练报告</h2>
+<p class="lead">训练结束后自动生成的单页报告样式，只读、可分享可保存。</p>
+<h3>页面构成</h3><p>暖橙＋品牌蓝的单页报告卡：顶部眉标 MOONBACK · TRAINING REPORT、宠物名与会话日期／计划／区域；其下为大号评分环（0–100）与结论标签，四宫格关键指标（Duration／Boundary events／Recalls／Response rate），分阶段反馈横向条形（L1 声音／L2 振动／L3 干预／召回），会话事件时间轴，AI 小结与下节训练建议，底部 Share／Save 按钮。本页隐藏全局底部导航。</p>
+<h3>样式要点</h3>
+<ul>
+<li>评分环用 SVG 描边按分数填充，85 分以上绿、70–84 橙、70 分以下红；训练页与历史页的评分环形图同口径。</li>
+<li>条形图宽度按该阶段次数相对最大值换算，L3 干预为 0 时显示空条，体现「本次未使用电刺激」。</li>
+<li>时间轴只显示相对训练区域的事件，不显示坐标；电刺激状态显著标注 Not authorized。</li>
+<li>报告内文案全英文，图标为内联 SVG，无外部字体与 CDN。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>报告为只读示例，Share／Save 仅弹出演示提示，不导出文件、不接分享 SDK。</p><p class="from-phone">【演示器行为】评分、指标、时间轴与 AI 小结均为本地示例数据。</p></div>
+</section>
+<section class="doc-page" id="doc-training-plan-report" data-en="Training plan report · whole plan" data-page="training-plan-report" data-group="profile" hidden>
+<h2>训练计划报告</h2>
+<p class="lead">已结束训练计划的整份报告：完成进度、计划设置与会话记录汇总。</p>
+<h3>页面构成</h3><p>暖橙＋品牌蓝单页报告：顶部眉标 MOONBACK · TRAINING PLAN REPORT、计划名、宠物与 Repeat／起止日期，右下 Plan ended 徽标；其下为完成率环形图（done/total 百分比）与结论标签（Plan completed／Mostly completed／Ended early），四宫格关键指标（Sessions done／Completion／Session reports／Average score），Plan setup 卡（Pet／Date range／Schedule／Training area 面积与矩形数／Warning 启用级别数），Session reports 列表（按计划 totalCount 生成的 12 条训练会话，每条含评分环形图、日期、时长与结束原因，点行进该次训练报告），AI plan summary 与 Next steps，底部 Share／Save。本页隐藏全局底部导航。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>入口：Training 页已结束计划卡的 Report 按钮，或 Training history 的 Plan reports 行；参数 id 区分计划。</li>
+<li>已结束计划视为全部完成（done＝total，如 12 / 12、完成率 100%）；平均分与 Best 由这 12 条会话实时计算；区域面积按计划自有 rects 的并集计算。</li>
+<li>列表与会话记录只读；Share／Save 仅弹演示提示。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>计划与会话均为本地示例数据，不接设备、不上传。</p><p class="from-phone">【演示器行为】报告由本地示例数据计算生成，刷新后保持不变。</p></div>
+</section>
+
+<section class="doc-page" id="doc-trajectory" data-en="Location trail" data-page="trajectory" data-group="home" hidden>
+<h2>历史轨迹</h2>
+<p class="lead">回顾示例活动路线。</p>
+<h3>页面构成</h3><p>按宠物与日期展示轨迹示意、里程与活动时长。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择日期切换示例轨迹，点播放可看定位点沿路线移动。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>路线为离线 SVG 示意，不能用于真实定位。</p><p class="from-phone">【手机框迁出】轨迹为示例数据。</p></div>
+</section>
+
+<!-- ===== Electronic check-in｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-checkin" data-en="Electronic check-in" data-page="checkin" data-group="home" hidden>
+<h2>电子打卡</h2>
+<p class="lead">为一次到访留下记录。</p>
+<h3>页面构成</h3><p>展示打卡地点输入与历史打卡记录。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>填写地点，点打卡，查看新增的时间记录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不调用定位权限，地点由用户输入，记录保存在本地。</p><p class="from-phone">【手机框迁出】打卡记录仅保存在本地。</p></div>
+</section>
+
+<section class="doc-page" id="doc-daily-sleep" data-en="今日健康报告" data-page="daily-sleep" data-group="health" hidden>
+<h2>今日健康报告</h2>
+<p class="lead">一页看懂昨晚的睡眠，并按 PRD 口径给出六维深度分析。</p>
+<h3>页面构成</h3><p>日期切换下方依次展示 AI 健康总结（综合睡眠、运动、血氧、围栏、训练的文案；评分环下方标注 Readiness、右侧并列睡眠评分与运动指数两项带进度条与口径说明的指数；评分区不再放四卡；深睡占比 / 夜间中断 / 压力指数 / 夜间最低心率四张活泼卡置于睡眠表现标题下方、数据行之前，避开今日健康概览的运动、血氧明细重复项）、今日健康概览（总睡眠时长、主要休息时段、白天小睡，并新增运动、血氧、电子围栏、训练记录四行明细）、睡眠表现（合并睡眠连续性 / 夜间躁动 / 睡眠规律性、睡眠分布与中断；近期变化值置于柱状图上方），再按《宠物智能硬件矩阵 PRD v1.2》《宠物健康模块 PRD》追加深度信息：活力卡与心肺卡两张带标题的信息卡（心肺卡合并睡眠期平均静息心率 / 呼吸频率 / HRV，每行显示变化图标，少量示例标异常）、电子围栏记录与训练记录两张独立卡（PRD 6.1 安全卡 / 5.5）、深度分析与总结（PRD 6.3 六维聚合、归因判断、≤3 条含目标值建议），最后为 AI 分析与建议。</p>
+<h3>可交互内容</h3><ul><li>仅狗屋切换为睡眠优先日报：AI 睡眠报告 Hero、睡眠评分环、睡眠表现四行、生命体征三卡、AI 分析与建议（表现良好 3 条 + 今日建议 2 条）。</li><li>按设备组合过滤：仅狗屋隐藏运动、血氧、电子围栏、训练与活力卡，心肺卡只留心率/呼吸/HRV；仅胸背隐藏睡眠表现、睡眠评分与心肺指标，心肺卡改为「血氧卡」。</li><li>顶部日期左右切换为视觉演示，展示不同日期的报告壳层。</li><li>评分环、状态条与分段图均为网页组件绘制，随手机宽度自适应。</li><li>活力卡与心肺卡按当前宠物实际绑定设备组合输出，缺失指标标「未评估」；心率相关指标异常时以红色状态标签突出。</li><li>深度分析中的睡眠评分 88、运动指数、总睡眠 / 深睡 / 中断、在栏率、被预警次数、训练时长与评分均与健康首页同口径，随宠物切换同步。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>数值为示例，不代表真实检测或医疗判断。</p></div>
+</section>
+
+<section class="doc-page" id="doc-weekly-report" data-en="每周健康报告" data-page="weekly-report" data-group="health" hidden>
+<h2>每周健康报告</h2>
+<p class="lead">七天平均值、趋势对比与胸背活动汇总。</p>
+<h3>页面构成</h3><p>顶部日期范围下方依次为：AI 周报摘要卡（宠物照片 + 定性总结）、睡觉综合评分与运动综合评分两张概览卡（较上周变化）、运动指数趋势卡（近 7 天柱状图，末点气泡显示当日指数）、睡眠评分趋势卡（本周橙色实线与上周灰色虚线双线对比，Y 轴 60–100，末点气泡显示当日分值）、本周关键指标卡（平均睡眠时长 / 平均静息心率 / 平均呼吸频率 / 平均 HRV / 日均运动量（卡路里）/ 平均血氧，右侧显示较上周变化）、睡眠与作息三行、胸背活力卡（本周日均：步数 / 活动 / GPS / 热量）与心肺卡（本周平均：静息心率 / 夜间最低心率 / 呼吸频率 / HRV / 静息血氧 / 血氧恢复时长）各含图标与较上周变化、异常事项卡，以及 AI 健康洞察（三条洞察 + 本周建议）。</p>
+<h3>可交互内容</h3><ul><li>仅狗屋时概览区并列「睡觉综合评分」与「本周平均睡眠时长 8小时36分钟 · 较上周 ↑ +18分钟」两张卡。</li><li>概览卡、趋势图、关键指标与洞察按设备组合过滤：仅狗屋不显示运动指数与胸背明细，仅胸背不显示睡眠趋势、睡眠与作息及心率/呼吸/HRV。</li><li>从健康首页的「本周健康报告」进入；页底「查看趋势分析」进入同属每周健康报告的趋势页，含睡眠评分趋势、生命体征趋势、详细数据与历史周报。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>周报为演示数据，不构成医疗建议。</p></div>
+</section>
+
+<section class="doc-page" id="doc-trend-analysis" data-en="每周健康报告" data-page="trend-analysis" data-group="health" hidden>
+<h2>趋势分析与历史周报</h2>
+<p class="lead">趋势、明细、历史三种视角。</p>
+<h3>页面构成</h3><p>顶栏「每周健康报告」+ 分享；三个 Tab：趋势分析、详细数据、历史周报。趋势分析首图可切换「Sleep / Sleep Duration」（评分 Y 轴 60–100，时长 Y 轴 470–550 分钟，右上显示本周平均 86 / 8小时36分）、生命体征趋势（静息心率 / 呼吸频率 / HRV / 血氧四个切换项，血氧 Y 轴 90–100）、建议与导出 PDF / 分享给兽医按钮。详细数据内分两张独立卡片：上方「睡眠数据」（Date / Sleep Duration / Sleep / Rating），下方「健康指标」（日期 / 心率 / 呼吸 / HRV / 血氧）。</p>
+<h3>可交互内容</h3><ul><li>仅胸背时隐藏睡眠评分趋势与睡眠数据表、生命体征只留血氧；仅狗屋时移除血氧切换项与血氧列。</li><li>首图切换睡眠评分与睡眠时长趋势；生命体征切换静息心率 / 呼吸频率 / HRV / 血氧趋势线；详细数据页展示睡眠数据与健康指标两张表。</li><li>导出 PDF 与分享给兽医为前端演示按钮。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>不生成真实 PDF，不发送任何数据。</p></div>
+</section>
+
+<!-- ===== 报告历史｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-report-history" data-en="报告历史" data-page="report-history" data-group="health" hidden>
+<h2>报告历史</h2>
+<p class="lead">按日 / 按周回看历史健康报告。</p>
+<h3>页面构成</h3><p>顶栏返回 + 标题「报告历史」；下方为每日报告 / 每周报告两个胶囊 Tab（选中为橙色渐变实心）；「近 7 天」分组卡片内每行依次为日期与星期、睡眠评分（分数 /100）、评级胶囊（优秀 / 良好 / 偏低）与箭头；末尾「更早」分组提供「查看全部历史报告」入口。</p>
+<h3>可交互内容</h3><ul><li>从健康首页宠物卡右上角的报告历史图标进入。</li><li>切换「每日报告 / 每周报告」Tab 查看不同列表；每周列表为近 4 周。</li><li>点击任意一行进入对应的今日健康报告或本周健康报告；「查看全部历史报告」为演示提示。</li></ul>
+<div class="callout"><h3>演示范围</h3><p>历史列表为演示数据，与周报趋势图、今日睡眠评分保持同一口径。</p></div>
+</section>
+
+<!-- ===== Health data｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-health-data" data-en="Health Data" data-page="health-data" data-group="health" hidden>
+<h2>健康数据 · 基准与分析</h2>
+<p class="lead">同一界面两个 Tab：前 7 天只看原始值，再看分析结果。</p>
+<h3>页面构成</h3><p>顶部宠物切换条 + 两个 Tab（7-day baseline / Data &amp; analysis）。Tabs 上方为设备信息：显示设备类型与电量；Smart Harness 同时显示 Harness battery 与 Collar battery，Smart House 显示 Battery，无设备显示 No linked device。指标以卡片混排呈现：主指标用大数字、环形进度和强度条，其余指标用两列小卡（彩色插画 + 最新值 + 7 天均值），基准页不再使用折线图。按宠物实际绑定的硬件过滤：Smart Harness 提供 Daily steps、Active time；Smart House 提供 Sleep duration、Heart rate、Breathing rate、Body temperature、HRV；Smart House 另提供 In-bed time、Resting time。本期无摄像头，不展示 Toileting / 消化状态。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>Baseline Tab：Tabs 上方先看设备信息，再以主指标大卡 + 两列小卡展示 10/23–10/29 的最新值和 7 天均值；不显示 Normal / High 徽标、趋势解读或健康总结；底部 Source 显示当前数据来源设备。</li>
+<li>Analysis Tab：同样先看设备信息，再沿用同一组卡片 + Health summary、Important changes、Needs attention 三块分析结果；结果由规则根据前 7 天数据生成，不提供疾病诊断。</li>
+<li>无设备的宠物（Bobo、Hamm）两个 Tab 均显示空态并引导绑定 Smart Harness / Smart House；基因检测结果在页面底部单列展示，Bobo 的检测中记录可 View progress，Lucky 的报告可 View report。</li>
+<li>可在顶部切换 Lucky / Milo / Coco / Bobo / Hamm：Lucky 显示全部卡片；Milo 无 In-bed / Resting；Coco 无 Daily steps / Active time；Bobo 与 Hamm 为空。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>7 天数值与分析文案均为本地演示数据，规则由原型前端生成，不代表真实检测或医疗判断；不接设备、不上传云端。</p></div>
+</section>
+
+<!-- ===== Health metric details｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-metric" data-en="Health metric details" data-page="metric" data-group="health" hidden>
+<h2>健康指标详情</h2>
+<p class="lead">从概览进入具体趋势。</p>
+<h3>页面构成</h3><p>展示所选指标的当前值、参考范围与趋势。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>从健康卡进入；切换时间范围查看对应趋势。</li>
+<li>点「让 AI 解读」，带入当前指标与宠物上下文。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>图表与参考数据均为演示，不作为诊断依据。</p><p class="from-phone">【手机框迁出】指标图表与数值为示例，真实健康判断需结合有效数据与专业意见。</p></div>
+</section>
+
+<!-- ===== Professional health report｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-report" data-en="Professional health report" data-page="report" data-group="health" hidden>
+<h2>专业健康报告</h2>
+<p class="lead">汇总当前宠物的演示健康数据。</p>
+<h3>页面构成</h3><p>展示当前宠物信息、健康摘要、趋势与项目内的报告版式参考。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>查看当前宠物摘要，展开版式参考图。</li>
+<li>下载本地 HTML 摘要，或发送给演示兽医进入问诊流程。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>下载的是可离线打开的 HTML 演示摘要，不是正式医疗报告或 PDF。</p><p class="from-phone">【手机框迁出】报告数值仅供原型展示，不是医疗报告；「原始 App 报告版式参考」图与说明已移至本说明区。</p></div>
+</section>
+
+<!-- ===== Online vet｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-vets" data-en="Online vet" data-page="vets" data-group="health" hidden>
+<h2>在线兽医</h2>
+<p class="lead">选择一位演示兽医。</p>
+<h3>页面构成</h3><p>展示兽医头像、专长与问诊入口。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择兽医进入信息确认，选择是否授权当前宠物的演示报告。</li>
+<li>进入问诊会话，或查看历史问诊记录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>无真实医生在线，不产生费用。</p><p class="from-phone">【手机框迁出】在线兽医与问诊为演示流程，无真实医生在线，不产生费用。</p></div>
+</section>
+
+<!-- ===== Vet details · Consultation confirm｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-vet-detail" data-en="Vet details · Consultation confirm" data-page="vet-detail" data-group="health" hidden>
+<h2>兽医详情 · 问诊确认</h2>
+<p class="lead">开始前确认宠物与报告授权。</p>
+<h3>页面构成</h3><p>展示所选兽医信息，固定本次问诊对应的宠物。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择问诊宠物，勾选是否共享报告，然后开始演示问诊。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>授权只影响本地会话显示，不向第三方发送数据。</p><p class="from-phone">【手机框迁出】兽医信息与问诊入口为演示数据，不做真实诊断。</p></div>
+</section>
+
+<!-- ===== Vet consultation session｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-consult" data-en="Vet consultation session" data-page="consult" data-group="health" hidden>
+<h2>兽医问诊会话</h2>
+<p class="lead">演示诊断沟通与结束记录。</p>
+<h3>页面构成</h3><p>围绕本次问诊固定宠物的演示对话，显示报告授权状态。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>输入并发送消息，查看预置回复。</li>
+<li>结束问诊后记录保留，可从问诊历史再次查看。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>会话由本地规则模拟，不是真实在线医疗服务。</p><p class="from-phone">【手机框迁出】问诊会话使用预置回复，非真实在线诊断；报告授权状态仅在本地演示中生效。</p></div>
+</section>
+
+<!-- ===== Consultation history｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-consult-history" data-en="Consultation history" data-page="consult-history" data-group="health" hidden>
+<h2>问诊历史</h2>
+<p class="lead">回顾已完成的演示问诊。</p>
+<h3>页面构成</h3><p>按时间列出关联宠物、兽医与会话状态。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点历史记录查看对应聊天；开始新问诊可返回兽医列表。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>仅包含在本浏览器中产生的演示记录。</p><p class="from-phone">【手机框迁出】问诊记录保存在当前浏览器，非真实诊断。</p></div>
+</section>
+
+<!-- ===== Post details｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-post" data-en="Post details" data-page="post" data-group="discover" hidden>
+<h2>帖子详情</h2>
+<p class="lead">阅读、互动、评论与回复。</p>
+<h3>页面构成</h3><p>展示作者、完整图文、话题与评论列表；回复嵌套在被回复的评论下方（只做两级）。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>切换多图、点赞、收藏、关注作者。</li>
+<li>点任一条评论即进入回复态——输入框提示变为 Reply to [昵称]，点 × 取消；回复以缩进形式显示在该评论下，带小头像与「▸ 昵称：内容」。</li>
+<li>输入评论或回复并发布，查看评论数同步变化；点话题查看聚合内容。</li>
+<li>分享进入分享卡片页，把帖子生成一张含首图与正文的卡片图。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>评论与互动只修改本地状态；本地文件链接需对方拥有相同目录才能打开。</p></div>
+</section>
+
+<!-- ===== Share post｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-share" data-en="Share post" data-page="share" data-group="discover" hidden>
+<h2>分享帖子</h2>
+<p class="lead">把帖子生成一张可分享的卡片图。</p>
+<h3>页面构成</h3><p>顶部标题与关闭；中部为生成图预览：帖子首图、正文摘要、分享人头像与名称、右上角 MoonBack Logo 角标。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>Card style 切换三种版式：Photo 整图叠字、Paper 浅色卡加顶部照片、Night 深蓝叠图。</li>
+<li>Sticker 添加装饰贴纸（Paw / Heart / Star / Dog / Moon，可取消）。</li>
+<li>底部社交入口：Facebook、Instagram、X、LinkedIn、Reddit 与 Save。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>【手机框迁出】卡片在前端实时渲染，不导出真实图片文件、不调用各平台 SDK；正式版走系统分享面板或服务端出图。</p></div>
+</section>
+
+<!-- ===== Author homepage｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-author" data-en="Author homepage" data-page="author" data-group="discover" hidden>
+<h2>作者主页</h2>
+<p class="lead">比个人中心更轻量的他人主页。</p>
+<h3>页面构成</h3><p>头部（头像、昵称、所在地）、About me，以及 Posts / Followers 两项计数；下方以 Discover 风格双列卡片展示该作者的帖子。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点帖子卡打开对应帖子；图片轮播与 Discover 一致。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>计数与帖子来自本地演示数据，本页不提供关注或私信动作。</p></div>
+</section>
+
+<!-- ===== Publish image-text｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-publish" data-en="Publish image-text" data-page="publish" data-group="discover" hidden>
+<h2>发布图文</h2>
+<p class="lead">为演示社区添一条日常。</p>
+<h3>页面构成</h3><p>深色发布模式：支持最多 9 张本地图片、500 字正文、话题标签与图片预览。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点方形「+」按钮选择多张图片（最多 9 张），预览后可逐张删除。</li>
+<li>输入正文，点右上角「Publish」发布；正文限 500 字，计数随输入更新。</li>
+<li>添加话题标签（逗号分隔），发布后回到信息流并同步到我的主页。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>无图片时使用内置宠物图；上传图片只在当前会话显示，重新打开后使用内置备用图。</p><p class="from-phone">【手机框迁出】图文内容只发布到本地演示，不上传网络。</p></div>
+</section>
+
+<!-- ===== Pet story｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-story" data-en="Pet story" data-page="story" data-group="discover" hidden>
+<h2>宠物动态</h2>
+<p class="lead">用单张故事卡展示宠物瞬间。</p>
+<h3>页面构成</h3><p>展示作者动态图片与上一张 / 下一张切换。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点上一张 / 下一张切换动态，点作者进入其主页。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>使用现有社区图片模拟动态，不做真实视频播放。</p></div>
+</section>
+
+<!-- ===== Topic aggregation｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-topic" data-en="Topic aggregation" data-page="topic" data-group="discover" hidden>
+<h2>话题聚合</h2>
+<p class="lead">沿着一个话题继续浏览。</p>
+<h3>页面构成</h3><p>筛选出带所选话题的帖子。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点帖子进入详情，或通过发布入口补充话题内容。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>话题与内容均来自本地演示社区。</p><p class="from-phone">【手机框迁出】话题内容来自本地示例数据。</p></div>
+</section>
+
+<!-- ===== Message center｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-messages" data-en="Message center" data-page="messages" data-group="discover" hidden>
+<h2>消息中心</h2>
+<p class="lead">社区提醒（Community alerts）：一屏三个消息 Tab，列表直接展示在当前 Tab 下方。</p>
+<h3>页面构成</h3><p>Likes &amp; Saves（狗爪图标）/ Follows &amp; Visitors / Comments：图标同排，文字在图标下方，新记录条数标在图标右上角；不写说明文字。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>原位切换 Tab，当前 Tab 的列表就在下方展示，默认是 Likes &amp; Saves。</li>
+<li>点列表项打开对应帖子或作者主页。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>未读条数与列表均为本地演示数据，不做任何推送。</p></div>
+</section>
+
+<!-- ===== Private message session｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-chat" data-en="Private message session" data-page="chat" data-group="discover" hidden>
+<h2>私信会话</h2>
+<p class="lead">演示消息发送与回复。</p>
+<h3>页面构成</h3><p>展示与所选社区用户的本地聊天。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>输入消息发送，查看演示回复，切换会话后内容保留。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不会向真实用户发送消息。</p><p class="from-phone">【手机框迁出】私信会话为本地演示数据。</p></div>
+</section>
+
+<!-- ===== Friends & following｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-friends" data-en="Friends &amp; following" data-page="friends" data-group="discover" hidden>
+<h2>好友与关注</h2>
+<p class="lead">查看社交关系列表。</p>
+<h3>页面构成</h3><p>展示当前演示好友、关注或粉丝列表。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>进入作者主页、发私信或添加好友。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>列表由本地种子数据与演示操作组成。</p></div>
+</section>
+
+<!-- ===== Add friend｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-friend-add" data-en="Add friend" data-page="friend-add" data-group="discover" hidden>
+<h2>添加好友</h2>
+<p class="lead">搜索一位演示社区用户。</p>
+<h3>页面构成</h3><p>按昵称搜索本地社区用户，发送模拟申请。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>输入昵称或账号，查看匹配结果，点申请后显示已申请。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不执行真实用户搜索，不向外部发送申请。</p></div>
+</section>
+
+<!-- ===== Friend requests｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-friend-requests" data-en="Friend requests" data-page="friend-requests" data-group="discover" hidden>
+<h2>好友申请</h2>
+<p class="lead">处理一条示例申请。</p>
+<h3>页面构成</h3><p>展示本地好友申请与处理状态。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>接受申请后加入好友列表；也可忽略申请。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>只更新本地演示关系。</p></div>
+</section>
+
+<!-- ===== Mall zone｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-mall" data-en="Mall zone" data-page="mall" data-group="discover" hidden>
+<h2>商城专区</h2>
+<p class="lead">浏览商品并加入演示购物车。</p>
+<h3>页面构成</h3><p>用商品卡展示食品、用品等。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择商品查看详情；点加入演示购物车，查看数量反馈。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>无真实下单、支付或物流。</p><p class="from-phone">【手机框迁出】购物车与商品为示例，不生成真实订单。</p></div>
+</section>
+
+<!-- ===== Product details｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-product" data-en="Product details" data-page="product" data-group="discover" hidden>
+<h2>商品详情</h2>
+<p class="lead">从浏览到加入购物车。</p>
+<h3>页面构成</h3><p>展示单个商品介绍、价格与数量选择。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>调整数量，加入演示购物车；返回商城查看总数。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>价格为示例，不产生购买行为。</p><p class="from-phone">【手机框迁出】商品与价格为示例，无真实支付或物流。</p></div>
+</section>
+
+<!-- ===== Settings center｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-settings" data-en="Settings center" data-page="settings" data-group="profile" hidden>
+<h2>设置中心</h2>
+<p class="lead">管理信息、设备与演示偏好。</p>
+<h3>页面构成</h3><p>聚合账号、设备、宠物、通知、版本更新与帮助；语言设置已移除，在线兽医咨询入口移到 Profile 首页右下角悬浮按钮。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>进入个人信息、宠物、设备、通知设置、App 更新与固件升级。</li>
+<li>切换通知偏好、查看说明反馈；退出登录后进入模拟登录。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>偏好保存在本地；语言设置已移除，界面不做多语言切换。</p><p class="from-phone">【手机框迁出】通知偏好只记录在当前浏览器；固件升级不下发任何指令到设备。</p></div>
+</section>
+
+<!-- ===== Notifications settings｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-notifications" data-en="Notifications" data-page="notifications" data-group="profile" hidden>
+<h2>通知设置</h2>
+<p class="lead">按四类消息分组，逐项开关。</p>
+<h3>页面构成</h3><p>顶部 Allow notifications 总开关；下方 Device alerts / Data alerts / Service messages / Community alerts 四组，共 10 个分项。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>关闭总开关后，下方分项置灰、不可修改。</li>
+<li>分项开关即时保存并提示，返回 Settings 后显示当前总状态。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>偏好只保存在当前浏览器，不下发真实推送。</p><p class="from-phone">【手机框迁出】不接 APNs 或厂商推送通道。</p></div>
+</section>
+
+<!-- ===== App update｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-app-update" data-en="App update" data-page="app-update" data-group="profile" hidden>
+<h2>App 更新</h2>
+<p class="lead">查看当前版本并模拟检查更新。</p>
+<h3>页面构成</h3><p>版本卡（1.0.0 · Build 120）、当前版本与发布日期；下方为 Check for updates 按钮与说明。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点 Check for updates，提示已是最新版本。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不检测真实版本，也不跳转应用商店。</p><p class="from-phone">【手机框迁出】正式版版本由 App Store / Google Play 控制，App 内只做提示与跳转。</p></div>
+</section>
+
+<!-- ===== Edit personal info｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-personal" data-en="Edit personal info" data-page="personal" data-group="profile" hidden>
+<h2>编辑个人信息</h2>
+<p class="lead">修改演示主页上的文字。</p>
+<h3>页面构成</h3><p>提供昵称、所在地与简介编辑。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点头像可查看大图，或拍照、从设备相册选图；裁剪页可拖动、缩放，保存后同步到个人主页。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>只修改当前浏览器的演示信息。</p></div>
+</section>
+
+<!-- ===== Firmware upgrade｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-firmware" data-en="Firmware upgrade" data-page="firmware" data-group="profile" hidden>
+<h2>固件升级</h2>
+<p class="lead">观看一次模拟升级过程。</p>
+<h3>页面构成</h3><p>选择演示设备，显示版本与进度。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点检查更新，然后开始升级；离线设备需先恢复模拟在线。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>进度由本地计时器驱动，不下发任何硬件指令。</p><p class="from-phone">【手机框迁出】固件升级为本地模拟，不下发指令到设备；离开页面会中止未完成的进度。</p></div>
+</section>
+
+<!-- ===== Feedback｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-feedback" data-en="Feedback" data-page="feedback" data-group="profile" hidden>
+<h2>意见反馈</h2>
+<p class="lead">按截图口径改为主题 + 描述 + 邮箱回复的表单。</p>
+<h3>页面构成</h3><p>顶部 Send Feedback 标题与右上关闭按钮；Your Feedback 下设 Subject、Description、回复邮箱勾选与邮箱输入，底部为黑色 Submit Feedback 胶囊按钮。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>Subject 与 Description 必填，Description 至少 5 个字符；未填时在按钮上方提示。</li>
+<li>取消勾选「Please send replies to my email」后邮箱框置灰不可填。</li>
+<li>提交后本地保存，并在下方列出已提交的反馈。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不发送邮件或工单；反馈只保存在当前浏览器。</p></div>
+</section>
+
+<!-- ===== Contact & Feedback｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-contact" data-en="Contact &amp; Feedback" data-page="contact" data-group="profile" hidden>
+<h2>联系与反馈</h2>
+<p class="lead">展示联系方式，反馈入口改为悬浮按钮。</p>
+<h3>页面构成</h3><p>顶部说明卡；下方 Email / Phone / Support hours 三行联系方式；右下角悬浮按钮进入 Write feedback。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点任一联系方式复制并提示。</li>
+<li>点右下角悬浮按钮进入反馈表单；About 入口已从本页移除，仅保留在 Settings。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>本页为演示支持页，不拨号也不发送邮件。</p><p class="from-phone">【手机框迁出】联系方式为示例，不拨号也不发送邮件。</p></div>
+</section>
+
+<!-- ===== Help & Feedback｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-help" data-en="Help &amp; Feedback" data-page="help" data-group="profile" hidden>
+<h2>帮助与反馈</h2>
+<p class="lead">按分类浏览帮助文章，右下角可直接写反馈。</p>
+<h3>页面构成</h3><p>按 Getting started / Devices / Health &amp; AI / Community / Account &amp; billing 五类分组，共 13 篇；每行只显示文章标题，点击进入详情。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点标题进入文章详情，返回后回到帮助列表。</li>
+<li>右下角铅笔悬浮按钮进入反馈表单。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>文章为演示文案，不做全文搜索。</p><p class="from-phone">【手机框迁出】帮助内容为本地示例，不接客服系统。</p></div>
+</section>
+
+<!-- ===== Help article｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-help-article" data-en="Help article" data-page="help-article" data-group="profile" hidden>
+<h2>帮助文章详情</h2>
+<p class="lead">显示标题、所属分类与正文段落。</p>
+<h3>页面构成</h3><p>顶部为文章标题与分类，正文用独立卡片承载 2–3 段说明。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>左上角返回上一页。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>正文为静态示例内容。</p></div>
+</section>
+
+<!-- ===== About MoonBack｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-about" data-en="About MoonBack" data-page="about" data-group="profile" hidden>
+<h2>关于 MoonBack</h2>
+<p class="lead">仅展示品牌与公司介绍。</p>
+<h3>页面构成</h3><p>品牌标识、标语 Care beyond the everyday、版本号，以及一段公司介绍；不含法律条款或使用指南入口。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>纯展示页，无跳转；协议与条款在 Settings → Terms &amp; Privacy。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>本交互原型用于评审与沟通，不代表产品已上线。</p><p class="from-phone">【手机框迁出】关于页的技术实现说明（HTML/CSS/JS、右侧说明编辑方式、Android Demo 源码）已移至本说明区。</p></div>
+</section>
+
+<!-- ===== User agreement & privacy｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-agreement" data-en="User agreement &amp; privacy" data-page="agreement" data-group="login" hidden>
+<h2>用户协议与隐私</h2>
+<p class="lead">说明本地演示如何处理数据。</p>
+<h3>页面构成</h3><p>用于体验账号流程时查看的演示说明。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>阅读本地存储、重置与模拟范围说明后返回。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>非正式法律协议；不收集真实账号凭据，不接入外部服务。</p><p class="from-phone">【手机框迁出】原「本地演示说明」全文（数据保存在 localStorage、重置演示方式、图片与网络说明、请勿填写真实凭据）已移至本说明区与手机框底部演示提示。</p></div>
+</section>
+
+<!-- ===== Membership center｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-membership" data-en="Membership center" data-page="membership" data-group="profile" hidden>
+<h2>会员中心</h2>
+<p class="lead">演示权益与套餐选择。</p>
+<h3>页面构成</h3><p>会员订阅分两栏：Membership 展示等级、续费时间与权益；Data service 展示设备与数据套餐。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>Profile 用户名下方的 Upgrade / Renew Membership 或右上角皇冠均可进入；会员只有 Free / Plus / Pro 三档。</li>
+<li>会员页等级下只列两张单次购买卡：Plus.Monthly / Plus.Yearly（Pro 同理），默认选中月付；Free 不显示价格卡与续费提示。Plus $7.99 / $79.9，Pro $16.99 / $159.9，单位紧跟数字，年卡标注折算月费。</li>
+<li>价格卡下方一行统一显示下次扣费日期与金额（Next charge on …），本页按新购买用户从当前时间计算。权益清单不含 Mobile data service。</li>
+<li>升级页与降级页为同网页内两个独立页面：升级立即生效，降级在当前周期结束后生效，可在会员页取消。会员页暂无入口，最终入口位置待确认。</li>
+<li>Data service 可同时勾选多台已绑定的 Smart Harness，每台各自选择按月 $9 或包年 $108，彼此独立；勾选后页面显示本次应付总金额（所选设备合计，不带 /mo /yr）。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>无真实付费订阅与扣费，数据服务不向设备下发真实指令。</p><p class="from-phone">【手机框迁出】价格、额度与权益为示例口径，正式定价与协议待确认。</p></div>
+</section>
+
+<!-- ===== Membership upgrade｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-membership-upgrade" data-en="Upgrade plan" data-page="membership-upgrade" data-group="profile" hidden>
+<h2>会员升级</h2>
+<p class="lead">从当前等级升级到更高等级。</p>
+<h3>页面构成</h3><p>顶部显示当前计划、可选更高等级与计费周期；下方显示新计划价格与立即生效说明。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择目标等级与月付 / 年付；确认后立即更新会员等级，差价按剩余周期折算（演示）。</li>
+<li>已是 Pro 时显示最高等级空状态。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不产生真实扣费，升级立即生效仅用于演示。</p></div>
+</section>
+
+<!-- ===== Membership downgrade｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-membership-downgrade" data-en="Downgrade plan" data-page="membership-downgrade" data-group="profile" hidden>
+<h2>会员降级</h2>
+<p class="lead">选择更低等级，在当前周期结束后生效。</p>
+<h3>页面构成</h3><p>顶部显示当前计划与可选更低等级；下方显示生效日期与权益保留说明。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>选择目标等级后确认降级，会员页显示 scheduled 提示，可在到期前取消。</li>
+<li>已是 Free 时显示无更低等级的空状态。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>降级不立即扣费或变更权益，到期时间按演示周期计算。</p></div>
+</section>
+
+<!-- ===== Feeding plan｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-feeding" data-en="Feeding plan" data-page="feeding" data-group="home" hidden>
+<h2>喂养计划</h2>
+<p class="lead">为宠物安排演示喂食时间。</p>
+<h3>页面构成</h3><p>按当前宠物展示喂养计划、时间、份量与启用状态。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>新增、编辑或删除计划，切换启用状态。</li>
+<li>进入 My foods 管理或选择食物。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不下发指令到设备；计划保存在本地。</p></div>
+</section>
+
+<!-- ===== Add/edit feeding plan｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-feeding-edit" data-en="Add / Edit feeding plan" data-page="feeding-edit" data-group="home" hidden>
+<h2>新增 / 编辑喂养计划</h2>
+<p class="lead">安排一次定时喂食。</p>
+<h3>页面构成</h3><p>填写计划名称、时间、份量与食物。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>填写时间与大于 0 的份量，选择食物后保存。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>只创建本地示例计划。</p></div>
+</section>
+
+<!-- ===== My foods｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-foods" data-en="My foods" data-page="foods" data-group="home" hidden>
+<h2>我的食物</h2>
+<p class="lead">管理常用宠物食品。</p>
+<h3>页面构成</h3><p>展示已有食物与添加入口。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>查看食物详情，选择预置食物或添加自定义食物，删除前需确认。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>仅用于演示喂养计划选择，不关联商城订单。</p></div>
+</section>
+
+<!-- ===== Select food｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-food-select" data-en="Select food" data-page="food-select" data-group="home" hidden>
+<h2>选择食物</h2>
+<p class="lead">从预置食物中加入收藏。</p>
+<h3>页面构成</h3><p>提供若干本地预置宠物食品。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>点添加即加入 My foods；已添加的食物显示对应状态。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>不产生商品购买，不拉取外部商品数据。</p></div>
+</section>
+
+<!-- ===== Add food｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-food-add" data-en="Add food" data-page="food-add" data-group="home" hidden>
+<h2>添加食物</h2>
+<p class="lead">填写一条自定义食物记录。</p>
+<h3>页面构成</h3><p>提供食物名称、品牌与适用宠物类型。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>填写名称与品牌并保存，之后可在喂养计划中选择。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>数据仅保存在本地。</p></div>
+</section>
+
+<!-- ===== My Family｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family" data-en="My Family" data-page="family" data-group="profile" hidden>
+<h2>家庭账号</h2>
+<p class="lead">对应 PRD 8.9：宠物与设备共享，订阅归个人所有。</p>
+<div class="fam-role-demo">
+<h3>View as：Owner、Member</h3>
+<p>按 Owner 或 Member 角色查看家庭账号页面与操作权限；Member 权益不足时回落共享 Owner 权益。</p>
+<div class="fam-role-btns"><button type="button" data-fam-role="owner" class="fam-role-btn active">Owner</button><button type="button" data-fam-role="member" class="fam-role-btn">Member</button></div>
+</div>
+<h3>页面构成</h3><p>群组名称（Owner 可编辑）与并排的会员数、宠物数统计框，成员列表与头像、家庭宠物（Family pets）与头像。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>右侧「View as：Owner、Member」切换扮演角色，即时演示 Owner 与 Member 两个视角；Member 上限 10 人。本人名称后标注 (Me)；会员等级以不同形状与颜色区分（Free 灰圆、Plus 蓝盾、Pro 橙星），不展示额度权益。</li>
+<li>右上角「…」菜单提供 Invite member、Share Pet、Transfer owner、Dissolve family（Member 视角为 Share Pet、Leave family）；Share Pet 弹窗在宠物名称前显示头像，点 Share to my family 可将本人未分享的宠物加入 Family pets（无 Cancel 按钮，可点右上角关闭），加入后归属 Owner；Owner 可在群组名称旁编辑名称。</li>
+<li>点击 Family pets 中的宠物可进入对应 Pet profile；向左滑动 Members 或 Family pets 行显示 Remove / Remove sharing（仅 Owner），头像与名称保持可见；Owner 可邀请与移除 Member、移除共享宠物（归还原创建 Member）、转让 Owner 或解散家庭；转让后原 Owner 转为 Member，解散时全部已并入宠物归 Owner。</li>
+<li>Member 可查看全部共享数据、记录 Events，并在各模块新建、编辑、删除、开启关闭围栏与训练计划；可直接退出，仅保留个人宠物。</li>
+<li>并入后的宠物归属 Owner，不再属于创建它的 Member，退出时不能带走。</li>
+<li>下方「其他空状态」切换器可演示未创建家庭（Create a family 弹窗可填 Family Name / Join a family 进入加入页）、无 Members（仅 Owner 视角，可 Invite member）、无 Family pets（可 Share Pet 分享自己的宠物）三种界面；点「默认」恢复初始数据。</li>
+</ul>
+<div class="fam-role-demo fam-empty-demo">
+<h3>其他空状态</h3>
+<p>按需切换三种空状态界面，查看对应的引导文案与可执行入口；演示只改变视图，不改动家庭数据。</p>
+<div class="fam-role-btns fam-empty-btns"><button type="button" data-fam-empty="default" class="fam-role-btn active">默认</button><button type="button" data-fam-empty="no-family" class="fam-role-btn">未创建家庭</button><button type="button" data-fam-empty="no-members" class="fam-role-btn">无 Members</button><button type="button" data-fam-empty="no-pets" class="fam-role-btn">无宠物</button></div>
+</div>
+<div class="callout"><h3>演示范围</h3><p>本地模拟成员与宠物归属变化，不产生真实扣费或设备指令。</p></div>
+</section>
+
+<!-- ===== Join a family｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family-join" data-en="Join a family" data-page="family-join" data-group="profile" hidden>
+<h2>加入家庭</h2>
+<p class="lead">对应 PRD 8.9：新用户凭邀请码或扫码加入家庭群组。</p>
+<h3>页面构成</h3><p>单个 Invite code 卡：说明文案、输入框（右侧内嵌扫一扫图标的扫码按钮，四角扫描框样式，不使用相机图标）与下方 Join family 按钮；无独立扫码卡、无 or 分隔与底部演示码提示。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>输入邀请码后点 Join family 加入，加入成功进入 My Family；留空时提示 Enter an invite code。</li>
+<li>点输入框右侧的扫一扫图标可模拟扫码成功并回填演示码 MB-FAM-8421，再点 Join family 完成加入。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>邀请码与扫码均为本地模拟，不连接相机、不校验真实邀请码、不创建线上家庭关系；一人同时只属一个家庭。</p></div>
+</section>
+
+<!-- ===== Invite & Join｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family-invite" data-en="Invite & Join" data-page="family-invite" data-group="profile" hidden>
+<h2>邀请与加入</h2>
+<p class="lead">对应 PRD 8.9：限时邀请码与二维码邀请。</p>
+<h3>页面构成</h3><p>邀请码与有效期 / 剩余名额、由邀请码生成的二维码，以及 Save image / Copy code 两个邀请入口。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>二维码随邀请码生成，点 Save image 保存二维码图片（PNG），点 Copy code 复制邀请码，两种方式都可发起邀请。</li>
+<li>邀请码有效期 24 小时、剩余名额与成员数联动；新成员仍使用已有账号加入，同一时间只属一个家庭。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>邀请码与二维码均为本地演示数据，保存图片仅下载本地生成的 PNG，不发送真实邀请。</p></div>
+</section>
+
+<!-- ===== Benefits & usage｜下方文字可修改 ===== -->
+<section class="doc-page" id="doc-family-benefits" data-en="Benefits & usage" data-page="family-benefits" data-group="profile" hidden>
+<h2>会员权益与 Data service</h2>
+<p class="lead">对应 PRD 8.9：成员权益先扣个人，不足再共享 Owner，单向不反向。</p>
+<div class="fam-role-demo">
+<h3>View as：Owner、Member</h3>
+<p>按 Owner 或 Member 角色查看家庭账号页面与操作权限；Member 权益不足时回落共享 Owner 权益。</p>
+<div class="fam-role-btns"><button type="button" data-fam-role="owner" class="fam-role-btn active">Owner</button><button type="button" data-fam-role="member" class="fam-role-btn">Member</button></div>
+</div>
+<h3>页面构成</h3><p>操作模拟、两类权益来源、Data service 设备清单。</p>
+<h3>可交互内容</h3>
+<ul>
+<li>在右侧「View as：Owner、Member」切换扮演成员并运行 AI chat / Vet consult / Full report / 365-day history，实时显示扣减来源与剩余额度。</li>
+<li>额度类先扣个人当期额度，用尽后扣 Owner 的一份家庭共享池（不按人数倍增）；功能权限类个人等级不足时按 Owner 等级仅对该成员开放。Owner 永不共享成员权益。</li>
+<li>Data service 跟随设备与付费主体，加入、退出、转让、解散或宠物移交均不重算、转移或停复；点「Simulate pet handover」可查看演示结果。</li>
+</ul>
+<div class="callout"><h3>演示范围</h3><p>权益扣减与 Data service 状态仅本地演示，不产生真实扣费。</p></div>
+</section>
+
+<!-- =================== 右侧功能说明编辑区 结束 =================== -->
+      </div>
+      <hr class="doc-divider">
+      <div class="edit-note"><strong>这段说明你也可以自己改。</strong><br>用文本编辑器打开 <code>index.html</code>，搜索上方的页面标题，修改对应段落，保存后刷新浏览器即可；顶部标签与 App 菜单的联动不受文字改动影响。<br><a href="usage-guide.html" target="_blank" rel="noopener">查看完整使用与编辑说明 ↗</a></div>
+    </aside>
+  </div>
+</main>
+<footer class="global-footer">MOONBACK / 可交互原型 / 离线版</footer>
+<noscript><p style="padding:30px">请在支持 JavaScript 的浏览器中打开，才能体验左侧 App 的互动效果。</p></noscript>
+</body></html>
