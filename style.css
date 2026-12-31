@@ -4977,7 +4977,6 @@ button.gf-stat:active b{opacity:.6}
 
 .hb-sd-wt{display:flex;flex-direction:column;gap:8px}
 
-.hb-sd-wt-title{padding:3px 2px 0;font-size:14px;font-weight:750;letter-spacing:-.2px;color:#243044}
 
 .hb-sd-wt-card{padding:11px 12px 8px;border:1px solid #eef1f4;border-radius:16px;background:#fff}
 
@@ -5079,6 +5078,8 @@ button.gf-stat:active b{opacity:.6}
 .hb-rd-svg{display:block;width:100%;height:auto}
 
 /* ===== Full-Day Daily Report · 4 modules (2026-12-30) ===== */
+.hb-day-combo .segments{margin:0}
+.hb-day-combo .segments button{font-size:11px;padding:7px 4px;white-space:nowrap}
 .hb-day-cover{padding:10px 12px;background:#fff}
 .hb-day-cover .hb-card-head{margin-bottom:8px}
 .hb-day-cover-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}

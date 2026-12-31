@@ -1066,7 +1066,7 @@ function hbSleepWeeklyTrends(){
  const nDots=nVals.map((v,i)=>`<circle cx="${cx(i)}" cy="${yOf(v).toFixed(1)}" r="2.8" fill="#fff" stroke="#2e9b8e" stroke-width="1.6"/><text x="${cx(i)}" y="${(yOf(v)+11).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="#2e9b8e">${fmt(v)}</text>`).join('');
  const lXl=days.map((d,i)=>`<text x="${cx(i)}" y="122" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${d}</text><text x="${cx(i)}" y="134" text-anchor="middle" font-size="7.5" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#a2abb6'}">${dd[i]}</text>`).join('');
  const lineSvg=`<svg class="hb-sd-wt-svg" viewBox="0 0 280 146" role="img" aria-label="Weekly Sleep Duration vs. sleep needed line chart">${lBand}${lGrid}<polyline points="${nPts}" fill="none" stroke="#2e9b8e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${sPts}" fill="none" stroke="#6fa6c8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${nDots}${sDots}${lXl}</svg>`;
- return `<div class="hb-sd-wt"><div class="hb-sd-wt-title">Weekly Trends</div><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>SLEEP PERFORMANCE</b><span class="hb-sd-wt-head-r">${hbHelp('sleep-performance')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div>${barSvg}</section><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>HOURS VS. NEEDED (HOURS)</b><span class="hb-sd-wt-head-r">${hbHelp('hours-needed-trend')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i class="sleep"></i>HOURS OF SLEEP</span><span><i class="need"></i>SLEEP NEEDED</span></div>${lineSvg}</section></div>`;
+ return `<div class="hb-sd-wt"><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>SLEEP PERFORMANCE</b><span class="hb-sd-wt-head-r">${hbHelp('sleep-performance')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div>${barSvg}</section><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>HOURS VS. NEEDED (HOURS)</b><span class="hb-sd-wt-head-r">${hbHelp('hours-needed-trend')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i class="sleep"></i>HOURS OF SLEEP</span><span><i class="need"></i>SLEEP NEEDED</span></div>${lineSvg}</section></div>`;
 }
 function hbActivityWeeklyTrends(){
  const days=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],dd=['19','20','21','22','23','24','25'];
@@ -1109,7 +1109,7 @@ function hbActivityWeeklyTrends(){
  const jDots=jVals.map((v,i)=>`<circle cx="${cx(i)}" cy="${jY(v).toFixed(1)}" r="2.8" fill="#fff" stroke="${jCol}" stroke-width="1.6"/><text x="${cx(i)}" y="${(jY(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'600'}" fill="${jCol}">${v}</text>`).join('');
  const jointCard=`<section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>JOINT HEALTH (SCORE)</b><span class="hb-sd-wt-head-r">${hbHelp('joint-health')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i style="border-color:${jCol}"></i>JOINT HEALTH</span></div><svg class="hb-sd-wt-svg" viewBox="0 0 280 146" role="img" aria-label="Joint Health weekly trend line chart">${lBand}${lGrid}<polyline points="${jPts}" fill="none" stroke="${jCol}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>${jDots}${lXl}</svg></section>`;
  const spo2Card=trendCard('resting-spo2-goal','RESTING SpO2 VS. GOAL (%)','RESTING SpO2','SpO2 GOAL',[97,96,97,96,97,98,97],95,'#c95353',v=>v+'%');
- return `<div class="hb-sd-wt"><div class="hb-sd-wt-title">Weekly Trends</div><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>ACTIVITY PERFORMANCE</b><span class="hb-sd-wt-head-r">${hbHelp('activity-performance')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div>${barSvg}</section>${stepsCard}<section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>ACTIVE MINUTES VS. GOAL (MIN)</b><span class="hb-sd-wt-head-r">${hbHelp('active-minutes-goal')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i class="sleep"></i>ACTIVE MINUTES</span><span><i class="need"></i>MINUTES GOAL</span></div>${lineSvg}</section>${kcalCard}${distCard}${jointCard}${spo2Card}</div>`;
+ return `<div class="hb-sd-wt"><section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>ACTIVITY PERFORMANCE</b><span class="hb-sd-wt-head-r">${hbHelp('activity-performance')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div>${barSvg}</section>${stepsCard}<section class="hb-sd-wt-card"><div class="hb-sd-wt-head"><b>ACTIVE MINUTES VS. GOAL (MIN)</b><span class="hb-sd-wt-head-r">${hbHelp('active-minutes-goal')}<span class="hb-sd-wt-arrow">${icon('arrow')}</span></span></div><div class="hb-sd-wt-legend"><span><i class="sleep"></i>ACTIVE MINUTES</span><span><i class="need"></i>MINUTES GOAL</span></div>${lineSvg}</section>${kcalCard}${distCard}${jointCard}${spo2Card}</div>`;
 }
 function hbRecoveryTrend(p,cap){
  const m=hbRecoveryModel(p,cap);
@@ -1236,7 +1236,7 @@ function hbMoodTrend(p,cap){
  const PURPLE='#8b6fc4',ORANGE='#e9771f',barTop=18,barBottom=94,py=v=>barBottom-(v-50)/50*(barBottom-barTop);
  const moodBars=moodVals.map((v,i)=>{const col=v<70?ORANGE:PURPLE,x=cx(i)-9,y=py(v),h=barBottom-y;return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="18" height="${h.toFixed(1)}" rx="4" fill="${col}"/><text x="${cx(i).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${col}">${v}</text>`;}).join('');
  const moodChart=`<section class="hb-sd-chart card"><div class="hb-sd-chart-head"><span class="hb-sd-ic" style="color:${PURPLE};background:${PURPLE}1a">${icon('health')}</span><b>Mood</b><span class="hb-sd-chart-r">${hbHelp('mood-score')}<span class="hb-sd-chart-arrow">${icon('arrow')}</span></span></div><svg class="hb-sd-chart-svg" viewBox="0 0 268 124" role="img" aria-label="Weekly Mood bar chart">${axes(10,barBottom)}${moodBars}</svg></section>`;
- return `<div class="hb-sd-wt"><div class="hb-sd-wt-title">Weekly Trends</div>${moodChart}${m.parts.map(card).join('')}</div>`;
+ return `<div class="hb-sd-wt">${moodChart}${m.parts.map(card).join('')}</div>`;
 }
 function hbStatusDetail(){
  if(needPet())return needPet();
@@ -1713,7 +1713,10 @@ function hbDailySleep(){
  tips.push(tip('b',c.house?`Maintain total sleep ${d.sleep} and Deep Sleep ${d.deep}%, and keep Night Wakings at ≤1.`:`Keep training response rate above 85% and reduce boundary crossings to ≤1.`));
  if(c.house&&p.abnormal)tips.unshift(tip('o',`Resting heart rate is elevated at ${d.hr} bpm; reduce strenuous activity and keep monitoring.`));
  const ai=`<section class="hb-insight"><div class="hb-insight-tips">${tips.join('')}</div></section>`;
- return hbHeader('Today’s Health Report')+`<div class="hb-page">${hbDateNav()}${hbStatusSummary(p,c)}${cover}${ai}${order.map(k=>map[k]).join('')}</div>`;
+ /* 2026-12-31: 日报内加入设备组合选择（House / Harness / House + Harness），模块出现规则随 Today 首页模块可用性 */
+ const dayCombo=c.house&&c.harness?'house+harness':c.house?'house':c.harness?'harness':'';
+ const comboBar=`<div class="hb-day-combo">${segments([['house','House'],['harness','Harness'],['house+harness','House + Harness']],dayCombo,'day-combo')}</div>`;
+ return hbHeader('Today’s Health Report')+`<div class="hb-page">${hbDateNav()}${comboBar}${hbStatusSummary(p,c)}${cover}${ai}${order.map(k=>map[k]).join('')}</div>`;
 }
 function hbWeekRow(o){
  const dir=o.dir||'flat';
@@ -3689,7 +3692,7 @@ function render(keepScroll=false){
  document.title='MoonBack · '+doc.querySelector('h2').textContent;
  startDiscoverSlides();
  if(current.page==='fence')fzWalkStart();else fzWalkStop();
- if(current.page==='health')hbSyncDocCombo();
+ if(current.page==='health'||current.page==='daily-sleep')hbSyncDocCombo();
 }
 function readRoute(){
  avClose();clearInterval(operationTimer);transStopLive();fzStopTimer();view.feRepeatOpen=false;view.fenceFind=null;view.fenceListen=null;if(view.fenceShockUntil&&Date.now()>=view.fenceShockUntil)view.fenceShockUntil=0;clearInterval(discoverSlidesTimer);clearInterval(bindDoneTimer);bindDoneTimer=null;view.recording=false;if(view.firmwareStage==='updating'){view.firmwareStage='available';view.firmwareProgress=0;}if(view.healthProgress<100)view.healthProgress=0;
@@ -4112,6 +4115,7 @@ case 'pet-wiz-next':{
  case 'range':view.range=v;render(true);break;
  case 'hd-tab':view.hdTab=v;render(true);break;
 case 'hb-combo':view.hbCombo=(v==='auto'?'':v);render(true);break;
+case 'day-combo':view.hbCombo=v;render(true);hbSyncDocCombo();break;
 case 'hb-trend-tab':view.hbTrendTab=v;render(true);break;
 case 'hb-vital-tab':view.hbVitalTab=v;render(true);break;
 case 'hb-sleep-tab':view.hbSleepTab=v;render(true);break;
