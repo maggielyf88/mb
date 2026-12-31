@@ -1636,76 +1636,11 @@ function hbDeepInsight(p,cap){
   <p class="hb-deep-disc">This is a trend insight, not a diagnosis. Data is illustrative and does not represent real measurements or medical judgment.</p>
  </section>`;
 }
-/* 2026-12-31: Sleep / Activity / Mood 增加 L3 折叠区，展开显示与 Today 详情页一致的底层专业指标与 7 日图表 */
+/* 2026-12-31: Sleep / Activity / Mood 的 L3 折叠区直接复用 Today 对应详情页的卡片版式与数据（严格对齐） */
 function hbDayL3(p,c,key){
- const wd=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],dd=['20','21','22','23','24','25','26'];
- const cx=i=>18+i*(232/6);
- const xAxis=(top,bottom)=>`<rect x="${(cx(6)-15).toFixed(1)}" y="${top}" width="30" height="${bottom-top}" rx="5" fill="#f2f5f7"/>`+wd.map((s,i)=>`<text x="${cx(i).toFixed(1)}" y="${bottom+14}" text-anchor="middle" font-size="8" fill="${i===6?'#33414f':'#9aa4b0'}">${s}</text><text x="${cx(i).toFixed(1)}" y="${bottom+24}" text-anchor="middle" font-size="8" font-weight="${i===6?'700':'400'}" fill="${i===6?'#33414f':'#9aa4b0'}">${dd[i]}</text>`).join('');
- const lineSvg=(vals,col,fmt)=>{
-  const mn=Math.min(...vals),mx=Math.max(...vals),pad=Math.max((mx-mn)*.35,1),lo=mn-pad,hi=mx+pad;
-  const y0=20,y1=74,ly=v=>y1-(v-lo)/(hi-lo||1)*(y1-y0);
-  const pts=vals.map((v,k)=>`${cx(k).toFixed(1)},${ly(v).toFixed(1)}`).join(' ');
-  const grid=[.25,.5,.75].map(r=>`<path d="M12 ${(y0+r*(y1-y0)).toFixed(1)}H256" stroke="#eef1f4" stroke-width="1"/>`).join('');
-  const dots=vals.map((v,k)=>`<circle cx="${cx(k).toFixed(1)}" cy="${ly(v).toFixed(1)}" r="2.6" fill="#fff" stroke="${col}" stroke-width="1.5"/><text x="${cx(k).toFixed(1)}" y="${(ly(v)-7).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${k===6?'700':'600'}" fill="${col}">${fmt(v)}</text>`).join('');
-  return `<svg class="hb-rd-svg" viewBox="0 0 268 104" role="img">${xAxis(10,y1+4)}${grid}<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
- };
- const barSvg=(vals,col,fmt)=>{
-  const mx=Math.max(...vals)*1.18||1,y0=18,y1=76,by=v=>y1-v/mx*(y1-y0);
-  const bars=vals.map((v,k)=>{const y=by(v);return `<rect x="${(cx(k)-8).toFixed(1)}" y="${y.toFixed(1)}" width="16" height="${(y1-y).toFixed(1)}" rx="3.5" fill="${k===6?col:col+'aa'}"/><text x="${cx(k).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="${k===6?'700':'600'}" fill="${col}">${fmt(v)}</text>`;}).join('');
-  return `<svg class="hb-rd-svg" viewBox="0 0 268 104" role="img">${xAxis(10,y1+4)}${bars}</svg>`;
- };
- const metric=(ic,name,col,svg)=>`<div class="hb-rd-metric"><div class="hb-rd-metric-head"><span class="hb-rd-metric-ic" style="color:${col};background:${col}1a">${icon(ic)}</span><b>${esc(name)}</b></div>${svg}</div>`;
- const grp=(name,col,ms)=>`<div class="hb-day-l3-grp" style="--dc:${col}"><b>${esc(name)}</b><div class="hb-rd-metrics">${ms.join('')}</div></div>`;
- const hm=v=>Math.floor(v/60)+':'+String(v%60).padStart(2,'0');
- const h12=v=>hm((v+1200)%1440);
- const kf=v=>v>=1000?(v/1000).toFixed(1)+'k':String(v);
- const pc=v=>v+'%';
- if(key==='sleep'){
-  const base=[
-   metric('moon','Sleep Duration','#3b82b8',lineSvg([486,463,526,493,484,505,522],'#3b82b8',hm)),
-   metric('moon','Deep Sleep','#3b82b8',lineSvg([35,36,38,36,37,39,38],'#3b82b8',pc)),
-   metric('moon','Light Sleep','#5aa5cf',lineSvg([42,41,39,41,40,39,40],'#5aa5cf',pc))
-  ];
-  if(c.house)base.push(metric('chart','REM','#8b6fc4',lineSvg([20,21,22,21,22,23,22],'#8b6fc4',pc)));
-  base.push(metric('zap','Awake','#e9771f',lineSvg([3,2,1,2,1,1,3],'#e9771f',pc)));
-  base.push(metric('clock','Sleep Needed','#2e9b8e',lineSvg([459,418,480,458,459,460,459],'#2e9b8e',hm)));
-  let h=grp('Sleep Duration','#3b82b8',base);
-  if(c.house){
-   h+=grp('Sleep Rhythm','#e9771f',[
-    metric('chart','Sleep Consistency','#e9771f',lineSvg([88,90,92,89,91,93,93],'#e9771f',pc)),
-    metric('moon','Bedtime','#8b6fc4',lineSvg([228,235,248,242,254,250,260],'#8b6fc4',h12)),
-    metric('clock','Wake Time','#e9771f',lineSvg([470,475,490,485,500,520,524],'#e9771f',hm))
-   ])+grp('Sleep Efficiency & Stress','#2e9b8e',[
-    metric('clock','Sleep Efficiency','#2e9b8e',lineSvg([94,95,96,95,96,97,97],'#2e9b8e',pc)),
-    metric('health','Sleep Stress','#c95353',lineSvg([3,2,1,1,0,0,0],'#c95353',pc))
-   ]);
-  }
-  return h;
- }
- if(key==='activity')return grp('Activity Output','#3b82b8',[
-   metric('paw','Steps','#3b82b8',barSvg([6240,5480,7920,6860,8340,10320,9240],'#3b82b8',kf)),
-   metric('clock','Active Minutes','#2e9b8e',lineSvg([82,68,90,76,88,101,96],'#2e9b8e',v=>String(v))),
-   metric('zap','Calories','#e9771f',lineSvg([980,860,1110,940,1090,1230,1180],'#e9771f',kf))
-  ])+grp('Mobility & Joint','#8b6fc4',[
-   metric('pin','Outdoor Distance','#8b6fc4',lineSvg([1.3,1.1,1.5,1.2,1.4,1.8,1.6],'#8b6fc4',v=>v.toFixed(1))),
-   metric('paw','Joint Health','#c06c84',lineSvg([82,80,84,81,86,87,88],'#c06c84',v=>String(v)))
-  ])+grp('Oxygen','#c95353',[
-   metric('heart','Resting SpO2','#c95353',lineSvg([97,96,97,96,97,98,97],'#c95353',pc))
-  ]);
- if(key==='mood'){
-  let h='';
-  if(c.house)h+=grp('Stress Signals','#c95353',[
-   metric('heart','Resting Heart Rate','#c95353',lineSvg([64,63,65,62,63,64,62],'#c95353',v=>String(v))),
-   metric('health','Breathing Rate','#3b82b8',lineSvg([19,18,19,18,18,19,18],'#3b82b8',v=>String(v)))
-  ])+grp('Emotional Stability','#8b6fc4',[
-   metric('chart','Heart Rate Variability','#8b6fc4',lineSvg([66,69,64,74,72,76,72],'#8b6fc4',v=>String(v))),
-   metric('paw','Night Restlessness','#e9771f',lineSvg([8,6,7,5,6,4,3],'#e9771f',pc))
-  ]);
-  if(c.harness)h+=grp('Vitality Source','#2e9b8e',[
-   metric('paw','Daily Steps','#2e9b8e',barSvg([6240,5480,7920,6860,8340,10320,9240],'#2e9b8e',kf))
-  ]);
-  return h;
- }
+ if(key==='sleep')return `<div class="hb-day-l3-today">${c.house?hbSleepHoursCard()+hbSleepNeedCard()+hbSleepConsistencyCard()+hbSleepEfficiencyCard()+hbSleepStressCard()+hbSleepWeeklyTrends():hbSleepHoursCard(true)+hbSleepNeedCard()}</div>`;
+ if(key==='activity')return `<div class="hb-day-l3-today">${hbActivityWeeklyTrends()}</div>`;
+ if(key==='mood')return `<div class="hb-day-l3-today">${hbMoodTrend(p,c)}</div>`;
  return '';
 }
 function hbDailySleep(){

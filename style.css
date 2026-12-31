@@ -5143,6 +5143,7 @@ button.gf-stat:active b{opacity:.6}
 .hb-day-l3-grp>b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dc)}
 .hb-day-l3 .hb-rd-metrics{margin-top:0;padding:2px 10px 4px;background:#fafbfc}
 .hb-day-l3 .hb-rd-metric{padding:6px 0}
+.hb-day-l3-today{display:flex;flex-direction:column;gap:8px}
 
 
 /* ===== Weekly Report · 4 modules with 7-day trends (2026-12-30) ===== */
